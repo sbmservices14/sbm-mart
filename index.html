@@ -12,7 +12,7 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto San
 header{background:linear-gradient(120deg,var(--c),var(--c2));color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:6;box-shadow:0 2px 10px #0003}
 .lg{display:flex;align-items:center;gap:10px;flex:1;min-width:150px}
 .lg .ic{width:40px;height:40px;border-radius:11px;overflow:hidden;flex:none;box-shadow:0 1px 6px #0004}.lg .ic svg{display:block;width:100%;height:100%}
-.lg b{font-size:17px;letter-spacing:.4px;display:block;line-height:1.1}.lg small{font-size:10.5px;opacity:.85;display:block}
+.lg b{font-size:21px;letter-spacing:.3px;display:block;line-height:1.15}.lg small{font-size:12px;opacity:.92;display:block;margin-top:2px;line-height:1.35}
 #cl{background:#ffffff24;border:1px solid #ffffff45;color:#fff;border-radius:20px;padding:5px 11px;font-size:12px;margin:0;font-weight:600;white-space:nowrap}
 #lng{background:#ffffff24;border:1px solid #ffffff45;color:#fff;border-radius:20px;padding:4px 6px;font-size:12px;font-weight:700}#lng option{color:#000;background:#fff}
 .sh{display:flex;gap:6px;align-items:center}
@@ -83,7 +83,7 @@ tr.clk{cursor:pointer}
 @media(max-height:480px) and (orientation:landscape){nav a span{display:inline;font-size:15px;margin-right:4px}.toast{bottom:60px}}
 img,svg,canvas{max-width:100%}
 </style></head><body>
-<header><div class=lg><div class=ic></div><div><b>SBM Services</b><small>Suchithra Business Management Services</small></div></div>
+<header><div class=lg><div><b id=hn></b><small id=hd></small></div></div>
 <select id=lng onchange="setLang(this.value)"><option value=kn>ಕನ್ನಡ</option><option value=en>English</option><option value=hi>हिंदी</option></select>
 <button id=cl onclick="GC?sync(true):go('bak')"></button>
 <div class=sh><select id=shop onchange="cur=this.value;r()"></select><button onclick=addShop() title="+">＋</button><button class=hd2 onclick="renShop(cur)" title="✏">✏</button><button class=hd2 onclick="delShop(cur)" title="🗑">🗑</button></div></header>
@@ -427,7 +427,8 @@ function merge(a){let ch=(a||[]).filter(x=>x&&x.id&&(!byId(x.id)||(+x.u||0)>(+by
  if(ch.length){let s=DB.transaction('d','readwrite').objectStore('d');ch.forEach(x=>{mem(x);s.put(x)})}return ch.length}
 const L=k=>D.filter(x=>x.type==k&&!x.del),tx=()=>L('txn').filter(x=>x.shop==cur),py=()=>L('pay').filter(x=>x.shop==cur),PA=()=>L('party').filter(x=>x.shop==cur),ex=()=>L('exp').filter(x=>x.shop==cur);
 const pn=id=>id?(byId(id)||{name:t('direct')}).name:t('direct'),SN=()=>(byId(cur)||{}).name||'';
-const biz=()=>{let c=byId('cfg')||{};return{name:(c.name&&!/DAS/i.test(c.name))?c.name:'SBM Services',phone:c.phone||'8495944849',addr:c.addr||'',gst:c.gst||'',tag:(c.tag&&!/Digital|ಡಿಜಿಟಲ್|डिजिटल/.test(c.tag))?c.tag:t('defTag')}};
+const biz=()=>{let c=byId('cfg')||{},l=lic(),em=String(l.owner||l.email||'');return{name:(c.name&&!/DAS/i.test(c.name)&&c.name!=='SBM Services')?c.name:(SN()||l.shopName||localStorage.sbmShopName||''),phone:c.phone||l.phone||'',email:c.email||(em.includes('@')?em:''),addr:c.addr||'',gst:c.gst||'',tag:c.tag||''}};
+function fillHead(){let b=biz(),e=$('#hn');if(!e)return;e.textContent=b.name;if(b.name)document.title=b.name;$('#hd').innerHTML=[b.phone&&'📞 '+esc(b.phone),b.email&&'✉ '+esc(b.email),b.addr&&'📍 '+esc(b.addr)].filter(Boolean).join(' &nbsp;·&nbsp; ')}
 const go=k=>{tab=k;r();scrollTo(0,0)};
 
 /* ================= UI bits ================= */
@@ -693,7 +694,7 @@ function dl(b,n){let a=document.createElement('a');a.href=URL.createObjectURL(b)
 function csv(){let q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl(new Blob(['﻿'+['Date,Type,Party,Item,Brand,Qty,Unit,Price,Amount,Paid,Mode',...rt().map(x=>[fd(x.date),x.dir=='S'?'Sale':'Purchase',pn(x.party),x.item,x.brand,x.qty,x.unit,x.price,x.amt,x.paid,x.mode].map(q).join(',')),...rx().map(x=>[fd(x.date),'Expense','',x.cat,x.note,'','','',x.amt,x.amt,x.mode].map(q).join(',')),...rpy().map(x=>[fd(x.date),x.dir=='in'?'Dues received':'Dues paid out',pn(x.party),'','','','','',x.amt,x.amt,x.mode].map(q).join(','))].join('\n')],{type:'text/csv'}),'SBM_'+SN()+'_'+R.f+'_'+R.t+'.csv')}
 
 /* ================= built-in PDF maker (offline; Kannada / Hindi supported) ================= */
-const PW=1240,PH=1754,PM=56,PF=40,FONT='system-ui,"Noto Sans Kannada","Noto Sans Devanagari","Segoe UI",Roboto,sans-serif';
+const PW=1240,PH=1754,PM=56,PF=125,FONT='system-ui,"Noto Sans Kannada","Noto Sans Devanagari","Segoe UI",Roboto,sans-serif';
 function mkDoc(){let P={pages:[]};P.add=()=>{let c=document.createElement('canvas');c.width=PW;c.height=PH;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);P.pages.push(c);P.x=x;P.y=PM+10};P.need=h=>{if(P.y+h>PH-PF-10){P.add();return 1}return 0};P.add();return P}
 function fit(x,s,w){s=String(s??'');if(!w||x.measureText(s).width<=w)return s;while(s.length>1&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
 function tx2(x,s,X,Y,o={}){let z=o.s||22,f=()=>`${o.b?'700 ':''}${z}px ${FONT}`;x.font=f();s=String(s??'');
@@ -707,14 +708,16 @@ function drawLogo(x,X,Y,sz){let k=sz/512;x.save();x.translate(X,Y);x.scale(k,k);
  [[146,186,76,'#ffffffeb'],[228,142,120,'#ffffffeb'],[310,90,172,'#ffd166']].forEach(([a,b,h,c])=>{x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(a,b,56,h,10):x.rect(a,b,56,h);x.fill()});
  x.textAlign='center';x.textBaseline='alphabetic';try{x.letterSpacing='4px'}catch(e){}x.fillStyle='#fff';x.font='800 100px Arial,Helvetica,sans-serif';x.fillText('SBM',258,358);
  try{x.letterSpacing='9px'}catch(e){}x.fillStyle='#d6f5e4';x.font='700 30px Arial,Helvetica,sans-serif';x.fillText('SERVICES',260,412);try{x.letterSpacing='0px'}catch(e){}x.restore()}
-function pHead(P,title,sub){let x=P.x,B=biz();x.fillStyle=grad(x,0,PW,['#0f5132','#198754','#20c997']);x.fillRect(0,0,PW,340);
- x.fillStyle='#ffffff14';x.beginPath();x.arc(PW-70,20,190,0,7);x.fill();x.beginPath();x.arc(PW-300,330,100,0,7);x.fill();x.fillStyle='#ffffff10';x.beginPath();x.arc(120,350,140,0,7);x.fill();
- drawLogo(x,PM,34,136);let X0=PM+164,W=PW-X0-PM,ph=[B.phone?t('phone')+': '+B.phone:'',B.gst?'GSTIN: '+B.gst:''].filter(Boolean).join('    ·    ');
- tx2(x,B.name,X0,86,{s:46,b:1,c:'#fff',w:W});tx2(x,B.tag,X0,122,{s:22,c:'#d6f5e4',w:W});
- let yy=156;if(B.addr){tx2(x,B.addr,X0,yy,{s:21,c:'#eafff3',w:W});yy+=32}if(ph)tx2(x,ph,X0,yy,{s:21,b:1,c:'#fff7c2',w:W});
- x.fillStyle='#ffffff40';x.fillRect(PM,218,PW-2*PM,2);
- tx2(x,SN(),PM,276,{s:48,b:1,c:'#fff',w:PW-2*PM});tx2(x,title,PM,322,{s:28,b:1,c:'#fff7c2',w:PW-2*PM-430});tx2(x,sub,PW-PM,322,{s:22,c:'#e8fff1',a:'right',w:420});
+function pHead(P,title,sub){let x=P.x,B=biz(),W=PW-2*PM;x.fillStyle=grad(x,0,PW,['#0f5132','#198754','#20c997']);x.fillRect(0,0,PW,340);
+ x.fillStyle='#ffffff14';x.beginPath();x.arc(PW-70,20,190,0,7);x.fill();x.beginPath();x.arc(PW-300,330,100,0,7);x.fill();
+ let L=[[B.phone&&t('phone')+': '+B.phone,B.gst&&'GSTIN: '+B.gst].filter(Boolean).join('    ·    '),B.email&&'✉ '+B.email,B.addr].filter(Boolean),yy=122;
+ tx2(x,B.name,PM,86,{s:60,b:1,c:'#fff',w:W,sh:1});
+ L.forEach(q=>{tx2(x,q,PM,yy,{s:24,b:1,c:'#fff7c2',w:W});yy+=34});
+ x.fillStyle='#ffffff40';x.fillRect(PM,226,W,2);
+ tx2(x,title,PM,290,{s:38,b:1,c:'#fff',w:W-430});tx2(x,sub,PW-PM,290,{s:23,c:'#e8fff1',a:'right',w:420});
  P.y=376}
+function pFoot(P){let x=P.x,y=PH-100;x.fillStyle='#e1ebe5';x.fillRect(PM,y-18,PW-2*PM,2);drawLogo(x,PM,y,64);
+ tx2(x,'SBM Services',PM+84,y+28,{s:26,b:1,c:'#0f5132'});tx2(x,'sbmservices14@gmail.com',PM+84,y+56,{s:21,c:'#4d5b53'})}
 function pSec(P,s,c='#198754'){P.need(80);let x=P.x;rr(x,PM,P.y,10,38,5,c);tx2(x,s,PM+24,P.y+30,{s:29,b:1,c:'#16201b',w:PW-2*PM-30});P.y+=62}
 function pKpi(P,list,n=3){let gap=20,w=(PW-2*PM-gap*(n-1))/n,h=128;for(let i=0;i<list.length;i++){if(i%n==0){if(i)P.y+=h+gap;P.need(h)}let k=list[i],X=PM+(i%n)*(w+gap),Y=P.y,x=P.x;
  rr(x,X,Y,w,h,20,k.c+'1c');rr(x,X,Y,12,h,6,k.c);x.fillStyle=k.c+'26';x.beginPath();x.arc(X+w-40,Y+40,26,0,7);x.fill();tx2(x,k.i||'',X+w-40,Y+50,{s:26,a:'center'});
@@ -810,7 +813,7 @@ function shareDoc(kind){let d=document.createElement('div');d.className='mod';d.
  <button data-a=mail disabled style="background:#0d6efd"><span>✉</span>${t('mail')}</button><button data-a=more disabled style="background:#6f42c1"><span>📲</span>${t('moreApps')}</button>
  <button data-a=open disabled style="background:#fd7e14;grid-column:1/-1;flex-direction:row;justify-content:center"><span style="font-size:18px">🖨</span>${t('openPrint')}</button></div>
  <div class=bt><button class=o data-a=x>${t('cancel')}</button></div></div>`;document.body.append(d);d.onclick=e=>{if(e.target==d)d.remove()};d.querySelector('[data-a=x]').onclick=()=>d.remove();
- setTimeout(()=>{let o;try{o=(kind=='bill'?buildBill:kind=='stmt'?buildStmt:kind=='psum'?buildPsum:buildRep)()}catch(e){d.querySelector('[data-k=st]').textContent='⚠ '+e;return}
+ setTimeout(()=>{let o;try{o=(kind=='bill'?buildBill:kind=='stmt'?buildStmt:kind=='psum'?buildPsum:buildRep)();pFoot(o.P)}catch(e){d.querySelector('[data-k=st]').textContent='⚠ '+e;return}
   let name=o.name.replace(/[\\/:*?"<>|]+/g,'_'),F=new File([pdfBytes(o.P.pages)],name,{type:'application/pdf'}),canF=!!(navigator.canShare&&navigator.canShare({files:[F]}));
   d.querySelector('[data-k=st]').textContent='✅ '+t('ready',{n:o.P.pages.length})+' · '+(F.size/1024/1024).toFixed(1)+' MB';d.querySelectorAll('[data-a]').forEach(b=>b.disabled=false);
   const sh=async()=>{try{await navigator.share({files:[F],title:name,text:o.msg});return 1}catch(e){return e.name=='AbortError'?1:0}};
@@ -864,7 +867,7 @@ function bkPick(data){let m=new Map(data.filter(x=>x&&x.id&&x.del!=3).map(x=>[x.
  d.querySelector('[data-k=all]').onchange=e=>boxes.forEach(c=>c.checked=e.target.checked);
  d.querySelector('[data-k=go]').onclick=()=>run(boxes.filter(c=>c.checked).map(c=>a[c.dataset.i]));
  d.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>run([a[b.dataset.one]]))}
-function saveBiz(){put({...(byId('cfg')||{}),id:'cfg',type:'cfg',name:g('bn').trim(),phone:g('bp').trim(),addr:g('ba').trim(),gst:g('bg').trim(),tag:g('bt').trim()});toast(t('saved'));r()}
+function saveBiz(){put({...(byId('cfg')||{}),id:'cfg',type:'cfg',name:g('bn').trim(),phone:g('bp').trim(),email:g('be').trim(),addr:g('ba').trim(),gst:g('bg').trim(),tag:g('bt').trim()});toast(t('saved'));r()}
 V.bak=()=>{let on=GC&&localStorage.gc,B=byId('cfg')||{},b=biz();
  return `<div class=card><div class=hd><h4>${t('lang')}</h4><select onchange="setLang(this.value)" style="max-width:200px"><option value=kn ${LANG=='kn'?'selected':''}>ಕನ್ನಡ</option><option value=en ${LANG=='en'?'selected':''}>English</option><option value=hi ${LANG=='hi'?'selected':''}>हिंदी</option></select></div></div><div class=card><div class=hd><h4>🔑 ${sbmT('lic2')}</h4><button onclick="sbmLogout()">${sbmT('lo')}</button></div>${licInfo()}</div>
  <div class=card><div class=hd><h4>${t('syncT')}</h4><b class="${on?'ok':'red'}">${on?t('on'):t('off')}</b></div>
@@ -873,7 +876,7 @@ V.bak=()=>{let on=GC&&localStorage.gc,B=byId('cfg')||{},b=biz();
  <button onclick="sync(true)" ${GC?'':'disabled'}>${on?t('syncNow'):t('startSync')}</button>${on?`<button class=o onclick=driveRestore()>${t('driveRestore')}</button><button class=o onclick=gOff()>${t('stopSync')}</button>`:''}
  <div class=note>${t('syncInfo')}<br>${t('tapInfo')}</div></div>
  <div class=card><h4>${t('shops')}</h4>${L('shop').map(s=>{let c=cnt(s.id);return `<div class=li><span><b>${esc(s.name)}</b> ${s.id==cur?`<span class="tag S">${t('current')}</span>`:''}<br><small class=mu>${c.t} ${t('entries')} · ${c.p} ${t('party')}</small></span><span style="white-space:nowrap"><button class=s onclick="renShop('${s.id}')">✏ ${t('edit')}</button><button class="s r" onclick="delShop('${s.id}')">🗑 ${t('del')}</button></span></div>`}).join('')||NO()}<button onclick=addShop()>${t('newShopBtn')}</button></div>
- <div class=card><h4>${t('bizT')}</h4><div class=g><label>${t('bizName')}<input id=bn value="${esc(b.name)}"></label><label>${t('phone')}<input id=bp type=tel value="${esc(B.phone||b.phone)}"></label><label>${t('address')}<input id=ba value="${esc(B.addr)}"></label><label>${t('gst')}<input id=bg value="${esc(B.gst)}"></label><label style="grid-column:1/-1">${t('tagline')}<input id=bt value="${esc(B.tag)}" placeholder="${esc(t('defTag'))}"></label></div><button onclick=saveBiz()>💾 ${t('save')}</button></div>
+ <div class=card><h4>${t('bizT')}</h4><div class=g><label>${t('bizName')}<input id=bn value="${esc(b.name)}"></label><label>${t('phone')}<input id=bp type=tel value="${esc(B.phone||b.phone)}"></label><label>Email<input id=be type=email value="${esc(B.email||b.email)}"></label><label>${t('address')}<input id=ba value="${esc(B.addr)}"></label><label>${t('gst')}<input id=bg value="${esc(B.gst)}"></label><label style="grid-column:1/-1">${t('tagline')}<input id=bt value="${esc(B.tag)}" placeholder=""></label></div><button onclick=saveBiz()>💾 ${t('save')}</button></div>
  <div class=card><h4>${t('fileBak')}</h4><p style="margin:0;font-size:13.5px">${t('lastFile')}: <b>${localStorage.lb?fd(localStorage.lb):'—'}</b></p><button onclick=exp()>${t('download')}</button><button onclick=shr()>${t('shareFile')}</button>
  <label style="margin-top:12px">${t('openBak')}<input type=file accept=".json,application/json" onchange=imp(this.files[0])></label></div>
  ${binCard()}
@@ -946,13 +949,13 @@ function forgot(lk){let d=document.createElement('div');d.className='mod';
  d.querySelector('[data-k=ok]').onclick=()=>{let v=recN(d.querySelector('[data-k=c]').value);if(localStorage.pinrec&&v&&hh(v)==localStorage.pinrec){localStorage.removeItem('pin');localStorage.removeItem('pinrec');sessionStorage.ok=1;d.remove();lk.remove();toast(t('pinReset'),5000);r()}else toast(t('recBad'))};
  d.querySelector('[data-k=w]').onclick=()=>inp(t('wipeAsk'),'',v=>{v.trim().toUpperCase()=='DELETE'?wipeAll():toast(t('recBad'))})}
 function lock(){localStorage.removeItem("pin");localStorage.removeItem("pinrec");}
-function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localStorage.cur=cur;$('#lng').value=LANG;
+function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localStorage.cur=cur;fillHead();$('#lng').value=LANG;
  $('#shop').innerHTML=S.length?S.map(s=>`<option value=${s.id} ${s.id==cur?'selected':''}>🏪 ${esc(s.name)}</option>`).join(''):`<option>${t('noShop')}</option>`;
  $('#nav').innerHTML=N.map(([k,i,l])=>`<a class="${k==tab||(k=='pay'&&(tab=='stmt'||tab=='psum'))||(k=='entry'&&tab=='bill')?'on':''}" onclick="go('${k}')"><span>${i}</span>${t(l)}</a>`).join('');
  $('#m').innerHTML=!cur&&tab!='bak'?`<div class=card style="text-align:center;padding:30px 16px"><div style="font-size:44px">🏪</div><h3>${t('welcome')}</h3><p class=mu>${t('addShopFirst')}</p><button onclick=addShop()>${t('addShopBtn')}</button><p class=mu style="font-size:13px;margin-top:18px"><a href="#" onclick="go('bak');return false">${t('haveData')}</a></p></div>`:(V[tab]||V.dash)();
  if(tab=='entry'){if(EDIT)fillE();pkAll()}cl()}
 document.documentElement.lang=LANG;
-$('.ic').innerHTML=LOGO;
+
 sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen()}).then(load).then(async()=>{await sbmCloudPull();if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}lock();r();sbmCloudSave();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
  if(GC&&navigator.onLine)gsi();

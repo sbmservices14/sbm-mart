@@ -71,7 +71,7 @@ function verify_(p,lockAlreadyHeld){
     const dev=x.devices;
     if(!dev.includes(device)){if(dev.length>=x.limit)return {ok:false,status:'DEVICE_LIMIT',limit:x.limit};dev.push(device);sheet_().getRange(f.row,11).setValue(dev.join(','));}
     sheet_().getRange(f.row,12).setValue(now);
-    return {ok:true,status:'ACTIVE',shopId:x.shopId,shopName:x.shopName,owner:x.owner,plan:x.plan,expiry:x.expiry,deviceLimit:x.limit,devices:dev,serverTime:now.toISOString()};
+    return {ok:true,status:'ACTIVE',shopId:x.shopId,shopName:x.shopName,owner:x.owner,phone:x.phone,plan:x.plan,expiry:x.expiry,deviceLimit:x.limit,devices:dev,serverTime:now.toISOString()};
   }finally{if(lk)lk.releaseLock()}
 }
 function activate_(p){let key=normKey_(p.key),device=String(p.device||'');let f=find_(key);if(!f)return {ok:false,status:'INVALID'};let x=f.data;if(x.status!=='ACTIVE')return {ok:false,status:x.status};return verify_({key,device})}
