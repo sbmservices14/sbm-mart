@@ -1,0 +1,854 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>SBM Services</title>
+<style>
+:root{--c:#0f5132;--c2:#198754;--c3:#e7f3ec;--bg:#f2f5f3;--t:#17211c;--cd:#fff;--m:#66736b;--bd:#e1e7e3;--red:#c62828;--red2:#fdecec;--sh:0 1px 2px #0000000a,0 6px 16px #0000000a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1310;--t:#e3eae5;--cd:#17201a;--m:#92a098;--bd:#26312a;--c3:#1b2c22;--red2:#3a1b1b;--sh:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Kannada","Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--t);padding-bottom:78px}
+header{background:linear-gradient(120deg,var(--c),var(--c2));color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:6;box-shadow:0 2px 10px #0003}
+.lg{display:flex;align-items:center;gap:10px;flex:1;min-width:150px}
+.lg .ic{width:40px;height:40px;border-radius:11px;overflow:hidden;flex:none;box-shadow:0 1px 6px #0004}.lg .ic svg{display:block;width:100%;height:100%}
+.lg b{font-size:17px;letter-spacing:.4px;display:block;line-height:1.1}.lg small{font-size:10.5px;opacity:.85;display:block}
+#cl{background:#ffffff24;border:1px solid #ffffff45;color:#fff;border-radius:20px;padding:5px 11px;font-size:12px;margin:0;font-weight:600;white-space:nowrap}
+#lng{background:#ffffff24;border:1px solid #ffffff45;color:#fff;border-radius:20px;padding:4px 6px;font-size:12px;font-weight:700}#lng option{color:#000;background:#fff}
+.sh{display:flex;gap:6px;align-items:center}
+.sh select{background:#ffffff1f;color:#fff;border:1px solid #ffffff4d;max-width:40vw;font-weight:600}.sh select option{color:#000;background:#fff}
+.sh button{background:#fff;color:var(--c);margin:0;padding:8px 11px;line-height:1}.sh button.hd2{background:#ffffff26;color:#fff;border:1px solid #ffffff45}
+@media(max-width:640px){.sh{width:100%}.sh select{flex:1;max-width:none}}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);z-index:6;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px #0000000f}
+nav a{flex:1;text-align:center;font-size:10.5px;padding:7px 1px 6px;cursor:pointer;color:var(--m);user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+nav a span{display:block;font-size:19px;line-height:1.3}nav a.on{color:var(--c2);font-weight:700}
+@media(min-width:820px){nav{position:static;justify-content:center;border:0;border-bottom:1px solid var(--bd);box-shadow:none}nav a{flex:none;font-size:14px;padding:12px 16px;border-bottom:3px solid transparent}nav a span{display:inline;font-size:15px;margin-right:6px}nav a.on{border-color:var(--c2)}body{padding-bottom:24px}}
+main{padding:12px;max-width:1100px;margin:auto}
+h2,h3,h4{margin:2px 0 10px}h4{font-size:15px}
+.card{background:var(--cd);border-radius:14px;padding:14px;margin:12px 0;box-shadow:var(--sh);border:1px solid var(--bd)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hd h4,.hd h3{margin:0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12px;gap:4px;color:var(--m);font-weight:600}
+input,select,button{font:inherit;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--t);min-width:0}
+input:focus,select:focus{outline:2px solid var(--c2);outline-offset:-1px}
+button{background:var(--c2);color:#fff;border:0;cursor:pointer;margin:10px 6px 0 0;font-weight:600}
+button:active{transform:scale(.97)}button:disabled{opacity:.5}
+button.s{background:var(--c3);color:var(--c2);padding:5px 9px;font-size:12px;margin:2px}
+button.r{background:var(--red);color:#fff}button.s.r{background:var(--red2);color:var(--red)}
+button.o{background:transparent;color:var(--t);border:1px solid var(--bd)}
+button.big{padding:11px 16px;font-size:15px;background:linear-gradient(120deg,#0f5132,#198754 60%,#20c997)}
+.w{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.3px;background:var(--bg);white-space:nowrap}
+td,th{padding:8px 7px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.n{text-align:right;white-space:nowrap}.act{white-space:nowrap;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--bd)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:12px 0}
+.k>div{background:var(--cd);padding:13px 14px;border-radius:14px;border:1px solid var(--bd);box-shadow:var(--sh);position:relative;overflow:hidden}
+.k>div:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--a,#198754)}
+.k small{color:var(--m);font-weight:600;font-size:12px}.k b{display:block;font-size:clamp(14px,4.6vw,21px);margin-top:2px;white-space:nowrap;line-height:1.25}
+.k.kw{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.k.kw b{font-size:clamp(18px,6vw,22px)}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 12px}
+.cv{width:100%;height:auto;max-height:260px;display:block;margin:0 auto}.cv text{fill:var(--m);font-size:10px}.cv .gl{stroke:var(--bd);stroke-dasharray:3 3}.cv .vl{fill:var(--t);font-size:9px}
+.lgd{font-size:12px;color:var(--m);margin-top:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+.b{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;margin:9px 0;font-size:12.5px}
+.b span{overflow-wrap:anywhere;grid-column:1}.b em{grid-column:2;grid-row:1;text-align:right}.b div{grid-column:1/-1;background:var(--bg);border-radius:5px;height:10px;overflow:hidden}
+.b i{display:block;height:100%;background:linear-gradient(90deg,var(--c2),#20c997);border-radius:5px;min-width:3px}.b em{font-style:normal;font-weight:600}
+.red{color:var(--red)}.ok{color:var(--c2)}.mu{color:var(--m)}
+.warn{background:#fff4d6;color:#6b4e00;padding:10px 12px;border-radius:10px;margin:12px 0 0;font-size:13.5px;border:1px solid #f3dc9a;cursor:pointer}
+@media(prefers-color-scheme:dark){.warn{background:#3a3010;color:#f3dc9a;border-color:#5a4a15}}
+.note{background:var(--c3);padding:10px 12px;border-radius:10px;font-size:13px;margin:10px 0}
+.tag{font-size:11px;padding:2px 7px;border-radius:20px;font-weight:700;white-space:nowrap}.tag.S{background:#e3f4ea;color:#146c43}.tag.P{background:#e3edff;color:#0a58ca}.tag.E{background:#f1e6ff;color:#6f42c1}
+@media(prefers-color-scheme:dark){.tag.S{background:#163a26;color:#7ddca6}.tag.P{background:#16264a;color:#8db4ff}.tag.E{background:#2c1d45;color:#c9a8ff}}
+.bl{color:#0a58ca}@media(prefers-color-scheme:dark){.bl{color:#8db4ff}}
+.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.ag div{background:var(--bg);border-radius:10px;padding:8px 4px;text-align:center;font-size:11px;color:var(--m)}.ag b{display:block;font-size:14px;color:var(--t);margin-top:2px}.ag .hot b{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{margin:2px 0;padding:11px 15px;font-size:15px;background:var(--c3);color:var(--c2)}
+tr.clk{cursor:pointer}
+.lgr{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 8px;align-items:baseline;font-size:12.5px;margin:5px 0}.lgr .nm{overflow-wrap:anywhere}.lgr b{text-align:right;white-space:nowrap}.lgr .pc{width:38px;text-align:right}
+.pk{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px;max-height:132px;overflow:auto}.pk button{margin:0;padding:6px 11px;font-size:13px;background:var(--c3);color:var(--c2);border-radius:18px}.pk button.on{background:var(--c2);color:#fff}.pk small{color:var(--m);font-size:11px;align-self:center}
+.mod{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:20;padding:20px;animation:f .15s}
+.bx{background:var(--cd);padding:20px;border-radius:16px;max-width:400px;width:100%;box-shadow:0 10px 40px #0005;max-height:90vh;overflow:auto}.bx h3{margin-top:0}
+.bt{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.bt button{flex:1;min-width:110px;padding:11px}
+.shg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.shg button{margin:0;padding:14px 8px;font-size:14px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px}.shg button span{font-size:24px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111e;color:#fff;padding:9px 18px;border-radius:22px;z-index:30;font-size:14px;animation:f .2s;max-width:90vw;text-align:center}
+@keyframes f{from{opacity:0}}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13.5px}.li:last-child{border:0}
+@media print{header,nav,.np{display:none!important}body{background:#fff;color:#000;padding:0}.card{box-shadow:none;border:0}.cv text{fill:#000}main{max-width:none}}
+</style></head><body>
+<header><div class=lg><div class=ic></div><div><b>SBM Services</b><small>Suchithra Business Management Services</small></div></div>
+<select id=lng onchange="setLang(this.value)"><option value=kn>ಕನ್ನಡ</option><option value=en>English</option><option value=hi>हिंदी</option></select>
+<button id=cl onclick="GC?sync(true):go('bak')"></button>
+<div class=sh><select id=shop onchange="cur=this.value;r()"></select><button onclick=addShop() title="+">＋</button><button class=hd2 onclick="renShop(cur)" title="✏">✏</button><button class=hd2 onclick="delShop(cur)" title="🗑">🗑</button></div></header>
+<nav id=nav></nav><main id=m></main>
+<script>
+/* ================= SBM online license gate ================= */
+const SBM_LICENSE_API = 'https://script.google.com/macros/s/AKfycbzPSL-jBVuCrZ9TU6QI_S0zH6lZhlWp1DBotTM-GcFOhrcnEJveEXlWNGJxu62YxNKU5Q/exec'; // configure after Apps Script deployment
+const SBM_DEVICE_KEY = 'sbm_device_id_v1';
+const sbmDevice = () => { let v=localStorage.getItem(SBM_DEVICE_KEY); if(!v){v=(crypto.randomUUID?crypto.randomUUID():('dev-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(SBM_DEVICE_KEY,v)} return v };
+const SBM_OFFLINE_LEASE_DAYS=30;
+const SBT={
+title:['SBM Services — License','SBM Services — ಪರವಾನಗಿ','SBM Services — लाइसेंस'],
+intro:['Register your shop first. After the admin approves it, you will get an Activation Key.','ಮೊದಲು ಅಂಗಡಿ ನೋಂದಣಿ ಮಾಡಿ. Admin ಅನುಮೋದಿಸಿದ ನಂತರ ನಿಮಗೆ Activation Key ಸಿಗುತ್ತದೆ.','पहले अपनी दुकान रजिस्टर करें। Admin के अनुमोदन के बाद आपको Activation Key मिलेगी।'],
+s1:['New shop? Register here (first time only)','ಹೊಸ ಅಂಗಡಿಯೇ? ಇಲ್ಲಿ ನೋಂದಣಿ ಮಾಡಿ (ಮೊದಲ ಬಾರಿ ಮಾತ್ರ)','नई दुकान? यहाँ रजिस्टर करें (केवल पहली बार)'],
+tabReg:['Register','ನೋಂದಣಿ','रजिस्टर'],tabAdmin:['Admin','ಅಡ್ಮಿನ್','एडमिन'],adUser:['Admin username','Admin ಬಳಕೆದಾರ ಹೆಸರು','Admin यूज़रनेम'],adPass:['Admin password','Admin ಪಾಸ್‌ವರ್ಡ್','Admin पासवर्ड'],adPanel:['Admin Panel','ಅಡ್ಮಿನ್ ಪ್ಯಾನೆಲ್','एडमिन पैनल'],refresh:['Refresh','ರಿಫ್ರೆಶ್','रीफ़्रेश'],addShop:['Add new shop','ಹೊಸ ಅಂಗಡಿ ಸೇರಿಸಿ','नई दुकान जोड़ें'],limit:['Device limit','Device ಮಿತಿ','Device सीमा'],days:['Days','ದಿನಗಳು','दिन'],makeKey:['Create key now','ಈಗಲೇ Key ರಚಿಸಿ','अभी Key बनाएँ'],add:['Add','ಸೇರಿಸಿ','जोड़ें'],search:['Search shop / phone / key','ಅಂಗಡಿ / ಫೋನ್ / Key ಹುಡುಕಿ','दुकान / फ़ोन / Key खोजें'],approve:['Approve + Key','ಅನುಮೋದಿಸಿ + Key','अनुमोदन + Key'],extend:['Extend validity','ಅವಧಿ ವಿಸ್ತರಿಸಿ','अवधि बढ़ाएँ'],suspend:['Suspend','ನಿಲ್ಲಿಸಿ','रोकें'],react:['Reactivate','ಮತ್ತೆ ಆರಂಭಿಸಿ','फिर चालू करें'],devices:['Devices','Devices','Devices'],resetDev:['Reset all devices','ಎಲ್ಲಾ devices ತೆರವು','सभी devices हटाएँ'],remove:['Remove','ತೆಗೆಯಿರಿ','हटाएँ'],pays:['Payment requests','ಪಾವತಿ ವಿನಂತಿಗಳು','भुगतान अनुरोध'],rej:['Reject','ತಿರಸ್ಕರಿಸಿ','अस्वीकार'],expiry:['Expiry','ಮುಕ್ತಾಯ','समाप्ति'],lastSeen:['Last seen','ಕೊನೆಯ ಬಳಕೆ','आखिरी उपयोग'],done:['Done ✔','ಆಯಿತು ✔','हो गया ✔'],askDays:['Extend by how many days?','ಎಷ್ಟು ದಿನ ವಿಸ್ತರಿಸಬೇಕು?','कितने दिन बढ़ाने हैं?'],askLimit:['New device limit (1-50)','ಹೊಸ device ಮಿತಿ (1-50)','नई device सीमा (1-50)'],conf:['Are you sure?','ಖಚಿತವೇ?','क्या आप सुनिश्चित हैं?'],noShops:['No shops yet','ಇನ್ನೂ ಅಂಗಡಿಗಳಿಲ್ಲ','अभी कोई दुकान नहीं'],copied:['Key copied','Key ನಕಲಾಗಿದೆ','Key कॉपी हुई'],waMsg:['Your SBM Services Activation Key: {k}\nShop: {s}\nOpen the app → Login tab → enter this key.','ನಿಮ್ಮ SBM Services Activation Key: {k}\nಅಂಗಡಿ: {s}\nApp ತೆರೆದು → ಲಾಗಿನ್ ಟ್ಯಾಬ್ → ಈ Key ಹಾಕಿ.','आपकी SBM Services Activation Key: {k}\nदुकान: {s}\nApp खोलें → लॉगिन टैब → यह Key डालें।'],tabLogin:['Login','ಲಾಗಿನ್','लॉगिन'],lic2:['License','ಪರವಾನಗಿ','लाइसेंस'],lo:['Logout','ಲಾಗೌಟ್','लॉगआउट'],
+loQ:['Logout from this device? Your shop data stays on this device and you can login again with your key.','ಈ device ನಿಂದ ಲಾಗೌಟ್ ಆಗಬೇಕೇ? ನಿಮ್ಮ ಡೇಟಾ ಇಲ್ಲೇ ಉಳಿಯುತ್ತದೆ; Key ಹಾಕಿ ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಬಹುದು.','इस device से लॉगआउट करें? आपका डेटा यहीं रहेगा; Key डालकर फिर लॉगिन कर सकते हैं।'],
+loginHelp:['Enter the Activation Key you received from the admin. Use the same key to login on another phone/PC (device limit applies). Lost your key? Contact the admin.','Admin ನೀಡಿದ Activation Key ಹಾಕಿ. ಬೇರೆ ಫೋನ್/PC ಯಲ್ಲಿ ಲಾಗಿನ್ ಮಾಡಲು ಇದೇ Key ಬಳಸಿ (device ಮಿತಿ ಅನ್ವಯಿಸುತ್ತದೆ). Key ಕಳೆದುಹೋದರೆ Admin ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ.','Admin से मिली Activation Key डालें। दूसरे फ़ोन/PC पर लॉगिन के लिए यही Key उपयोग करें (device सीमा लागू)। Key खो गई? Admin से संपर्क करें।'],
+s2:['Login with your Activation Key','Activation Key ಮೂಲಕ ಲಾಗಿನ್','Activation Key से लॉगिन'],
+shop:['Shop name','ಅಂಗಡಿ ಹೆಸರು','दुकान का नाम'],
+owner:['Owner email / login','ಮಾಲೀಕರ ಇಮೇಲ್ / Login','मालिक का ईमेल / लॉगिन'],
+phone:['Mobile number','ಮೊಬೈಲ್ ಸಂಖ್ಯೆ','मोबाइल नंबर'],
+phPh:['10-digit mobile','10 ಅಂಕೆಯ ಮೊಬೈಲ್','10 अंकों का मोबाइल'],
+reg:['Send registration request','ನೋಂದಣಿ ವಿನಂತಿ ಕಳುಹಿಸಿ','रजिस्ट्रेशन अनुरोध भेजें'],
+key:['Activation Key (given by admin)','Admin ನೀಡಿದ Activation Key','Admin की दी हुई Activation Key'],
+act:['Login','ಲಾಗಿನ್','लॉगिन'],
+test:['🔌 Test server connection','🔌 ಸರ್ವರ್ ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಿ','🔌 सर्वर कनेक्शन जाँचें'],
+sending:['Sending registration…','ನೋಂದಣಿ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…','रजिस्ट्रेशन भेजा जा रहा है…'],
+regDone:['Registration sent ✔ Wait for admin approval. When you receive your Key, enter it here on the Login tab.','ನೋಂದಣಿ ಕಳುಹಿಸಲಾಗಿದೆ ✔ Admin ಅನುಮೋದನೆಗೆ ಕಾಯಿರಿ. Key ಬಂದ ನಂತರ ಇಲ್ಲೇ ಲಾಗಿನ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಹಾಕಿ.','रजिस्ट्रेशन भेज दिया ✔ Admin के अनुमोदन का इंतज़ार करें। Key मिलने पर यहीं लॉगिन टैब में डालें।'],
+checking:['Checking license…','ಪರವಾನಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…','लाइसेंस जाँचा जा रहा है…'],
+needKey:['Enter the Activation Key','Activation Key ನಮೂದಿಸಿ','Activation Key डालें'],
+needShop:['Enter shop name and owner email or mobile','ಅಂಗಡಿ ಹೆಸರು ಮತ್ತು ಇಮೇಲ್ ಅಥವಾ ಮೊಬೈಲ್ ನಮೂದಿಸಿ','दुकान का नाम और ईमेल या मोबाइल डालें'],
+testing:['Testing connection…','ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ…','कनेक्शन जाँचा जा रहा है…'],
+testOk:['Server connected ✔','ಸರ್ವರ್ ಸಂಪರ್ಕ ಯಶಸ್ವಿ ✔','सर्वर कनेक्ट हो गया ✔'],
+testBad:['Server replied, but not correctly','ಸರ್ವರ್ ಉತ್ತರ ಸರಿ ಇಲ್ಲ','सर्वर का उत्तर सही नहीं है'],
+okOpen:['Activated. Opening…','ಸಕ್ರಿಯವಾಗಿದೆ. ತೆರೆಯಲಾಗುತ್ತಿದೆ…','चालू हो गया। खुल रहा है…'],
+notcfg:['Apps Script URL is not configured','Apps Script URL configured ಆಗಿಲ್ಲ','Apps Script URL सेट नहीं है'],
+lic:['License: ','ಪರವಾನಗಿ: ','लाइसेंस: '],
+INVALID:['Wrong Activation Key. Copy it exactly (SBM-...).','ತಪ್ಪಾದ Activation Key. ಸರಿಯಾಗಿ ನಕಲಿಸಿ (SBM-...).','गलत Activation Key। ठीक से कॉपी करें (SBM-...)।'],
+PENDING:['Your registration is waiting for admin approval.','ನಿಮ್ಮ ನೋಂದಣಿ Admin ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ.','आपका रजिस्ट्रेशन Admin के अनुमोदन की प्रतीक्षा में है।'],
+SUSPENDED:['This license is suspended. Contact the admin.','ಈ ಪರವಾನಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ. Admin ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ.','यह लाइसेंस रोका गया है। Admin से संपर्क करें।'],
+EXPIRED:['License expired. Maintenance renewal is needed.','ಪರವಾನಗಿ ಅವಧಿ ಮುಗಿದಿದೆ. Maintenance renewal ಬೇಕು.','लाइसेंस की अवधि समाप्त। Maintenance renewal ज़रूरी है।'],
+DEVICE_LIMIT:['Device limit of this shop is full. Ask admin to increase it.','ಈ ಅಂಗಡಿಯ device ಮಿತಿ ತುಂಬಿದೆ. Admin ಮೂಲಕ ಹೆಚ್ಚಿಸಿ.','इस दुकान की device सीमा पूरी है। Admin से बढ़वाएँ।'],
+fail:['Cannot reach license server','License server ಸಂಪರ್ಕ ವಿಫಲ','License server से संपर्क नहीं हो पाया'],
+e_LOGIN:['Web App access is not "Anyone" (Google login is being asked). Deploy → Manage deployments → Edit → Who has access: Anyone → New version → Deploy.','Web App ಗೆ "Who has access = Anyone" ಆಗಿಲ್ಲ. Deploy → Manage deployments → Edit → Anyone → New version → Deploy.','Web App का access "Anyone" नहीं है। Deploy → Manage deployments → Edit → Anyone → New version → Deploy।'],
+e_AUTH:['Authorization is pending. Run the setup function in Apps Script, allow permissions, then deploy a New version.','ಅನುಮತಿ ಬಾಕಿ ಇದೆ. Apps Script ನಲ್ಲಿ setup Run ಮಾಡಿ Allow ಮಾಡಿ, ನಂತರ New version Deploy ಮಾಡಿ.','अनुमति बाकी है। Apps Script में setup चलाएँ, Allow करें, फिर New version Deploy करें।'],
+e_NOFUNC:['Old or empty code is deployed. Paste the new Code.gs and deploy a New version.','ಹಳೆಯ/ಖಾಲಿ ಕೋಡ್ ಇದೆ. ಹೊಸ Code.gs paste ಮಾಡಿ New version Deploy ಮಾಡಿ.','पुराना/खाली कोड deploy है। नया Code.gs paste करके New version Deploy करें।'],
+e_NOTFOUND:['Deployment URL is wrong or deleted. Put the correct /exec URL in index.html.','Deployment URL ತಪ್ಪು ಅಥವಾ ಅಳಿಸಲಾಗಿದೆ. ಸರಿಯಾದ /exec URL ಅನ್ನು index.html ನಲ್ಲಿ ಹಾಕಿ.','Deployment URL गलत या हटा हुआ है। सही /exec URL index.html में डालें।'],
+e_SCRIPTERR:['Error inside Apps Script. Check Apps Script → Executions.','Apps Script ಒಳಗೆ ದೋಷ. Apps Script → Executions ನೋಡಿ.','Apps Script के अंदर त्रुटि। Apps Script → Executions देखें।'],
+e_NETWORK:['No internet, or an ad-blocker/VPN blocks script.google.com, or the Web App is not deployed properly. Open the /exec URL in a browser and check for {"ok":true...}.','ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ, ಅಥವಾ Ad-blocker/VPN ತಡೆಯುತ್ತಿದೆ, ಅಥವಾ Web App ಸರಿಯಾಗಿ deploy ಆಗಿಲ್ಲ. ಬ್ರೌಸರ್ ನಲ್ಲಿ /exec URL ತೆರೆದು {"ok":true...} ಬರುತ್ತದೆಯೇ ನೋಡಿ.','इंटरनेट नहीं है, या Ad-blocker/VPN रोक रहा है, या Web App सही deploy नहीं है। Browser में /exec URL खोलकर {"ok":true...} देखें।'],
+e_TIMEOUT:['Server took too long. Try again shortly.','ಸರ್ವರ್ ಉತ್ತರಿಸಲು ತುಂಬಾ ಸಮಯ ತೆಗೆದುಕೊಂಡಿತು. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.','सर्वर ने बहुत समय लिया। थोड़ी देर बाद फिर कोशिश करें।']};
+function sbmAdminUI(cred){sessionStorage.sbmAdmin=JSON.stringify(cred);return new Promise(()=>{const d=document.getElementById('sbm-admin')||document.createElement('div');d.id='sbm-admin';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f2f5f3;color:#17211c;overflow:auto;padding:12px;font:14px system-ui';document.body.append(d);let S=[],P=[],F='',O={},N='';
+const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),T=sbmT;
+const A=async(a,x)=>{const r=await sbmCall({action:a,adminToken:cred.token,...(x||{})});if(!r.ok)throw new Error(r.error||r.status||'Error');return r};
+const BS='padding:7px 10px;margin:3px 3px 0 0;border-radius:8px;border:1px solid #0f5132;background:#fff;color:#0f5132;font-size:13px';
+const today=()=>new Date().toISOString().slice(0,10);
+const card=x=>{const ex=x.status==='ACTIVE'&&x.expiry&&x.expiry<today(),st=ex?'EXPIRED':x.status,col={ACTIVE:'#198754',PENDING:'#d97706'}[st]||'#c0392b',dv=x.devices||[],b=(a,t)=>`<button data-a="${a}" data-r="${x.row}" style="${BS}">${t}</button>`;
+return `<div style="background:#fff;border:1px solid #dce5df;border-radius:12px;padding:12px;margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${e(x.shopName)}</b><span style="color:#fff;background:${col};border-radius:10px;padding:2px 9px;font-size:12px">${st}</span></div><div style="color:#66736b;font-size:13px">${e(x.owner)} · ${e(x.phone)}</div>${x.key?`<div style="font-size:13px;margin:4px 0">🔑 <code data-a="cp" data-k="${e(x.key)}" style="cursor:pointer">${e(x.key)}</code></div>`:''}<div style="font-size:13px">${T('expiry')}: ${e(x.expiry||'—')} · ${T('devices')}: ${dv.length}/${x.limit} · ${T('lastSeen')}: ${e(x.lastSeen?String(x.lastSeen).slice(0,16).replace('T',' '):'—')}</div><div>${!x.key||x.status==='PENDING'?b('appr',T('approve')):b('ext',T('extend'))}${x.key?(x.status==='SUSPENDED'?b('rea',T('react')):b('sus',T('suspend'))):''}${b('lim',T('limit'))}${b('dev',T('devices'))}${x.key?b('wa','WhatsApp'):''}</div>${O[x.row]?`<div style="margin-top:8px;font-size:12px">${dv.map(id=>`<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding:4px 0"><code>${e(id.slice(0,18))}…</code><button data-a="rmd" data-r="${x.row}" data-d="${e(id)}" style="${BS}">${T('remove')}</button></div>`).join('')||'—'}${dv.length?b('rst',T('resetDev')):''}</div>`:''}</div>`};
+const listH=()=>{const f=F.toLowerCase(),l=S.filter(x=>!f||(x.shopName+' '+x.owner+' '+x.phone+' '+x.key).toLowerCase().includes(f)).reverse();return l.length?l.map(card).join(''):`<p style="color:#66736b">${T('noShops')}</p>`};
+const payH=()=>P.length?`<h3 style="color:#0f5132">${T('pays')}</h3>`+P.map(x=>`<div style="background:#fff;border:1px solid #dce5df;border-radius:12px;padding:10px;margin:8px 0"><b>${e(x.shopName)}</b> · ${e(x.plan)} · ₹${e(x.amount)} · ${e(x.method)}<br><small>${e(x.reference)} ${/^https:\/\//i.test(String(x.proofUrl||''))?`<a href="${e(x.proofUrl)}" target="_blank" rel="noopener noreferrer">proof</a>`:''}</small><br><button data-a="pok" data-r="${x.row}" style="${BS}">${T('approve')}</button><button data-a="pno" data-r="${x.row}" style="${BS}">${T('rej')}</button></div>`).join(''):'';
+const IN='padding:9px;margin:3px 0;box-sizing:border-box;width:100%';
+const draw=()=>{const l=sbmL();d.innerHTML=`<div style="max-width:720px;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0;color:#0f5132">🛡 ${T('adPanel')}</h2><span><select id="ad-lang"><option value="en" ${l=='en'?'selected':''}>English</option><option value="kn" ${l=='kn'?'selected':''}>ಕನ್ನಡ</option><option value="hi" ${l=='hi'?'selected':''}>हिंदी</option></select> <button data-a="ref" style="${BS}">⟳ ${T('refresh')}</button><button data-a="out" style="${BS}">${T('lo')}</button></span></div><p id="ad-note" style="color:#9b2525;min-height:18px;margin:6px 0;white-space:pre-wrap">${e(N)}</p>
+<div style="background:#fff;border:1px solid #dce5df;border-radius:12px;padding:12px"><b>＋ ${T('addShop')}</b><input id="ad-shop" style="${IN}" placeholder="${T('shop')}"><input id="ad-owner" style="${IN}" placeholder="${T('owner')}"><input id="ad-phone" type="tel" style="${IN}" placeholder="${T('phone')}"><div style="display:flex;gap:6px"><input id="ad-lim" type="number" value="1" min="1" max="50" style="${IN}" title="${T('limit')}"><input id="ad-days" type="number" value="365" min="1" style="${IN}" title="${T('days')}"></div><label style="font-size:13px"><input id="ad-mk" type="checkbox" checked> ${T('makeKey')} (${T('limit')} / ${T('days')})</label><button data-a="add" style="${BS};background:#0f5132;color:#fff;width:100%;padding:10px">${T('add')}</button></div><div id="ad-pay">${payH()}</div><input id="ad-q" value="${e(F)}" placeholder="🔍 ${T('search')}" style="${IN};margin-top:12px"><div id="ad-list">${listH()}</div></div>`;
+d.querySelector('#ad-lang').onchange=ev=>{localStorage.lang=ev.target.value;draw()};d.querySelector('#ad-q').oninput=ev=>{F=ev.target.value;d.querySelector('#ad-list').innerHTML=listH()}};
+const note=x=>{N=x;const n=d.querySelector('#ad-note');if(n)n.textContent=x};
+const load=async()=>{try{note('…');S=(await A('adminList')).shops||[];P=((await A('adminPayments')).payments||[]).filter(x=>x.status==='PENDING');N='';draw()}catch(er){if(/authentication|locked|configured|session expired/i.test(er.message)){sessionStorage.removeItem('sbmAdmin');alert(er.message);location.reload();return}note(er.message)}};
+const run=async f=>{try{note('…');await f();await load();note(T('done'))}catch(er){if(/authentication|locked|configured|session expired/i.test(er.message)){sessionStorage.removeItem('sbmAdmin');alert(er.message);location.reload();return}note(er.message)}};
+d.onclick=ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,r=Number(t.dataset.r),x=S.find(z=>z.row===r),g=i=>d.querySelector(i);
+if(a==='ref')return load();if(a==='out'){const token=cred.token;sessionStorage.removeItem('sbmAdmin');sbmCall({action:'adminLogout',adminToken:token}).finally(()=>location.reload());return}
+if(a==='cp'){try{navigator.clipboard.writeText(t.dataset.k);note(T('copied'))}catch(_){}return}
+if(a==='dev'){O[r]=!O[r];g('#ad-list').innerHTML=listH();return}
+if(a==='wa'){const ph=String(x.phone||'').replace(/\D/g,'').slice(-10),m=T('waMsg').replace('{k}',x.key).replace('{s}',x.shopName);window.open('https://wa.me/'+(ph.length==10?'91'+ph:'')+'?text='+encodeURIComponent(m),'_blank');return}
+if(a==='add')return run(async()=>{const mk=g('#ad-mk').checked,o=await A('adminAddShop',{shopName:g('#ad-shop').value,owner:g('#ad-owner').value,phone:g('#ad-phone').value,createKey:mk?1:'',limit:g('#ad-lim').value,days:g('#ad-days').value});if(o.key)alert('🔑 '+o.key+'\n'+T('expiry')+': '+o.expiry)});
+if(a==='appr'){const l=prompt(T('limit'),'1');if(l===null)return;const dy=prompt(T('days'),'365');if(dy===null)return;return run(async()=>{const o=await A('adminCreateKey',{row:r,plan:'LIFETIME',limit:l,days:dy});alert('🔑 '+o.key+'\n'+T('expiry')+': '+o.expiry)})}
+if(a==='ext'){const dy=prompt(T('askDays'),'365');if(dy===null)return;return run(()=>A('adminExtend',{row:r,days:dy}))}
+if(a==='lim'){const l=prompt(T('askLimit'),x.limit);if(l===null)return;return run(()=>A('adminUpdate',{row:r,limit:l}))}
+if(a==='sus'||a==='rea')return run(()=>A('adminUpdate',{row:r,status:a==='sus'?'SUSPENDED':'ACTIVE'}));
+if(a==='rmd')return run(()=>A('adminResetDevices',{row:r,device:t.dataset.d}));
+if(a==='rst'){if(confirm(T('conf')))run(()=>A('adminResetDevices',{row:r}));return}
+if(a==='pok')return run(()=>A('adminApprovePayment',{row:r}));
+if(a==='pno')return run(()=>A('adminRejectPayment',{row:r}))};
+draw();load()})}
+
+function sbmLogout(){if(confirm(sbmT('loQ'))){localStorage.removeItem('sbmLicense');location.reload()}}
+const sbmL=()=>localStorage.lang||'en';
+const sbmT=k=>{const a=SBT[k];return a?(a[{en:0,kn:1,hi:2}[sbmL()]??0]||a[0]):k};
+function sbmJsonpOnce(params,ms){return new Promise((resolve,reject)=>{if(!/^https:\/\//.test(SBM_LICENSE_API)){{const e=new Error(sbmT('notcfg'));e.cfg=1;reject(e)};return}const cb='sbmcb_'+Math.random().toString(36).slice(2);const sc=document.createElement('script');let done=false;function fin(){done=true;clearTimeout(timer);try{delete window[cb]}catch(_){window[cb]=undefined}sc.remove()}const timer=setTimeout(()=>{if(done)return;fin();const e=new Error('TIMEOUT');e.kind='TIMEOUT';reject(e)},ms||25000);window[cb]=x=>{if(done)return;fin();resolve(x)};sc.onerror=()=>{if(done)return;fin();const e=new Error('SCRIPT');e.kind='SCRIPT';reject(e)};sc.async=true;sc.referrerPolicy='no-referrer';sc.src=SBM_LICENSE_API+'?'+new URLSearchParams({...params,callback:cb,_:Date.now()}).toString();document.head.append(sc)})}
+function sbmClassify(t,st){t=String(t||'');if(/accounts\.google\.com|ServiceLogin/i.test(t))return 'LOGIN';if(/Authorization is required|requires? authori[sz]ation|ಅನುಮತಿ/i.test(t))return 'AUTH';if(/Script function not found/i.test(t))return 'NOFUNC';if(st===404||/Unable to open the file|file you have requested|does not exist/i.test(t))return 'NOTFOUND';if(/TypeError|ReferenceError|SyntaxError|Exception/i.test(t))return 'SCRIPTERR';return 'HTML'}
+async function sbmFetchJson(params){const url=SBM_LICENSE_API+'?'+new URLSearchParams({...params,_:Date.now()}).toString();const ctl=typeof AbortController!=='undefined'?new AbortController():null;const t=setTimeout(()=>ctl&&ctl.abort(),25000);let r,txt;try{r=await fetch(url,{method:'GET',redirect:'follow',credentials:'omit',cache:'no-store',signal:ctl?ctl.signal:undefined});txt=await r.text()}catch(e){const er=new Error('NETWORK');er.kind='NETWORK';throw er}finally{clearTimeout(t)}try{return JSON.parse(txt)}catch(_){const er=new Error('HTML');er.kind=sbmClassify(txt,r.status);throw er}}
+function sbmErr(e){if(e&&e.cfg)return e;const k='e_'+(e&&e.kind);return new Error(sbmT('fail')+' — '+(SBT[k]?sbmT(k):sbmT('e_NETWORK')))}
+async function sbmCall(params){if(!/^https:\/\//.test(SBM_LICENSE_API)){const e=new Error(sbmT('notcfg'));e.cfg=1;throw e};try{return await sbmJsonpOnce(params,25000)}catch(e1){try{return await sbmJsonpOnce(params,25000)}catch(e2){try{return await sbmFetchJson(params)}catch(e3){throw sbmErr(e3.kind==='NETWORK'&&e2.kind==='TIMEOUT'?e2:e3)}}}}
+function sbmJsonp(params){return sbmCall(params)}
+function sbmStatusText(s){return SBT[s]?sbmT(s):sbmT('lic')+s}
+function sbmExpOk(c){if(!c||!c.key)return false;if(c.verifiedAt&&Date.now()-c.verifiedAt>SBM_OFFLINE_LEASE_DAYS*864e5)return false;if(!c.expiry)return true;const t=new Date(String(c.expiry).slice(0,10)+'T23:59:59+05:30').getTime();return isFinite(t)&&Date.now()<=t}
+function sbmGateUI(first){return new Promise(resolve=>{let d=document.getElementById('sbm-license-gate');if(d)d.remove();d=document.createElement('div');d.id='sbm-license-gate';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f2f5f3;color:#17211c;display:grid;place-items:center;padding:18px;font:15px system-ui;overflow:auto';document.body.append(d);const V={shop:'',owner:'',phone:'',key:''};let note=first?sbmStatusText(first):'';let tab=location.hash==='#admin'?'a':((localStorage.sbmReg||first)?'l':'r');const IN='display:block;width:100%;padding:10px;margin-top:5px;box-sizing:border-box',BT='width:100%;padding:11px;border-radius:8px;margin-top:8px;font-size:15px';const q=x=>d.querySelector(x),msg=x=>{note=x;q('#sbm-msg').textContent=x},gv=i=>{const e=q(i);return e?e.value:null},save=()=>{const a=gv('#sbm-shop'),b=gv('#sbm-owner'),c=gv('#sbm-phone'),k=gv('#sbm-key');if(a!==null)V.shop=a;if(b!==null)V.owner=b;if(c!==null)V.phone=c;if(k!==null)V.key=k};
+const draw=()=>{const l=sbmL();document.documentElement.lang=l;d.innerHTML=`<section style="background:white;border:1px solid #dce5df;border-radius:16px;padding:22px;max-width:440px;width:100%;box-shadow:0 8px 30px #0002;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;color:#0f5132;font-size:19px">${sbmT('title')}</h2><select id="sbm-lang" style="padding:6px"><option value="en" ${l=='en'?'selected':''}>English</option><option value="kn" ${l=='kn'?'selected':''}>ಕನ್ನಡ</option><option value="hi" ${l=='hi'?'selected':''}>हिंदी</option></select></div><p style="color:#66736b;font-size:13px">${sbmT('intro')}</p><div style="display:flex;gap:6px;margin:12px 0"><button id="sbm-tr" style="flex:1;padding:9px;border-radius:8px;border:1px solid #0f5132;${tab=='r'?'background:#0f5132;color:#fff':'background:#fff;color:#0f5132'}">${sbmT('tabReg')}</button><button id="sbm-tl" style="flex:1;padding:9px;border-radius:8px;border:1px solid #0f5132;${tab=='l'?'background:#0f5132;color:#fff':'background:#fff;color:#0f5132'}">${sbmT('tabLogin')}</button>${(location.hash==='#admin'||tab=='a')?`<button id="sbm-ta" style="flex:1;padding:9px;border-radius:8px;border:1px solid #0f5132;${tab=='a'?'background:#0f5132;color:#fff':'background:#fff;color:#0f5132'}">🛡 ${sbmT('tabAdmin')}</button>`:''}</div>${tab=='r'?`<b style="color:#0f5132">${sbmT('s1')}</b><label style="display:block;margin:10px 0">${sbmT('shop')}<input id="sbm-shop" style="${IN}" placeholder="${sbmT('shop')}"></label><label style="display:block;margin:10px 0">${sbmT('owner')}<input id="sbm-owner" style="${IN}" placeholder="owner@example.com"></label><label style="display:block;margin:10px 0">${sbmT('phone')}<input id="sbm-phone" type="tel" style="${IN}" placeholder="${sbmT('phPh')}"></label><button id="sbm-register" style="${BT};background:#198754;color:white;border:0">${sbmT('reg')}</button>`:tab=='l'?`<b style="color:#0f5132">${sbmT('s2')}</b><label style="display:block;margin:10px 0">${sbmT('key')}<input id="sbm-key" style="${IN}" placeholder="SBM-..."></label><p style="color:#66736b;font-size:12px;margin:0">${sbmT('loginHelp')}</p><button id="sbm-activate" style="${BT};background:#0f5132;color:white;border:0">${sbmT('act')}</button>`:`<label style="display:block;margin:10px 0">${sbmT('adUser')}<input id="sbm-au" autocomplete="off" autocapitalize="off" style="${IN}"></label><label style="display:block;margin:10px 0">${sbmT('adPass')}<input id="sbm-pin" type="password" autocomplete="off" style="${IN}"></label><button id="sbm-adm" style="${BT};background:#0f5132;color:white;border:0">${sbmT('act')}</button>`}<button id="sbm-test" style="${BT};background:#fff;color:#0f5132;border:1px solid #0f5132;font-size:14px">${sbmT('test')}</button><p id="sbm-msg" style="font-size:13px;color:#9b2525;min-height:18px;white-space:pre-wrap;word-break:break-word"></p><small style="color:#66736b">Device ID: ${sbmDevice().slice(0,12)}…</small></section>`;const sv=(i,v)=>{const e=q(i);if(e)e.value=v};sv('#sbm-shop',V.shop);sv('#sbm-owner',V.owner);sv('#sbm-phone',V.phone);sv('#sbm-key',V.key);q('#sbm-msg').textContent=note;q('#sbm-tr').onclick=()=>{save();tab='r';note='';draw()};q('#sbm-tl').onclick=()=>{save();tab='l';note='';draw()};if(q('#sbm-ta'))q('#sbm-ta').onclick=()=>{save();tab='a';note='';draw()};if(tab==='a'){q('#sbm-adm').onclick=async()=>{try{const u=q('#sbm-au').value.trim(),pw=q('#sbm-pin').value;if(!u||!pw)return;msg(sbmT('checking'));const r=await sbmCall({action:'adminLogin',adminUser:u,adminPass:pw});if(!r.ok||!r.token){msg(r.error||r.status||'Login failed');return}d.remove();sbmAdminUI({token:r.token})}catch(e){msg(e.message)}}};
+q('#sbm-lang').onchange=e=>{save();localStorage.lang=e.target.value;if(typeof setLang==='function'){try{LANG=e.target.value;LI={kn:0,en:1,hi:2}[LANG]}catch(_){}}note=first?sbmStatusText(first):'';draw()};
+q('#sbm-test').onclick=async()=>{try{msg(sbmT('testing'));let x=await sbmCall({action:'ping'});msg(x&&x.ok?sbmT('testOk')+' (v'+x.version+')':sbmT('testBad'))}catch(e){msg(e.message)}};
+if(tab==='r'){q('#sbm-register').onclick=async()=>{try{save();if(!V.shop.trim()||(!V.owner.trim()&&!V.phone.trim())){msg(sbmT('needShop'));return}msg(sbmT('sending'));let x=await sbmCall({action:'register',shopName:V.shop,owner:V.owner,phone:V.phone});if(x.ok){localStorage.sbmReg='1';tab='l';note=sbmT('regDone');draw()}else msg(x.message||x.error||sbmStatusText(x.status))}catch(e){msg(e.message)}}}
+if(tab==='l'){q('#sbm-activate').onclick=async()=>{try{save();const key=V.key.trim();if(!key){msg(sbmT('needKey'));return}msg(sbmT('checking'));let x=await sbmCall({action:'verify',key,device:sbmDevice()});if(!x.ok){msg(sbmStatusText(x.status));return}localStorage.sbmLicense=JSON.stringify({...x,key,verifiedAt:Date.now()});localStorage.sbmShopName=x.shopName;localStorage.sbmReg='1';msg(sbmT('okOpen'));d.remove();resolve(x)}catch(e){msg(e.message)}}}};draw()})}
+async function sbmLicenseBoot(){if(sessionStorage.sbmAdmin){try{return sbmAdminUI(JSON.parse(sessionStorage.sbmAdmin))}catch(_){sessionStorage.removeItem('sbmAdmin')}}if(location.hash==='#admin')return sbmGateUI();let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(sbmExpOk(c)){if(navigator.onLine)sbmJsonp({action:'verify',key:c.key,device:sbmDevice()}).then(v=>{if(v.ok){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()})}else if(['INVALID','SUSPENDED','EXPIRED','PENDING'].includes(v.status)){localStorage.removeItem('sbmLicense');sbmGateUI(v.status).then(()=>location.reload())}}).catch(()=>{});return c}if(navigator.onLine&&c&&c.key){try{let v=await sbmJsonp({action:'verify',key:c.key,device:sbmDevice()});if(v.ok){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()});localStorage.sbmShopName=v.shopName;return v}localStorage.removeItem('sbmLicense');return sbmGateUI(v.status)}catch(e){}}return sbmGateUI()}
+async function sbmCloudPull(){let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(!c||!c.key||!navigator.onLine||!/^https:\/\//.test(SBM_LICENSE_API))return;try{let x=await sbmJsonp({action:'pull',key:c.key,device:sbmDevice()});if(x.ok&&Array.isArray(x.data)&&x.data.length)merge(x.data)}catch(e){}}
+async function sbmCloudSave(){let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(!c||!c.key||!navigator.onLine||!D.length||!/^https:\/\//.test(SBM_LICENSE_API))return;try{await fetch(SBM_LICENSE_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sync',key:c.key,device:sbmDevice(),data:D})})}catch(e){}}
+
+/* ================= LANGUAGE (ಕನ್ನಡ | English | हिंदी) ================= */
+const TR={
+nDash:['ಡ್ಯಾಶ್','Home','होम'],nEntry:['ಎಂಟ್ರಿ','Entry','एंट्री'],nParty:['ಪಾರ್ಟಿ','Parties','पार्टी'],nPay:['ಬಾಕಿ','Dues','बकाया'],nStock:['ಸ್ಟಾಕ್','Stock','स्टॉक'],nRep:['ವರದಿ','Reports','रिपोर्ट'],nSet:['ಸೆಟ್ಟಿಂಗ್','Settings','सेटिंग'],
+sale:['ಮಾರಾಟ','Sale','बिक्री'],purchase:['ಖರೀದಿ','Purchase','खरीद'],expense:['ಖರ್ಚು','Expense','खर्च'],direct:['ನೇರ','Walk-in','सीधा'],directCust:['ನೇರ ಗ್ರಾಹಕ','Walk-in customer','सीधा ग्राहक'],
+nodata:['ಡೇಟಾ ಇಲ್ಲ','No data','कोई डेटा नहीं'],save:['ಉಳಿಸಿ','Save','सेव करें'],saved:['ಉಳಿಸಲಾಗಿದೆ ✔','Saved ✔','सेव हो गया ✔'],cancel:['ರದ್ದು','Cancel','रद्द करें'],no:['ಬೇಡ','No','नहीं'],yesDel:['ಹೌದು, ಅಳಿಸಿ','Yes, delete','हाँ, हटाएँ'],
+edit:['ತಿದ್ದಿ','Edit','बदलें'],del:['ಅಳಿಸಿ','Delete','हटाएँ'],back:['ಹಿಂದೆ','Back','वापस'],total:['ಒಟ್ಟು','Total','कुल'],date:['ದಿನಾಂಕ','Date','तारीख'],type:['ಪ್ರಕಾರ','Type','प्रकार'],party:['ಪಾರ್ಟಿ','Party','पार्टी'],
+item:['ವಸ್ತು','Item','सामान'],brand:['ಬ್ರಾಂಡ್','Brand','ब्रांड'],qty:['ಪ್ರಮಾಣ','Qty','मात्रा'],unit:['ಯೂನಿಟ್','Unit','यूनिट'],rate:['ದರ','Rate','दर'],amount:['ಮೊತ್ತ','Amount','राशि'],paid:['ಪಾವತಿ','Paid','भुगतान'],
+mode:['ಪಾವತಿ ವಿಧ','Payment mode','भुगतान तरीका'],balance:['ಬಾಕಿ','Balance','बकाया'],days:['ದಿನ','days','दिन'],customer:['ಗ್ರಾಹಕ','Customer','ग्राहक'],supplier:['ಸರಬರಾಜುದಾರ','Supplier','सप्लायर'],
+name:['ಹೆಸರು','Name','नाम'],phone:['ಫೋನ್','Phone','फ़ोन'],address:['ವಿಳಾಸ','Address','पता'],both:['ಖರೀದಿದಾರ + ಮಾರಾಟಗಾರ','Buyer + Seller','खरीदार + विक्रेता'],quickContact:['＋ ಹೊಸ ವ್ಯಕ್ತಿ ಸೇರಿಸಿ','＋ Add new contact','＋ नया संपर्क जोड़ें'],saveContact:['ಹೆಸರು ಮತ್ತು ಮೊಬೈಲ್ ಉಳಿಸಿ','Save name & mobile','नाम और मोबाइल सेव करें'],contactSaved:['ಹೊಸ ಪಾರ್ಟಿ ಸೇರಿಸಲಾಗಿದೆ ✔','New party added ✔','नया पार्टी जोड़ा गया ✔'],others:['ಇತರೆ','Others','अन्य'],restoreBtn:['↩ ಮರಳಿ','↩ Restore','↩ वापस लाएँ'],restored:['ಮರಳಿ ಪಡೆಯಲಾಗಿದೆ ✔','Restored ✔','वापस आ गया ✔'],
+noneOk:['ಯಾವುದೂ ಇಲ್ಲ ✔','None ✔','कुछ नहीं ✔'],nothing:['ಏನೂ ಇಲ್ಲ','Nothing here','कुछ नहीं'],
+todaySale:['ಇಂದಿನ ಮಾರಾಟ','Today\'s sales','आज की बिक्री'],todayIn:['ಇಂದು ಬಂದ ಹಣ','Received today','आज मिला'],monthSale:['ಈ ತಿಂಗಳ ಮಾರಾಟ','This month\'s sales','इस महीने की बिक्री'],
+receivable:['ಬರಬೇಕಾದ ಹಣ','To receive','लेना है'],payable:['ಕೊಡಬೇಕಾದ ಹಣ','To pay','देना है'],fromN:['{n} ಜನರಿಂದ','from {n} people','{n} लोगों से'],toSup:['ಸರಬರಾಜುದಾರರಿಗೆ','to suppliers','सप्लायरों को'],
+last30:['ಕಳೆದ 30 ದಿನಗಳ ಮಾರಾಟ','Sales — last 30 days','पिछले 30 दिनों की बिक्री'],monthly:['ತಿಂಗಳವಾರು ಮಾರಾಟ vs ಖರೀದಿ','Monthly sales vs purchase','मासिक बिक्री बनाम खरीद'],byItem:['ವಸ್ತುವಾರು ಮಾರಾಟ','Sales by item','सामान अनुसार बिक्री'],
+byMode:['ಪಾವತಿ ವಿಧಾನ','Payment methods','भुगतान तरीके'],topDue:['ಹೆಚ್ಚು ಬಾಕಿ ಇರುವವರು','Highest dues','सबसे ज़्यादा बकाया'],oldStock:['{n}+ ದಿನ ಹಳೆಯ ಸ್ಟಾಕ್','Stock older than {n} days','{n}+ दिन पुराना स्टॉक'],
+noBackup:['⚠ ಇಂದು ಬ್ಯಾಕಪ್ ಆಗಿಲ್ಲ — ⚙ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ Google Drive ಸಿಂಕ್ ಆನ್ ಮಾಡಿ','⚠ No backup today — turn on Google Drive sync in ⚙ Settings','⚠ आज बैकअप नहीं हुआ — ⚙ सेटिंग में Google Drive सिंक चालू करें'],
+tapLoad:['☁ Drive ನಿಂದ ಹೊಸ ಡೇಟಾ ಪಡೆಯಲು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ','☁ Tap here to load the latest data from Drive','☁ Drive से नया डेटा लाने के लिए यहाँ टैप करें'],
+newEntry:['✍ ಹೊಸ ಎಂಟ್ರಿ','✍ New entry','✍ नई एंट्री'],editEntry:['✏ ಎಂಟ್ರಿ ತಿದ್ದುಪಡಿ','✏ Edit entry','✏ एंट्री बदलें'],noneParty:['— ನೇರ / ಇಲ್ಲ —','— Walk-in / none —','— सीधा / कोई नहीं —'],
+itemPick:['ವಸ್ತು (ಆಯ್ಕೆ/ಬರೆಯಿರಿ)','Item (pick/type)','सामान (चुनें/लिखें)'],paidIn:['ಬಂದ/ಕೊಟ್ಟ ಹಣ','Amount paid','दी/मिली राशि'],blankFull:['ಖಾಲಿ = ಪೂರ್ಣ ಮೊತ್ತ','blank = full amount','खाली = पूरी राशि'],
+saveEdit:['ತಿದ್ದುಪಡಿ ಉಳಿಸಿ','Save changes','बदलाव सेव करें'],needItem:['⚠ ವಸ್ತು ಮತ್ತು ಪ್ರಮಾಣ ಬೇಕು','⚠ Item and quantity needed','⚠ सामान और मात्रा चाहिए'],recent:['📋 ಇತ್ತೀಚಿನ ಎಂಟ್ರಿಗಳು','📋 Recent entries','📋 हाल की एंट्री'],
+searchEnt:['🔍 ಹುಡುಕಿ: ವಸ್ತು, ಪಾರ್ಟಿ, ದಿನಾಂಕ','🔍 Search item, party, date','🔍 खोजें: सामान, पार्टी, तारीख'],searchItem:['🔍 ವಸ್ತು ಹುಡುಕಿ','🔍 Search item','🔍 सामान खोजें'],bill:['ಬಿಲ್','Bill','बिल'],
+copyT:['📄 ನಕಲು — ಒಂದು ದಿನದ ಎಂಟ್ರಿ ಬೇರೆ ದಿನ/ಅಂಗಡಿಗೆ','📄 Copy a day\'s entries to another date/shop','📄 कॉपी — एक दिन की एंट्री दूसरी तारीख/दुकान में'],fromDate:['ಇಂದ ದಿನಾಂಕ','From date','इस तारीख से'],toDate:['ಗೆ ದಿನಾಂಕ','To date','इस तारीख में'],
+shop:['ಅಂಗಡಿ','Shop','दुकान'],copyBtn:['ನಕಲು ಮಾಡಿ','Copy','कॉपी करें'],pickDates:['⚠ ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ','⚠ Pick the dates','⚠ तारीख चुनें'],noEntDay:['ಆ ದಿನ ಎಂಟ್ರಿ ಇಲ್ಲ','No entries on that date','उस दिन कोई एंट्री नहीं'],
+copyQ:['📄 ನಕಲು ಮಾಡಬೇಕೇ?','📄 Copy these entries?','📄 कॉपी करें?'],copied:['{n} ಎಂಟ್ರಿ ನಕಲಾಯಿತು ✔','{n} entries copied ✔','{n} एंट्री कॉपी हुईं ✔'],yesCopy:['ಹೌದು, ನಕಲು','Yes, copy','हाँ, कॉपी करें'],entries:['ಎಂಟ್ರಿ','entries','एंट्री'],
+expT:['💸 ಖರ್ಚು ಸೇರಿಸಿ (ಬಾಡಿಗೆ, ಸಂಬಳ, ಕರೆಂಟ್...)','💸 Add expense (rent, salary, power...)','💸 खर्च जोड़ें (किराया, वेतन, बिजली...)'],category:['ವಿಭಾಗ','Category','श्रेणी'],note:['ಟಿಪ್ಪಣಿ','Note','नोट'],
+needAmt:['⚠ ಮೊತ್ತ ಹಾಕಿ','⚠ Enter amount','⚠ राशि डालें'],delQ:['🗑 ಅಳಿಸಬೇಕೇ?','🗑 Delete this?','🗑 हटाएँ?'],
+delNote:['ಬೇಕಾದರೆ ⚙ ಸೆಟ್ಟಿಂಗ್ → ♻ ರಿಸೈಕಲ್ ಬಿನ್‌ನಿಂದ ಮರಳಿ ಪಡೆಯಬಹುದು.','You can restore it later from ⚙ Settings → ♻ Recycle Bin.','बाद में ⚙ सेटिंग → ♻ रीसायकल बिन से वापस ला सकते हैं।'],
+newParty:['👥 ಹೊಸ ಪಾರ್ಟಿ (ಗ್ರಾಹಕ/ಸರಬರಾಜುದಾರ)','👥 New party (customer/supplier)','👥 नई पार्टी (ग्राहक/सप्लायर)'],editParty:['✏ ಪಾರ್ಟಿ ತಿದ್ದುಪಡಿ','✏ Edit party','✏ पार्टी बदलें'],add:['＋ ಸೇರಿಸಿ','＋ Add','＋ जोड़ें'],
+partyList:['ಪಾರ್ಟಿ ಪಟ್ಟಿ','Party list','पार्टी सूची'],needName:['⚠ ಹೆಸರು ಬೇಕು','⚠ Name needed','⚠ नाम चाहिए'],statement:['ಸ್ಟೇಟ್‌ಮೆಂಟ್','Statement','स्टेटमेंट'],
+recPay:['💰 ಪಾವತಿ ದಾಖಲಿಸಿ (ಭಾಗಶಃ ಸಹ)','💰 Record payment (partial too)','💰 भुगतान दर्ज करें (आंशिक भी)'],received:['ನನಗೆ ಬಂದದ್ದು','Received','मिला'],gave:['ನಾನು ಕೊಟ್ಟದ್ದು','Paid out','दिया'],method:['ವಿಧಾನ','Method','तरीका'],
+addPartyFirst:['ಮೊದಲು 👥 ಪಾರ್ಟಿ ಸೇರಿಸಿ.','Add a 👥 party first.','पहले 👥 पार्टी जोड़ें।'],dueList:['⏳ ಬಾಕಿ ಪಟ್ಟಿ','⏳ Dues list','⏳ बकाया सूची'],toGet:['ಬರಬೇಕು','To receive','लेना'],toGive:['ಕೊಡಬೇಕು','To pay','देना'],
+dueSince:['ಬಾಕಿ ಆರಂಭ','Due since','कब से'],recentPay:['🧾 ಇತ್ತೀಚಿನ ಪಾವತಿಗಳು','🧾 Recent payments','🧾 हाल के भुगतान'],payment:['ಪಾವತಿ','Payment','भुगतान'],
+remind:['ನಮಸ್ಕಾರ {p},\n{s} ಲೆಕ್ಕದ ಪ್ರಕಾರ ನಿಮ್ಮ ಬಾಕಿ ಹಣ *{a}*.\nದಯವಿಟ್ಟು ಪಾವತಿಸಿ. ಧನ್ಯವಾದಗಳು 🙏','Hello {p},\nAs per {s} records, your pending balance is *{a}*.\nKindly pay at the earliest. Thank you 🙏','नमस्ते {p},\n{s} के हिसाब से आपका बकाया *{a}* है।\nकृपया भुगतान करें। धन्यवाद 🙏'],
+finalBal:['ಅಂತಿಮ ಬಾಕಿ','Final balance','अंतिम बकाया'],details:['ವಿವರ','Details','विवरण'],runBal:['ಒಟ್ಟು ಬಾಕಿ','Running balance','चालू बकाया'],invoice:['ಬಿಲ್ / Invoice','Invoice','बिल / Invoice'],thanks:['ಧನ್ಯವಾದಗಳು! 🙏','Thank you! 🙏','धन्यवाद! 🙏'],
+stockT:['📦 ಸ್ಟಾಕ್ (FIFO ವಯಸ್ಸು)','📦 Stock (FIFO age)','📦 स्टॉक (FIFO उम्र)'],inQ:['ಬಂದದ್ದು','In','आया'],soldQ:['ಮಾರಾಟ','Sold','बिका'],nowQ:['ಈಗ ಇದೆ','In stock','अभी है'],age:['ವಯಸ್ಸು','Age','उम्र'],
+stockNote:['ಕೆಂಪು = {n}+ ದಿನ ಹಳೆಯದು · ಋಣ (−) = ಖರೀದಿ ಎಂಟ್ರಿ ಇಲ್ಲದೆ ಮಾರಾಟ','Red = older than {n} days · minus (−) = sold without a purchase entry','लाल = {n}+ दिन पुराना · माइनस (−) = खरीद एंट्री के बिना बिक्री'],
+from:['ಇಂದ','From','से'],to:['ವರೆಗೆ','To','तक'],all:['ಎಲ್ಲರೂ','All','सभी'],chart:['ಚಾರ್ಟ್','Chart','चार्ट'],daily:['ದಿನವಾರು','Daily','दैनिक'],monthlyG:['ತಿಂಗಳವಾರು','Monthly','मासिक'],
+thisMonth:['ಈ ತಿಂಗಳು','This month','इस महीने'],d7:['7 ದಿನ','7 days','7 दिन'],thisYear:['ಈ ವರ್ಷ','This year','इस साल'],sendRep:['📤 ವರದಿ ಕಳುಹಿಸಿ / PDF','📤 Send report / PDF','📤 रिपोर्ट भेजें / PDF'],
+salesRep:['ವ್ಯಾಪಾರ ವರದಿ','Business Report','व्यापार रिपोर्ट'],recvd:['ಬಂದ ಹಣ','Received','मिला'],net:['ನಿವ್ವಳ (ಮಾರಾಟ − ಖರೀದಿ − ಖರ್ಚು)','Net (sales − purchase − expense)','शुद्ध (बिक्री − खरीद − खर्च)'],
+saleVsPur:['ಮಾರಾಟ vs ಖರೀದಿ','Sales vs purchase','बिक्री बनाम खरीद'],byParty:['ಪಾರ್ಟಿವಾರು ಮಾರಾಟ','Sales by party','पार्टी अनुसार बिक्री'],
+byExp:['ಖರ್ಚು ವಿಭಾಗವಾರು','Expenses by category','श्रेणी अनुसार खर्च'],allEnt:['ಎಲ್ಲಾ ಎಂಟ್ರಿಗಳು','All entries','सभी एंट्री'],rangeTo:['{f} ರಿಂದ {t}','{f} to {t}','{f} से {t}'],
+shareT:['📤 ಹಂಚಿ / ಕಳುಹಿಸಿ','📤 Share / Send','📤 शेयर / भेजें'],dlPdf:['PDF ಡೌನ್‌ಲೋಡ್','Download PDF','PDF डाउनलोड'],mail:['ಇಮೇಲ್','Email','ईमेल'],moreApps:['ಇತರೆ ಆ್ಯಪ್','Other apps','अन्य ऐप'],
+openPrint:['ತೆರೆಯಿರಿ / ಪ್ರಿಂಟ್','Open / Print','खोलें / प्रिंट'],making:['PDF ತಯಾರಾಗುತ್ತಿದೆ...','Preparing PDF...','PDF बन रहा है...'],ready:['PDF ಸಿದ್ಧ ✔ — {n} ಪುಟ','PDF ready ✔ — {n} page(s)','PDF तैयार ✔ — {n} पेज'],
+dlDone:['PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು ✔','PDF downloaded ✔','PDF डाउनलोड हुआ ✔'],attach:['PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು — WhatsApp ನಲ್ಲಿ 📎 ಒತ್ತಿ ಅದನ್ನು ಸೇರಿಸಿ','PDF downloaded — in WhatsApp press 📎 to attach it','PDF डाउनलोड हुआ — WhatsApp में 📎 दबाकर जोड़ें'],
+attachMail:['PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು — ಇಮೇಲ್‌ನಲ್ಲಿ ಅಟ್ಯಾಚ್ ಮಾಡಿ','PDF downloaded — attach it to the email','PDF डाउनलोड हुआ — ईमेल में अटैच करें'],page:['ಪುಟ','Page','पेज'],share:['ಹಂಚಿ','Share','शेयर'],
+newShop:['🏪 ಹೊಸ ಅಂಗಡಿ ಹೆಸರು','🏪 New shop name','🏪 नई दुकान का नाम'],renShop:['✏ ಅಂಗಡಿ ಹೆಸರು ಬದಲಿಸಿ','✏ Rename shop','✏ दुकान का नाम बदलें'],shopAdded:['ಅಂಗಡಿ ಸೇರಿಸಲಾಗಿದೆ ✔','Shop added ✔','दुकान जुड़ गई ✔'],
+delShopQ:['🗑 ಅಂಗಡಿ ಅಳಿಸಬೇಕೇ?','🗑 Delete this shop?','🗑 दुकान हटाएँ?'],delShop2:['⚠ ಖಚಿತವಾಗಿಯೂ ಅಳಿಸಬೇಕೇ?','⚠ Are you really sure?','⚠ क्या आप पक्का हटाना चाहते हैं?'],
+delShopMsg:['<b>{s}</b> ನಿಮ್ಮ <b class=red>ಮುಖ್ಯ ಅಂಗಡಿ</b> ಆಗಿರಬಹುದು. ಇದರ ಎಲ್ಲಾ ಎಂಟ್ರಿ, ಪಾರ್ಟಿ, ಬಾಕಿ ಮರೆಯಾಗುತ್ತವೆ.','<b>{s}</b> may be your <b class=red>main shop</b>. All its entries, parties and dues will be hidden.','<b>{s}</b> आपकी <b class=red>मुख्य दुकान</b> हो सकती है। इसकी सभी एंट्री, पार्टी और बकाया छिप जाएँगे।'],
+next:['ಮುಂದೆ → ಅಳಿಸಿ','Next → Delete','आगे → हटाएँ'],keep:['ಬೇಡ, ಉಳಿಸಿ','No, keep it','नहीं, रखें'],shopDeleted:['ಅಂಗಡಿ ಅಳಿಸಲಾಗಿದೆ','Shop deleted','दुकान हटा दी गई'],current:['ಈಗಿನದು','current','मौजूदा'],
+shops:['🏪 ಅಂಗಡಿಗಳು','🏪 Shops','🏪 दुकानें'],newShopBtn:['＋ ಹೊಸ ಅಂಗಡಿ','＋ New shop','＋ नई दुकान'],noShop:['ಅಂಗಡಿ ಇಲ್ಲ','No shop','कोई दुकान नहीं'],welcome:['ಸ್ವಾಗತ!','Welcome!','स्वागत है!'],
+addShopFirst:['ಮೊದಲು ನಿಮ್ಮ ಅಂಗಡಿ ಸೇರಿಸಿ.','Add your shop to begin.','शुरू करने के लिए अपनी दुकान जोड़ें।'],addShopBtn:['＋ ಅಂಗಡಿ ಸೇರಿಸಿ','＋ Add shop','＋ दुकान जोड़ें'],
+haveData:['ಬೇರೆ ಸಾಧನದಲ್ಲಿ ಡೇಟಾ ಇದೆಯೇ? ⚙ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ Google Drive ಸಿಂಕ್ ಆನ್ ಮಾಡಿ — ಎಲ್ಲಾ ಡೇಟಾ ತಾನಾಗಿ ಬರುತ್ತದೆ.','Data on another device? Turn on Google Drive sync in ⚙ Settings — everything comes back automatically.','दूसरे डिवाइस पर डेटा है? ⚙ सेटिंग में Google Drive सिंक चालू करें — सारा डेटा अपने आप आ जाएगा।'],
+syncT:['☁ Google Drive ಆಟೋ ಸಿಂಕ್ + ಆಟೋ ರಿಸ್ಟೋರ್','☁ Google Drive auto sync + auto restore','☁ Google Drive ऑटो सिंक + ऑटो रिस्टोर'],on:['● ಆನ್','● On','● चालू'],off:['● ಆಫ್','● Off','● बंद'],
+lastSync:['ಕೊನೆಯ ಸಿಂಕ್','Last sync','आख़िरी सिंक'],pending:['ಬಾಕಿ ಬದಲಾವಣೆ','Pending changes','बाकी बदलाव'],cid:['Google Client ID (Phone ಮತ್ತು PC ಎರಡರಲ್ಲೂ ಒಂದೇ)','Google Client ID (same on phone and PC)','Google Client ID (फ़ोन और PC पर एक ही)'],
+saveId:['ID ಉಳಿಸಿ','Save ID','ID सेव करें'],idSaved:['ID ಉಳಿಸಲಾಗಿದೆ ✔','ID saved ✔','ID सेव हुई ✔'],syncNow:['🔄 ಈಗ ಸಿಂಕ್ ಮಾಡಿ','🔄 Sync now','🔄 अभी सिंक करें'],
+startSync:['🔄 Google ಗೆ ಲಾಗಿನ್ ಆಗಿ ಸಿಂಕ್ ಆರಂಭಿಸಿ','🔄 Sign in with Google & start sync','🔄 Google से लॉगिन करके सिंक शुरू करें'],stopSync:['ಸಿಂಕ್ ನಿಲ್ಲಿಸಿ','Stop sync','सिंक बंद करें'],
+syncInfo:['✔ ಪ್ರತಿ ಎಂಟ್ರಿ 3 ಸೆಕೆಂಡ್‌ನಲ್ಲಿ Drive ಗೆ · ✔ ಪ್ರತಿ 30 ಸೆಕೆಂಡ್ ಮತ್ತು ಆ್ಯಪ್ ತೆರೆದಾಗ ಇನ್ನೊಂದು ಸಾಧನದ ಡೇಟಾ ತಾನಾಗಿ ಬರುತ್ತದೆ (ಆಟೋ ರಿಸ್ಟೋರ್) · ✔ ಒಂದೇ ಬ್ಯಾಕಪ್ ಫೈಲ್ (WhatsApp ತರಹ) — ಪ್ರತಿ ಎಂಟ್ರಿಗೆ ಅದೇ ಫೈಲ್ ಅಪ್‌ಡೇಟ್, ಅಳಿಸಿದ್ದು ಅಳಿಯುತ್ತದೆ','✔ Every entry reaches Drive within 3 seconds · ✔ Every 30 seconds and whenever the app opens, the other device\'s data comes in automatically (auto restore) · ✔ One backup file (like WhatsApp) — updated on every entry, deletions are mirrored','✔ हर एंट्री 3 सेकंड में Drive पर · ✔ हर 30 सेकंड और ऐप खुलने पर दूसरे डिवाइस का डेटा अपने आप आता है (ऑटो रिस्टोर) · ✔ एक ही बैकअप फ़ाइल (WhatsApp जैसी) — हर एंट्री पर वही फ़ाइल अपडेट, हटाया हुआ हट जाता है'],
+tapInfo:['Google ಲಾಗಿನ್ ಗಂಟೆಗೊಮ್ಮೆ ಹೊಸದಾಗುತ್ತದೆ — ಆಗ ಆ್ಯಪ್‌ನಲ್ಲಿ ಎಲ್ಲಾದರೂ ಮೊದಲ ಟ್ಯಾಪ್‌ಗೆ ತಾನಾಗಿ ಮರುಸಂಪರ್ಕ ಆಗುತ್ತದೆ.','Google sign-in renews every hour — the app reconnects by itself on your first tap anywhere.','Google लॉगिन हर घंटे रिन्यू होता है — ऐप में कहीं भी पहले टैप पर अपने आप जुड़ जाता है।'],
+driveRestore:['⬇ Drive ಬ್ಯಾಕಪ್‌ನಿಂದ ರಿಸ್ಟೋರ್','⬇ Restore from a Drive backup','⬇ Drive बैकअप से रिस्टोर'],
+merged:['{n} ದಾಖಲೆ ಸೇರಿದೆ ✔','{n} records added ✔','{n} रिकॉर्ड जुड़े ✔'],fileBak:['💾 ಫೈಲ್ ಬ್ಯಾಕಪ್ / Restore','💾 File backup / restore','💾 फ़ाइल बैकअप / रिस्टोर'],lastFile:['ಕೊನೆಯ ಫೈಲ್ ಬ್ಯಾಕಪ್','Last file backup','आख़िरी फ़ाइल बैकअप'],
+download:['⬇ ಡೌನ್‌ಲೋಡ್','⬇ Download','⬇ डाउनलोड'],shareFile:['📤 Drive/WhatsApp ಗೆ ಹಂಚಿ','📤 Share to Drive/WhatsApp','📤 Drive/WhatsApp पर शेयर'],
+openBak:['ಬ್ಯಾಕಪ್ ಫೈಲ್ ತೆರೆಯಿರಿ (ವಿಲೀನ — ಹಳೆಯದು ಅಳಿಯುವುದಿಲ್ಲ)','Open backup file (merges — nothing is lost)','बैकअप फ़ाइल खोलें (मर्ज — कुछ नहीं मिटेगा)'],badFile:['ತಪ್ಪು ಫೈಲ್ — SBMDAS ಬ್ಯಾಕಪ್ (.json) ಆಯ್ಕೆ ಮಾಡಿ','Wrong file — choose an SBMDAS backup (.json)','गलत फ़ाइल — SBMDAS बैकअप (.json) चुनें'],
+binT:['♻ ರಿಸೈಕಲ್ ಬಿನ್','♻ Recycle Bin','♻ रीसायकल बिन'],
+selAll:['ಎಲ್ಲಾ ಆಯ್ಕೆ','Select all','सभी चुनें'],restSel:['↩ ಆಯ್ದವು ರಿಸ್ಟೋರ್','↩ Restore selected','↩ चुने हुए वापस लाएँ'],purge:['❌ ಶಾಶ್ವತ ಅಳಿಸಿ','❌ Delete permanently','❌ हमेशा के लिए हटाएँ'],
+purgeQ:['⚠ {n} ದಾಖಲೆ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ?','⚠ Permanently delete {n} record(s)?','⚠ {n} रिकॉर्ड हमेशा के लिए हटाएँ?'],
+purgeNote:['ರಿಸೈಕಲ್ ಬಿನ್‌ನಿಂದ ಮತ್ತೆ ಸಿಗುವುದಿಲ್ಲ. ಅಂಗಡಿ ಅಳಿಸಿದರೆ ಅದರ ಎಲ್ಲಾ ದಾಖಲೆಗಳೂ ಅಳಿಯುತ್ತವೆ. ಹಳೆಯ ಬ್ಯಾಕಪ್ ಫೈಲ್‌ನಲ್ಲಿದ್ದರೆ ಅಲ್ಲಿಂದ ಮಾತ್ರ ತರಬಹುದು.','It cannot be recovered from the Recycle Bin. Deleting a shop removes all its records. It can only come back from an older backup that contains it.','रीसायकल बिन से वापस नहीं मिलेगा। दुकान हटाने पर उसके सभी रिकॉर्ड हटेंगे। केवल पुराने बैकअप से ही आ सकता है।'],
+purged:['ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗಿದೆ','Permanently deleted','हमेशा के लिए हटा दिया'],pickFirst:['⚠ ಮೊದಲು ಆಯ್ಕೆ ಮಾಡಿ','⚠ Select something first','⚠ पहले चुनें'],
+nRest:['{n} ದಾಖಲೆ ರಿಸ್ಟೋರ್ ಆಯಿತು ✔','{n} record(s) restored ✔','{n} रिकॉर्ड वापस आए ✔'],smSkip:['{n} ಚಿಲ್ಲರೆ ಮಾರಾಟ ಬಿಡಲಾಗಿದೆ (ಆ ದಿನದ್ದು ಈಗಾಗಲೇ ಇದೆ)','{n} small-sales record(s) skipped (that day already has one)','{n} छोटी बिक्री छोड़ी गई (उस दिन की पहले से है)'],
+bkPick:['☑ ಅಳಿಸಿದ / ಕಾಣೆಯಾದವು ಮಾತ್ರ (ಆಯ್ಕೆ ಮಾಡಿ)','☑ Only deleted / missing items (choose)','☑ केवल हटाए / गायब (चुनें)'],
+bkList:['ಬ್ಯಾಕಪ್‌ನಲ್ಲಿರುವ ಅಳಿಸಿದ / ಕಾಣೆಯಾದ ದಾಖಲೆಗಳು','Deleted / missing records found in this backup','इस बैकअप में हटाए / गायब रिकॉर्ड'],bizT:['🏢 ವ್ಯಾಪಾರ ವಿವರ (PDF / ಬಿಲ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ)','🏢 Business details (shown on PDF / bills)','🏢 व्यवसाय विवरण (PDF / बिल पर दिखेगा)'],
+bizName:['ವ್ಯಾಪಾರದ ಹೆಸರು','Business name','व्यवसाय का नाम'],tagline:['ಟ್ಯಾಗ್‌ಲೈನ್','Tagline','टैगलाइन'],gst:['GSTIN (ಐಚ್ಛಿಕ)','GSTIN (optional)','GSTIN (वैकल्पिक)'],otherT:['⚙ ಇತರೆ','⚙ Other','⚙ अन्य'],
+ageWarn:['ಹಳೆಯ ಸ್ಟಾಕ್ ಎಚ್ಚರಿಕೆ (ದಿನ)','Old stock warning (days)','पुराने स्टॉक की चेतावनी (दिन)'],pin:['🔒 ಆ್ಯಪ್ PIN (ಖಾಲಿ = ಇಲ್ಲ)','🔒 App PIN (blank = none)','🔒 ऐप PIN (खाली = नहीं)'],
+
+install:['📲 ಆ್ಯಪ್ ಆಗಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ','📲 Install as app','📲 ऐप की तरह इंस्टॉल करें'],records:['ಒಟ್ಟು ದಾಖಲೆಗಳು','Total records','कुल रिकॉर्ड'],lang:['🌐 ಭಾಷೆ','🌐 Language','🌐 भाषा'],
+cSetup:['☁ ಬ್ಯಾಕಪ್ ಸೆಟಪ್','☁ Set up backup','☁ बैकअप सेटअप'],cStart:['☁ ಸಿಂಕ್ ಆರಂಭಿಸಿ','☁ Start sync','☁ सिंक शुरू करें'],cBusy:['⟳ ಸಿಂಕ್...','⟳ Syncing...','⟳ सिंक...'],cErr:['⚠ ಸಿಂಕ್ ವಿಫಲ','⚠ Sync failed','⚠ सिंक विफल'],
+cTap:['☁ ಟ್ಯಾಪ್ ಮಾಡಿ','☁ Tap to sync','☁ टैप करें'],cOff:['📴 ಆಫ್‌ಲೈನ್','📴 Offline','📴 ऑफ़लाइन'],cPend:['☁ {n} ಬಾಕಿ','☁ {n} pending','☁ {n} बाकी'],cOk:['☁ ✔ ಸಿಂಕ್','☁ ✔ Synced','☁ ✔ सिंक'],
+offlineMsg:['📴 ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ — ನೆಟ್ ಬಂದಾಗ ತಾನಾಗಿ ಸಿಂಕ್ ಆಗುತ್ತದೆ','📴 No internet — will sync automatically when online','📴 इंटरनेट नहीं — ऑनलाइन होते ही अपने आप सिंक होगा'],loginFail:['Google ಲಾಗಿನ್ ಆಗಲಿಲ್ಲ','Google sign-in failed','Google लॉगिन नहीं हुआ'],
+loginHelp:['• Client ID ಸರಿಯಿದೆಯೇ?\n• Authorized JavaScript origins ಗೆ ಈ ವಿಳಾಸ ಸೇರಿಸಿದ್ದೀರಾ: {o}\n• ನಿಮ್ಮ Gmail "Test users" ನಲ್ಲಿ ಇದೆಯೇ?','• Is the Client ID correct?\n• Did you add this address to Authorized JavaScript origins: {o}\n• Is your Gmail in "Test users"?','• क्या Client ID सही है?\n• क्या यह पता Authorized JavaScript origins में जोड़ा: {o}\n• क्या आपका Gmail "Test users" में है?'],
+syncOk:['ಸಿಂಕ್ ಯಶಸ್ವಿ ✔','Sync done ✔','सिंक पूरा ✔'],newRec:['{n} ಹೊಸ ದಾಖಲೆ ಬಂತು ✔','{n} new records received ✔','{n} नए रिकॉर्ड आए ✔'],syncFail:['ಸಿಂಕ್ ವಿಫಲ','Sync failed','सिंक विफल'],
+apiHelp:['Google Cloud ನಲ್ಲಿ "Google Drive API" Enable ಮಾಡಿದ್ದೀರಾ ಪರಿಶೀಲಿಸಿ.','Check that "Google Drive API" is enabled in Google Cloud.','जाँचें कि Google Cloud में "Google Drive API" चालू है।'],rQ:['ಎಲ್ಲಾ ಎಂಟ್ರಿ ಮರಳಿ ತರಬೇಕೇ?','Restore all entries?','सभी एंट्री वापस लाएँ?'],rNote:['ಬ್ಯಾಕಪ್‌ನಲ್ಲಿರುವ ಎಲ್ಲಾ ಎಂಟ್ರಿ (ಇಂದಿನವು ಮತ್ತು ಹಿಂದಿನ ದಿನಗಳವು) ಬರುತ್ತವೆ. ನೀವು ಅಳಿಸಿದವು ಮತ್ತೆ ಬರುವುದಿಲ್ಲ.','All entries in the backup (today\'s and earlier days) will come back. Things you deleted stay deleted.','बैकअप की सभी एंट्री (आज की और पिछले दिनों की) आएँगी। जो आपने हटाया वह वापस नहीं आएगा।'],rBackup:['ಬ್ಯಾಕಪ್ ಸಮಯ','Backup time','बैकअप समय'],rYes:['ಹೌದು, ಮರಳಿ ತನ್ನಿ','Yes, restore','हाँ, वापस लाएँ'],noDriveBk:['Drive ನಲ್ಲಿ ಬ್ಯಾಕಪ್ ಇಲ್ಲ','No backup found on Drive','Drive पर बैकअप नहीं मिला'],
+stopQ:['ಸಿಂಕ್ ನಿಲ್ಲಿಸಬೇಕೇ?','Stop sync?','सिंक बंद करें?'],
+stopNote:['ಈ ಸಾಧನದ ಡೇಟಾ ಮತ್ತು Drive ಫೈಲ್‌ಗಳು ಹಾಗೇ ಇರುತ್ತವೆ.','Data on this device and files on Drive stay as they are.','इस डिवाइस का डेटा और Drive फ़ाइलें वैसी ही रहेंगी।'],yesStop:['ಹೌದು, ನಿಲ್ಲಿಸಿ','Yes, stop','हाँ, बंद करें'],
+dbFail:['ಡೇಟಾಬೇಸ್ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ','Could not open the database','डेटाबेस नहीं खुला'],
+defTag:['Suchithra Business Management Services','Suchithra Business Management Services','Suchithra Business Management Services'],contact:['ಸಂಪರ್ಕಿಸಿ','Contact','संपर्क करें'],
+billTo:['ಗ್ರಾಹಕ','Bill to','ग्राहक'],partyDet:['ಪಾರ್ಟಿ ವಿವರ','Party details','पार्टी विवरण'],expList:['ಖರ್ಚು ಪಟ್ಟಿ','Expense list','खर्च सूची'],
+waMsgRep:['📊 {s} — ವ್ಯಾಪಾರ ವರದಿ ({r})\nಮಾರಾಟ: {a}\nಬಾಕಿ: {d}','📊 {s} — Business report ({r})\nSales: {a}\nDue: {d}','📊 {s} — व्यापार रिपोर्ट ({r})\nबिक्री: {a}\nबकाया: {d}'],
+smallT:['⚡ ಚಿಲ್ಲರೆ ಮಾರಾಟ — ₹5/₹10 ಸಣ್ಣ ಮಾರಾಟ (ಎಂಟ್ರಿ ಬೇಡ)','⚡ Small sales — ₹5/₹10 items (no item entry)','⚡ छोटी बिक्री — ₹5/₹10 (एंट्री की ज़रूरत नहीं)'],
+smallAdd:['ಬೇರೆ ಮೊತ್ತ ₹','Other amount ₹','दूसरी राशि ₹'],smallSet:['✏ ದಿನದ ಒಟ್ಟು ತಿದ್ದಿ','✏ Fix day total','✏ दिन का कुल बदलें'],
+smallPrompt:['ಈ ದಿನದ ಚಿಲ್ಲರೆ ಮಾರಾಟದ ಒಟ್ಟು ₹','Total small sales for this day ₹','इस दिन की छोटी बिक्री का कुल ₹'],
+smallNote:['ದಿನಕ್ಕೆ ಒಂದೇ ಸಾಲಾಗಿ ಲೆಕ್ಕಕ್ಕೆ ಸೇರುತ್ತದೆ (ಮಾರಾಟ · ಕ್ಯಾಶ್). ಸ್ಟಾಕ್ ಮೇಲೆ ಪರಿಣಾಮ ಇಲ್ಲ. ದೊಡ್ಡ / ಉದ್ರಿ ಮಾರಾಟವನ್ನು ಕೆಳಗಿನ ಪೂರ್ಣ ಎಂಟ್ರಿಯಲ್ಲಿ ಹಾಕಿ.','Added as one line per day (Sale · Cash). Does not touch stock. Enter big / credit sales in the full entry below.','दिन की एक लाइन में जुड़ता है (बिक्री · कैश)। स्टॉक पर असर नहीं। बड़ी / उधार बिक्री नीचे की पूरी एंट्री में डालें।'],
+smallAdded:['+{a} ಸೇರಿದೆ · ಒಟ್ಟು {tot}','+{a} added · total {tot}','+{a} जुड़ा · कुल {tot}'],
+partyRep:['📋 ಪಾರ್ಟಿವಾರು ವರದಿ','📋 Party-wise report','📋 पार्टी-वार रिपोर्ट'],opening:['ಆರಂಭದ ಬಾಕಿ','Opening','शुरुआत'],billed:['ಬಿಲ್ ಮೊತ್ತ','Billed','बिल राशि'],
+statusL:['ಸ್ಥಿತಿ','Status','स्थिति'],stPend:['ಬಾಕಿ','Pending','बाकी'],stMatch:['ಸರಿ','Match','बराबर'],stExtra:['ಹೆಚ್ಚು','Extra','ज़्यादा'],stClear:['ನಂತರ ಪಾವತಿ ✔','Paid later ✔','बाद में चुकाया ✔'],
+dShort:['ದಿ','d','दि'],searchP:['🔍 ಪಾರ್ಟಿ / ಫೋನ್ ಹುಡುಕಿ','🔍 Search party / phone','🔍 पार्टी / फ़ोन खोजें'],searchSt:['🔍 ವಿವರ, ವಸ್ತು, ದಿನಾಂಕ, ಸ್ಥಿತಿ ಹುಡುಕಿ','🔍 Search details, item, date, status','🔍 विवरण, सामान, तारीख, स्थिति खोजें'],
+allDates:['ಎಲ್ಲಾ ದಿನಾಂಕ','All dates','सभी तारीख'],d30:['30 ದಿನ','30 days','30 दिन'],aging:['ಎಷ್ಟು ದಿನದಿಂದ ಬಾಕಿ','Pending by age','कितने दिन से बाकी'],
+legend:['ಆರಂಭ/ಅಂತಿಮ: + ಬರಬೇಕು · − ಕೊಡಬೇಕು','Opening/closing: + to receive · − to pay','शुरुआत/अंतिम: + लेना · − देना'],extraAmt:['ಹೆಚ್ಚು ಪಾವತಿ (ಅಡ್ವಾನ್ಸ್)','Extra paid (advance)','ज़्यादा भुगतान (एडवांस)'],
+paidOut:['ಕೊಟ್ಟದ್ದು','Paid out','दिया'],oldest:['ಹಳೆಯ ಬಾಕಿ','Oldest due','सबसे पुराना बकाया'],
+forgot:['PIN ಮರೆತಿರಾ?','Forgot PIN?','PIN भूल गए?'],
+
+recEnter:['ರಿಕವರಿ ಕೋಡ್ ಹಾಕಿ','Enter recovery code','रिकवरी कोड डालें'],recReset:['PIN ತೆಗೆದು ಒಳಗೆ ಹೋಗಿ','Remove PIN & open','PIN हटाकर खोलें'],recBad:['ತಪ್ಪು ಕೋಡ್','Wrong code','गलत कोड'],
+pinReset:['PIN ತೆಗೆಯಲಾಗಿದೆ — ⚙ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಹೊಸ PIN ಹಾಕಿ','PIN removed — set a new one in ⚙ Settings','PIN हटा दिया — ⚙ सेटिंग में नया PIN डालें'],
+
+
+
+wipeInfo:['ಕೋಡ್ ಇಲ್ಲವೇ? ಕೊನೆಯ ದಾರಿ: ಈ ಸಾಧನದ ಡೇಟಾ ಅಳಿಸಿ, Google Drive ಬ್ಯಾಕಪ್‌ನಿಂದ ಎಲ್ಲಾ ಮರಳಿ ಪಡೆಯಿರಿ (ಸೆಟ್ಟಿಂಗ್ → ಸಿಂಕ್). Drive ಸಿಂಕ್ ಅಥವಾ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಇಲ್ಲದಿದ್ದರೆ ಇದನ್ನು ಮಾಡಬೇಡಿ — ಡೇಟಾ ಹೋಗುತ್ತದೆ.','No code? Last resort: erase this device and get everything back from your Google Drive backup (Settings → sync). Do NOT do this if you have no Drive sync or backup file — the data would be lost.','कोड नहीं है? आख़िरी रास्ता: इस डिवाइस का डेटा मिटाकर Google Drive बैकअप से सब वापस लाएँ (सेटिंग → सिंक)। अगर Drive सिंक या बैकअप फ़ाइल नहीं है तो ऐसा न करें — डेटा चला जाएगा।'],
+wipeBtn:['⚠ ಅಳಿಸಿ ಮತ್ತು Drive ನಿಂದ ಮರಳಿ ಪಡೆಯಿರಿ','⚠ Erase this device & restore from Drive','⚠ इस डिवाइस का डेटा मिटाएँ और Drive से वापस लाएँ'],wipeAsk:['ಖಚಿತಪಡಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ','Type DELETE to confirm','पुष्टि के लिए DELETE लिखें'],
+rSaleRecv:['ಬಂದ ಹಣ (ಮಾರಾಟ ಸಮಯ + ಬಾಕಿ ವಸೂಲಿ)','Received (at sale + dues collected)','मिला (बिक्री पर + बकाया वसूली)'],rDues:['ಬಾಕಿ ವಸೂಲಿ (ಪಾವತಿ ಎಂಟ್ರಿ)','Dues collected (payment entries)','बकाया वसूली (भुगतान एंट्री)'],
+rPaidOut:['ಕೊಟ್ಟ ಹಣ (ಖರೀದಿ ಸಮಯ + ಬಾಕಿ ಪಾವತಿ)','Paid out (at purchase + dues paid)','दिया (खरीद पर + बकाया भुगतान)'],rDuesOut:['ಬಾಕಿ ಪಾವತಿ (ಪಾವತಿ ಎಂಟ್ರಿ)','Dues paid (payment entries)','बकाया भुगतान (भुगतान एंट्री)'],
+rCredit:['ಈ ಅವಧಿಯ ಉದ್ರಿ ಮಾರಾಟ','Credit sales in period','इस अवधि की उधार बिक्री'],rOutR:['ಇನ್ನೂ ಬರಬೇಕು (ಅಂತ್ಯದ ಬಾಕಿ)','Still to receive (closing)','अभी लेना बाकी (अंतिम)'],rOutP:['ಇನ್ನೂ ಕೊಡಬೇಕು (ಅಂತ್ಯದ ಬಾಕಿ)','Still to pay (closing)','अभी देना बाकी (अंतिम)'],
+rCash:['ನಗದು ನಿವ್ವಳ (ಬಂದದ್ದು − ಕೊಟ್ಟದ್ದು − ಖರ್ಚು)','Cash net (received − paid out − expense)','नकद शुद्ध (मिला − दिया − खर्च)'],rPayList:['ಪಾವತಿ ಎಂಟ್ರಿಗಳು (ಬಾಕಿ ವಸೂಲಿ / ಪಾವತಿ)','Payment entries (dues received / paid)','भुगतान एंट्री (वसूली / भुगतान)'],
+rByModeIn:['ಬಂದ ಹಣ — ಪಾವತಿ ವಿಧಾನ','Money received by method','मिला — भुगतान तरीका'],
+needParty:['⚠ ಉದ್ರಿ/ಭಾಗಶಃ ಪಾವತಿಗೆ ಪಾರ್ಟಿ ಆಯ್ಕೆ ಮಾಡಿ — ಇಲ್ಲದಿದ್ದರೆ ಬಾಕಿ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ','⚠ Pick a party for credit / part-paid entries — otherwise the due cannot be tracked','⚠ उधार / आंशिक भुगतान के लिए पार्टी चुनें — वरना बकाया ट्रैक नहीं होगा'],
+badPaid:['⚠ ಪಾವತಿ ಮೊತ್ತ ಋಣ ಆಗಿರಬಾರದು','⚠ Paid amount cannot be negative','⚠ भुगतान राशि ऋणात्मक नहीं हो सकती'],badDates:['⚠ "ಇಂದ" ದಿನಾಂಕ "ವರೆಗೆ" ಗಿಂತ ಮುಂಚೆ ಇರಬೇಕು','⚠ "From" date must be before "To" date','⚠ "से" तारीख "तक" से पहले होनी चाहिए'],
+lastRate:['ಕೊನೆಯ ದರ','last rate','पिछली दर'],pickBelow:['ಕೆಳಗಿನ ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಹೊಸದನ್ನು ಬರೆಯಿರಿ','Tap one below or type a new one','नीचे से चुनें या नया लिखें'],
+rBalNote:['ಅಂತ್ಯದ ಬಾಕಿ = ಆರಂಭ + ಬಿಲ್ − ಬಂದ/ಕೊಟ್ಟ ಹಣ (ಪಾರ್ಟಿ ಲೆಡ್ಜರ್ ಪ್ರಕಾರ). ಪಾರ್ಟಿ ಇಲ್ಲದ ನೇರ ಮಾರಾಟ ಬಾಕಿ ಇದರಲ್ಲಿಲ್ಲ.','Closing dues = opening + billed − received/paid (party ledger). Walk-in sales with no party are not tracked here.','अंतिम बकाया = शुरुआत + बिल − मिला/दिया (पार्टी लेजर)। बिना पार्टी की सीधी बिक्री यहाँ शामिल नहीं।']
+};
+let LANG=localStorage.lang||'en',LI={kn:0,en:1,hi:2}[LANG]??0;
+const t=(k,o)=>{let a=TR[k],s=a?a[LI]:k;if(o)for(let p in o)s=s.split('{'+p+'}').join(o[p]);return s};
+function setLang(l){LANG=localStorage.lang=l;LI={kn:0,en:1,hi:2}[l]??0;document.documentElement.lang=l;r()}
+
+/* ================= helpers ================= */
+const LOGO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="sbmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3d27"/><stop offset=".6" stop-color="#157347"/><stop offset="1" stop-color="#20c997"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#sbmg)"/><circle cx="440" cy="60" r="150" fill="#fff" opacity=".07"/><rect x="146" y="186" width="56" height="76" rx="10" fill="#fff" opacity=".92"/><rect x="228" y="142" width="56" height="120" rx="10" fill="#fff" opacity=".92"/><rect x="310" y="90" width="56" height="172" rx="10" fill="#ffd166"/><text x="256" y="358" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="100" fill="#fff" letter-spacing="4">SBM</text><text x="256" y="412" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" fill="#d6f5e4" letter-spacing="9">SERVICES</text></svg>`;
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ld=d=>{d=new Date(d);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)},today=()=>ld(new Date());
+const fmt=n=>{n=+n||0;let w=Math.abs(n%1)<.005;return '₹'+n.toLocaleString('en-IN',{minimumFractionDigits:w?0:2,maximumFractionDigits:2})},r2=n=>Math.round((+n||0)*100+(n<0?-1e-9:1e-9))/100,sum=(a,k)=>r2(a.reduce((s,x)=>s+(+x[k]||0),0)),fd=d=>d?String(d).split('-').reverse().join('-'):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),g=i=>$('#'+i).value;
+const short=v=>{v=+v||0;let a=Math.abs(v);return a>=1e7?(v/1e7).toFixed(1)+'Cr':a>=1e5?(v/1e5).toFixed(1)+'L':a>=1e3?(v/1e3).toFixed(1)+'k':Math.round(v)};
+const BASEU=['Bag','Packet','Box','Litre','Kg','Gram','Piece'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ECAT=['Rent','Salary','Electricity','Transport','Tea/Snacks','Repairs','Phone/Internet','Other'];
+const PAL=['#198754','#0d6efd','#fd7e14','#6f42c1','#dc3545','#20c997','#d4a106','#6c757d'];
+const NO=()=>`<div class=mu style="font-size:13px;padding:14px 0">${t('nodata')}</div>`;
+const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+let DB,D=[],IX=new Map(),cur=localStorage.cur||'',tab='dash',ed=today(),SP='',BP='',BD='',EDIT='',PEDIT='',ESQ='',SSQ='',
+ AGE=+localStorage.age||60,GC=localStorage.gcid||'',GT='',GE=0,ST,SYNCING=0,AGAIN=0,CLS='',FID='',DP=null,TOKP=null,lastAuto=0,
+ R={f:today().slice(0,8)+'01',t:today(),p:'',g:'d'},QD=today(),SQ={f:'',t:'',q:''},PS={f:'',t:'',q:'',s:''};
+try{let k=JSON.parse(localStorage.gt||'{}');if(k.e>Date.now()){GT=k.t;GE=k.e}}catch(e){}
+const N=[['dash','📊','nDash'],['entry','✍','nEntry'],['parties','👥','nParty'],['pay','💰','nPay'],['stock','📦','nStock'],['rep','📈','nRep'],['bak','⚙','nSet']];
+
+/* ================= database (same structure as before) ================= */
+const dbOpen=()=>new Promise((ok,no)=>{let q=indexedDB.open('sbmdas',1);q.onupgradeneeded=()=>q.result.createObjectStore('d',{keyPath:'id'});q.onsuccess=()=>{DB=q.result;ok()};q.onerror=()=>no(q.error)});
+const load=()=>new Promise(ok=>{DB.transaction('d').objectStore('d').getAll().onsuccess=e=>{D=e.target.result;reindex();ok()}});
+const reindex=()=>{IX=new Map(D.map((x,i)=>[x.id,i]))},byId=id=>D[IX.get(id)];
+function mem(x){let i=IX.get(x.id);if(i==null){IX.set(x.id,D.length);D.push(x)}else D[i]=x}
+function put(x,keep){if(!keep)x.u=Date.now();mem(x);DB.transaction('d','readwrite').objectStore('d').put(x);
+ if(!keep){localStorage.dirty=(+localStorage.dirty||0)+1;cl();if(GC&&localStorage.gc){clearTimeout(ST);ST=setTimeout(()=>sync(),3000)}clearTimeout(window.sbmCloudTimer);window.sbmCloudTimer=setTimeout(sbmCloudSave,2500)}}
+function merge(a){let ch=(a||[]).filter(x=>x&&x.id&&(!byId(x.id)||(+x.u||0)>(+byId(x.id).u||0)));
+ if(ch.length){let s=DB.transaction('d','readwrite').objectStore('d');ch.forEach(x=>{mem(x);s.put(x)})}return ch.length}
+const L=k=>D.filter(x=>x.type==k&&!x.del),tx=()=>L('txn').filter(x=>x.shop==cur),py=()=>L('pay').filter(x=>x.shop==cur),PA=()=>L('party').filter(x=>x.shop==cur),ex=()=>L('exp').filter(x=>x.shop==cur);
+const pn=id=>id?(byId(id)||{name:t('direct')}).name:t('direct'),SN=()=>(byId(cur)||{}).name||'';
+const biz=()=>{let c=byId('cfg')||{};return{name:(c.name&&!/DAS/i.test(c.name))?c.name:'SBM Services',phone:c.phone||'8495944849',addr:c.addr||'',gst:c.gst||'',tag:(c.tag&&!/Digital|ಡಿಜಿಟಲ್|डिजिटल/.test(c.tag))?c.tag:t('defTag')}};
+const go=k=>{tab=k;r();scrollTo(0,0)};
+
+/* ================= UI bits ================= */
+function ask(msg,yes,yl,nl,cls='r'){let d=document.createElement('div');d.className='mod';
+ d.innerHTML=`<div class=bx>${msg}<div class=bt><button class="o" data-k=n>${nl||t('no')}</button><button class="${cls||'g1'}" data-k=y>${yl||t('yesDel')}</button></div></div>`;document.body.append(d);
+ d.querySelector('[data-k=n]').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()};d.querySelector('[data-k=y]').onclick=()=>{d.remove();yes()};return d}
+function inp(title,val,cb){let d=document.createElement('div');d.className='mod';d.innerHTML=`<div class=bx><h3>${title}</h3><input data-k=i style="width:100%" value="${esc(val)}"><div class=bt><button class=o data-k=n>${t('cancel')}</button><button data-k=y>${t('save')}</button></div></div>`;
+ document.body.append(d);let i=d.querySelector('[data-k=i]');i.focus();i.select();const ok=()=>{let v=i.value.trim();if(v){d.remove();cb(v)}};
+ d.querySelector('[data-k=n]').onclick=()=>d.remove();d.querySelector('[data-k=y]').onclick=ok;i.onkeydown=e=>{if(e.key=='Enter')ok()}}
+function toast(s,ms=2200){let d=document.createElement('div');d.className='toast';d.textContent=s;document.body.append(d);setTimeout(()=>d.remove(),ms)}
+
+/* ================= calculations ================= */
+function bals(){let B={},z=p=>B[p]=B[p]||{r:0,p:0};
+ tx().forEach(x=>{if(!x.party)return;let d=(+x.amt||0)-(+x.paid||0);x.dir=='S'?z(x.party).r+=d:z(x.party).p+=d});
+ py().forEach(x=>{x.dir=='in'?z(x.party).r-=+x.amt||0:z(x.party).p-=+x.amt||0});for(let q in B){B[q].r=r2(B[q].r);B[q].p=r2(B[q].p)}return B}
+const bal=p=>bals()[p]||{r:0,p:0};
+const grp=(a,f,k='amt')=>{let o={};a.forEach(x=>{let q=f(x);o[q]=(o[q]||0)+(+x[k]||0)});for(let q in o)o[q]=r2(o[q]);return o};
+const topN=(o,n=6)=>{let e=Object.entries(o).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]),r=Object.fromEntries(e.slice(0,n)),x=e.slice(n).reduce((s,a)=>s+a[1],0);if(x)r[t('others')]=x;return r};
+const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
+function stock(){let m={};tx().filter(x=>!x.sm).sort((a,b)=>byDate(a,b)||((a.dir=='P'?0:1)-(b.dir=='P'?0:1))||((a.u||0)-(b.u||0))).forEach(x=>{let k=[x.item,x.brand,x.unit].join('|'),s=m[k]=m[k]||{lots:[],bi:0,so:0,neg:0,sup:''},q=+x.qty||0;
+ if(x.dir=='P'){s.lots.push({d:x.date,q});s.bi+=q;s.sup=pn(x.party)}else{s.so+=q;for(let l of s.lots){let u=Math.min(l.q,q);l.q-=u;q-=u;if(!q)break}s.neg+=q}});
+ return Object.entries(m).map(([k,s])=>{let l=s.lots.filter(l=>l.q>0),[i,b,u]=k.split('|');return{i,b,u,bi:s.bi,so:s.so,sup:s.sup,q:+(l.reduce((a,b)=>a+b.q,0)-s.neg).toFixed(3),age:l.length?Math.floor((Date.now()-new Date(l[0].d))/864e5):0}})}
+function days(f,e){let a=[],d=new Date(f+'T00:00'),z=new Date(e+'T00:00');while(d<=z&&a.length<400){a.push(ld(d));d.setDate(d.getDate()+1)}return a}
+function months(f,e){let a=[],[y,m]=f.split('-').map(Number),z=e.slice(0,7);while(a.length<120){let k=y+'-'+String(m).padStart(2,'0');if(k>z)break;a.push(k);if(++m>12){m=1;y++}}return a}
+const lastDays=n=>{let d=new Date();d.setDate(d.getDate()-n+1);return days(ld(d),today())};
+const lastMonths=n=>{let d=new Date(),x=new Date(d.getFullYear(),d.getMonth()-n+1,1);return months(ld(x),today())};
+const dLab=k=>k.slice(8)+'/'+k.slice(5,7),mLab=k=>MN[+k.slice(5)-1]+(k.slice(5)=='01'?" '"+k.slice(2,4):'');
+
+/* ================= screen charts (SVG) ================= */
+const legend=S=>S.length<2?'':`<div class=lgd>${S.map(s=>`<i style="background:${PAL[s.c]}"></i>${s.n}`).join('')}</div>`;
+const has=(S,K)=>S.some(s=>K.some(k=>s.o[k]));
+function col(S,K,lf,h=150){if(!has(S,K))return NO();let W=420,m=Math.max(1,...S.flatMap(s=>K.map(k=>s.o[k]||0))),bw=W/K.length,sw=bw*.74/S.length,Y=v=>14+h-v/m*h,sk=Math.ceil(K.length/10);
+ return `<svg viewBox="0 0 ${W} ${h+34}" class=cv>${[0,.5,1].map(f=>`<line x1=0 x2=${W} y1=${Y(m*f)} y2=${Y(m*f)} class=gl />`).join('')}
+ ${K.map((k,i)=>S.map((s,j)=>{let v=s.o[k]||0,x=i*bw+bw*.13+j*sw;return v?`<rect x=${x.toFixed(1)} y=${Y(v).toFixed(1)} width=${Math.max(1,sw-2).toFixed(1)} height=${(v/m*h).toFixed(1)} rx=2.5 fill="${PAL[s.c]}"><title>${s.n} ${lf(k)}: ${fmt(v)}</title></rect>${K.length<=12?`<text x=${(x+sw/2-1).toFixed(1)} y=${(Y(v)-3).toFixed(1)} class=vl text-anchor=middle>${short(v)}</text>`:''}`:''}).join('')+(i%sk==0?`<text x=${(i*bw+bw/2).toFixed(1)} y=${h+30} text-anchor=middle>${lf(k)}</text>`:'')).join('')}</svg>`+legend(S)}
+function line(S,K,lf,h=140){if(!has(S,K))return NO();let W=420,m=Math.max(1,...S.flatMap(s=>K.map(k=>s.o[k]||0))),st=(W-12)/Math.max(1,K.length-1),X=i=>6+i*st,Y=v=>14+h-v/m*h,sk=Math.ceil(K.length/7);
+ return `<svg viewBox="0 0 ${W} ${h+34}" class=cv>${[0,.5,1].map(f=>`<line x1=0 x2=${W} y1=${Y(m*f)} y2=${Y(m*f)} class=gl /><text x=2 y=${Y(m*f)-3}>${short(m*f)}</text>`).join('')}
+ ${S.map(s=>{let d=K.map((k,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(s.o[k]||0).toFixed(1)).join(' ');return `<path d="${d} L${X(K.length-1).toFixed(1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="${PAL[s.c]}" opacity=.12 /><path d="${d}" fill=none stroke="${PAL[s.c]}" stroke-width=2.2 stroke-linejoin=round stroke-linecap=round />`+K.map((k,i)=>s.o[k]?`<circle cx=${X(i).toFixed(1)} cy=${Y(s.o[k]).toFixed(1)} r=${K.length>40?1.5:2.6} fill="${PAL[s.c]}"><title>${lf(k)}: ${fmt(s.o[k])}</title></circle>`:'').join('')}).join('')}
+ ${K.map((k,i)=>i%sk==0||i==K.length-1?`<text x=${X(i).toFixed(1)} y=${h+30} text-anchor=${i==0?'start':i==K.length-1?'end':'middle'}>${lf(k)}</text>`:'').join('')}</svg>`+legend(S)}
+function dn(o){let e=Object.entries(o).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),tt=e.reduce((s,x)=>s+x[1],0);if(!tt)return NO();let a=0;
+ return `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 42 42" width=140 style="flex:none"><circle cx=21 cy=21 r=15.9 fill=none stroke="var(--bg)" stroke-width=6 />${e.map(([k,v],i)=>{let p=v/tt*100,s=`<circle cx=21 cy=21 r=15.9 fill=none stroke="${PAL[i%8]}" stroke-width=6 stroke-dasharray="${p.toFixed(2)} ${(100-p).toFixed(2)}" stroke-dashoffset="${(25-a).toFixed(2)}"><title>${esc(k)}: ${fmt(v)}</title></circle>`;a+=p;return s}).join('')}<text x=21 y=20.5 font-size=3.4 text-anchor=middle style="fill:var(--m)">${t('total')}</text><text x=21 y=25.5 font-size=5 font-weight=700 text-anchor=middle style="fill:var(--t)">${short(tt)}</text></svg>
+ <div style="flex:1;min-width:200px">${e.map(([k,v],i)=>`<div class=lgr><span style="color:${PAL[i%8]}">●</span><span class=nm>${esc(k)}</span><b>${fmt(v)}</b><span class="mu pc">${(v/tt*100).toFixed(1)}%</span></div>`).join('')}</div></div>`}
+function bars(o){let e=Object.entries(o),m=Math.max(1,...e.map(x=>x[1]));return e.map(([k,v])=>`<div class=b><span title="${esc(k)}">${esc(k)}</span><div><i style="width:${(v/m*100).toFixed(1)}%"></i></div><em>${fmt(v)}</em></div>`).join('')||NO()}
+
+/* ================= shops ================= */
+const cnt=id=>({t:D.filter(x=>x.type=='txn'&&!x.del&&x.shop==id).length,p:D.filter(x=>x.type=='party'&&!x.del&&x.shop==id).length,y:D.filter(x=>x.type=='pay'&&!x.del&&x.shop==id).length});
+function addShop(){if(L('shop').length){toast('ಒಂದು License ಗೆ ಒಂದು ಅಂಗಡಿ ಮಾತ್ರ');return}inp(t('newShop'),localStorage.sbmShopName||'',n=>{let s={id:uid(),type:'shop',name:n};put(s);cur=s.id;toast(t('shopAdded'));r()})}
+function renShop(id){let s=byId(id);if(s)inp(t('renShop'),s.name,n=>{s.name=n;put(s);toast(t('saved'));r()})}
+function delShop(id){let s=byId(id);if(!s||s.del)return;let c=cnt(id);
+ ask(`<h3>${t('delShopQ')}</h3><p><b style="font-size:17px">${esc(s.name)}</b><br><span class=mu>${c.t} ${t('entries')} · ${c.p} ${t('party')} · ${c.y} ${t('payment')}</span></p>`,
+ ()=>ask(`<h3>${t('delShop2')}</h3><p>${t('delShopMsg',{s:esc(s.name)})}</p><div class=note>${t('delNote')}</div>`,
+  ()=>{s.del=1;put(s);toast(t('shopDeleted'));r()},t('yesDel'),t('keep')),t('next'),t('no'))}
+
+/* ================= views ================= */
+const V={};
+const typeTag=d=>`<span class="tag ${d}">${d=='S'?t('sale'):d=='P'?t('purchase'):t('expense')}</span>`;
+V.dash=()=>{let T=tx(),S=T.filter(x=>x.dir=='S'),P=T.filter(x=>x.dir=='P'),E=ex(),td=today(),mo=td.slice(0,7),B=bals(),rec=0,pay=0,m=x=>x.date.slice(0,7);
+ Object.values(B).forEach(b=>{if(b.r>0)rec+=b.r;if(b.p>0)pay+=b.p});
+ let old=stock().filter(s=>s.q>0&&s.age>=AGE),dt={};PA().forEach(p=>{let v=(B[p.id]||{}).r;if(v>0)dt[p.name]=v});
+ let K30=lastDays(30),K12=lastMonths(12),inc=sum(S.filter(x=>x.date==td),'paid')+sum(py().filter(x=>x.date==td&&x.dir=='in'),'amt');
+ let warn=GC&&localStorage.gc&&CLS=='tap'?`<div class=warn onclick="sync(true)">${t('tapLoad')}</div>`:!(GC&&localStorage.gc)&&localStorage.lb!=td?`<div class=warn onclick="go('bak')">${t('noBackup')}</div>`:'';
+ return `${warn}<div class=k><div><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b><small>${t('todayIn')} ${fmt(inc)}</small></div>
+ <div style="--a:#0d6efd"><small>${t('monthSale')}</small><b>${fmt(sum(S.filter(x=>m(x)==mo),'amt'))}</b><small>${t('purchase')} ${fmt(sum(P.filter(x=>m(x)==mo),'amt'))} · ${t('expense')} ${fmt(sum(E.filter(x=>m(x)==mo),'amt'))}</small></div>
+ <div style="--a:#dc3545"><small>${t('receivable')}</small><b class=red>${fmt(rec)}</b><small>${t('fromN',{n:Object.keys(dt).length})}</small></div>
+ <div style="--a:#fd7e14"><small>${t('payable')}</small><b>${fmt(pay)}</b><small>${t('toSup')}</small></div></div>
+ <div class=card><div class=hd><h4>💳 Credit Reminder / ಬಾಕಿ ನೆನಪು</h4><small class=mu>Outstanding customer balances</small></div>
+ ${Object.entries(B).filter(([id,b])=>b.r>0).sort((a,b)=>b[1].r-a[1].r).slice(0,12).map(([id,b])=>{let p=PA().find(x=>x.id==id);return p?`<div class=li><span><b>${esc(p.name)}</b><small class=mu> · ${esc(p.phone||'No phone')}</small><br><small class=red>Due: ${fmt(b.r)}</small></span><button class=s onclick="wa('${id}')">WhatsApp Reminder</button></div>`:''}).join('')||`<span class=ok>No pending customer credit</span>`}
+ </div>
+ <div class=card><div class=hd><h4>📈 ${t('last30')}</h4><small class=mu>${t('total')} ${fmt(sum(S.filter(x=>x.date>=K30[0]),'amt'))}</small></div>${line([{n:t('sale'),o:grp(S,x=>x.date),c:0}],K30,dLab)}</div>
+ <div class=ch><div class=card><h4>📊 ${t('monthly')}</h4>${col([{n:t('sale'),o:grp(S,m),c:0},{n:t('purchase'),o:grp(P,m),c:1}],K12,mLab)}</div>
+ <div class=card><h4>🥧 ${t('byItem')}</h4>${dn(topN(grp(S,x=>x.item)))}</div>
+ <div class=card><h4>💳 ${t('byMode')}</h4>${dn(grp(S,x=>x.mode,'paid'))}</div>
+ <div class=card><h4>⏳ ${t('topDue')}</h4>${bars(topN(dt,6))}</div></div>
+ <div class=card><h4>⚠ ${t('oldStock',{n:AGE})}</h4>${old.map(s=>`<div class=li><span>${esc(s.i)} <small class=mu>${esc(s.b)}</small></span><span>${s.q} ${esc(s.u)} · <b class=red>${s.age} ${t('days')}</b></span></div>`).join('')||`<span class=ok>${t('noneOk')}</span>`}</div>`};
+
+const partyKind=k=>k=='C'?t('customer'):k=='S'?t('supplier'):t('both');
+function quickParty(){
+ let d=document.createElement('div');d.className='mod';
+ d.innerHTML=`<div class=bx><h3>👤 ${t('quickContact')}</h3><label>${t('name')}<input id=qpn autocomplete=name></label><label style="margin-top:10px">${t('phone')}<input id=qpp type=tel inputmode=tel autocomplete=tel placeholder="10-digit mobile"></label><div class=bt style="margin-top:14px"><button class=o data-k=x>${t('cancel')}</button><button data-k=y>${t('saveContact')}</button></div></div>`;
+ document.body.append(d);d.querySelector('[data-k=x]').onclick=()=>d.remove();
+ d.querySelector('[data-k=y]').onclick=()=>{let n=d.querySelector('#qpn').value.trim(),ph=d.querySelector('#qpp').value.trim();
+ if(!n){toast(t('needName'));return}if(ph&&!/^[+0-9() -]{7,18}$/.test(ph)){toast('Check mobile number');return}
+ let k=g('dir')=='P'?'S':'C',p={id:uid(),type:'party',shop:cur,name:n,phone:ph,addr:'',kind:k};
+ put(p);let s=$('#pt'),o=document.createElement('option');o.value=p.id;o.textContent=p.name+' ('+partyKind(k)+')';s.append(o);s.value=p.id;d.remove();toast(t('contactSaved'));
+ };
+}
+V.entry=()=>{let P=PA(),S=L('shop'),E=ex().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.u||0)-(a.u||0)).slice(0,10);
+ return `${EDIT?'':smCard()}<div class=card><h4>${EDIT?t('editEntry'):t('newEntry')}</h4><div class=g>
+ <label>${t('type')}<select id=dir onchange="pkAll()"><option value=S>${t('sale')}</option><option value=P>${t('purchase')}</option></select></label>
+ <label>${t('date')}<input type=date id=dt value="${ed}" onchange="ed=this.value"></label>
+ <label>${t('party')}<select id=pt><option value="">${t('noneParty')}</option>${P.map(p=>`<option value=${p.id}>${esc(p.name)} (${partyKind(p.kind)})</option>`).join('')}</select><button type=button class=s style="align-self:flex-start;margin-top:3px" onclick="quickParty()">${t('quickContact')}</button></label>
+ <div style="grid-column:1/-1"><label>${t('itemPick')}<input id=it oninput="onIt()" autocomplete=off></label><div class=pk id=pki></div></div>
+ <div style="grid-column:1/-1"><label>${t('brand')}<input id=br oninput="pkAll()" autocomplete=off></label><div class=pk id=pkb></div></div>
+ <label>${t('qty')}<input id=q type=number step=any inputmode=decimal oninput=calc()></label>
+ <div style="grid-column:1/-1"><label>${t('unit')}<input id=un oninput="pkAll()" autocomplete=off></label><div class=pk id=pku></div></div>
+ <label>${t('rate')}<input id=pr type=number step=any inputmode=decimal oninput=calc()></label>
+ <label>${t('amount')}<input id=am type=number step=any inputmode=decimal></label>
+ <label>${t('paidIn')}<input id=pd type=number step=any inputmode=decimal placeholder="${t('blankFull')}"></label>
+ <label>${t('mode')}<select id=md><option>Cash<option>QR<option>Bank<option>Pending<option>Partial</select></label></div>
+ <button onclick=saveE()>💾 ${EDIT?t('saveEdit'):t('save')}</button>${EDIT?`<button class=o onclick="EDIT='';r()">${t('cancel')}</button>`:''}</div>
+ <div class="card w"><div class=hd><h4>${t('recent')}</h4><input id=esq placeholder="${t('searchEnt')}" value="${esc(ESQ)}" oninput="ESQ=this.value;$('#el').innerHTML=entRows()" style="flex:1;max-width:320px"></div>
+ <table><thead><tr><th>${t('date')}<th>${t('type')}<th>${t('party')}<th>${t('item')}<th class=n>${t('qty')}<th class=n>${t('amount')}<th class=n>${t('paid')}<th></tr></thead><tbody id=el>${entRows()}</tbody></table></div>
+ <div class=card><h4>${t('expT')}</h4><div class=g><label>${t('date')}<input type=date id=xd value="${today()}"></label><label>${t('category')}<input id=xc list=xcl autocomplete=off></label><datalist id=xcl>${[...new Set([...ECAT,...L('exp').map(x=>x.cat)])].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <label>${t('amount')}<input id=xa type=number step=any inputmode=decimal></label><label>${t('method')}<select id=xm><option>Cash<option>QR<option>Bank</select></label><label>${t('note')}<input id=xn></label></div><button onclick=saveX()>💾 ${t('save')}</button>
+ ${E.length?`<div class=w style="margin-top:12px"><table><thead><tr><th>${t('date')}<th>${t('category')}<th>${t('note')}<th class=n>${t('amount')}<th></tr></thead><tbody>${E.map(x=>`<tr><td>${fd(x.date)}<td>${typeTag('E')} ${esc(x.cat)}<td>${esc(x.note)}<td class=n>${fmt(x.amt)} <small class=mu>${esc(x.mode)}</small><td class=act><button class="s r" onclick="delR('${x.id}')">🗑</button></tr>`).join('')}</tbody></table></div>`:''}</div>
+ <div class=card><h4>${t('copyT')}</h4><div class=g><label>${t('fromDate')}<input type=date id=cf></label><label>${t('toDate')}<input type=date id=ct value="${today()}"></label><label>${t('shop')}<select id=cs>${S.map(s=>`<option value=${s.id} ${s.id==cur?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label></div><button onclick=cp()>📄 ${t('copyBtn')}</button></div>`};
+const SMI='ಚಿಲ್ಲರೆ / Small sales',smRec=d=>tx().find(x=>x.sm&&x.date==d);
+function smCard(){let d=QD,o=smRec(d),tot=o?+o.amt:0;
+ return `<div class=card style="border-color:var(--c2)"><div class=hd><h4>${t('smallT')}</h4><b class=ok style="font-size:19px">${fmt(tot)}</b></div>
+ <div class=g style="margin-bottom:8px"><label>${t('date')}<input type=date id=qd value="${d}" onchange="QD=this.value||today();r()"></label><label>${t('smallAdd')}<input id=qa type=number inputmode=decimal step=any onkeydown="if(event.key=='Enter')smAddC()"></label></div>
+ <div class=chips>${[5,10,20,50,100,200].map(n=>`<button onclick="smAdd(${n})">+₹${n}</button>`).join('')}</div>
+ <button onclick=smAddC()>${t('add')}</button><button class=o onclick=smFix()>${t('smallSet')}</button><p class=mu style="font-size:12px;margin:8px 0 0">${t('smallNote')}</p></div>`}
+function smAdd(n){n=+n;if(!n)return;let d=QD,o=smRec(d);if(o){o.amt=+(+o.amt+n).toFixed(2);o.paid=o.amt;o.price=o.amt;put(o)}else put({id:uid(),type:'txn',shop:cur,date:d,dir:'S',party:'',item:SMI,brand:'',qty:1,unit:'',price:n,amt:n,paid:n,mode:'Cash',sm:1});
+ toast(t('smallAdded',{a:fmt(n),tot:fmt(smRec(d).amt)}));r()}
+function smAddC(){let v=+g('qa');if(v)smAdd(v)}
+function smFix(){let o=smRec(QD);inp(t('smallPrompt'),o?o.amt:'0',v=>{let a=+v;if(isNaN(a)||a<0)return;if(o){if(a>0){o.amt=o.paid=o.price=a}else o.del=1;put(o)}else if(a>0)put({id:uid(),type:'txn',shop:cur,date:QD,dir:'S',party:'',item:SMI,brand:'',qty:1,unit:'',price:a,amt:a,paid:a,mode:'Cash',sm:1});toast(t('saved'));r()})}
+function entRows(){let q=ESQ.trim().toLowerCase(),a=tx().filter(x=>!q||[x.item,x.brand,pn(x.party),x.date,fd(x.date),x.mode].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.u||0)-(a.u||0)).slice(0,q?300:40);
+ return a.map(x=>`<tr><td style="white-space:nowrap">${fd(x.date)}<td>${typeTag(x.dir)}<td>${esc(pn(x.party))}<td>${esc(x.item)} <small class=mu>${esc(x.brand)}</small><td class=n>${x.qty} ${esc(x.unit)}<td class=n>${fmt(x.amt)}<td class=n>${fmt(x.paid)}<br><small class=mu>${esc(x.mode)}</small>
+ <td class=act>${x.sm?'':`<button class=s onclick="EDIT='${x.id}';r();scrollTo(0,0)">✏ ${t('edit')}</button>`}${x.dir=='S'&&!x.sm?`<button class=s onclick="BP='${x.party||''}';BD='${x.date}';go('bill')">🧾 ${t('bill')}</button>`:''}<button class="s r" onclick="delR('${x.id}')">🗑</button></tr>`).join('')||`<tr><td colspan=8>${NO()}</td></tr>`}
+/* ===== per-shop memory: items, brands, units come from THIS shop's own past entries (all years) ===== */
+const lc=v=>String(v||'').trim().replace(/\s+/g,' ').toLowerCase(),cn=v=>String(v||'').trim().replace(/\s+/g,' ');
+function memo(){let M=new Map();
+ tx().filter(x=>!x.sm&&cn(x.item)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.u||0)-(b.u||0)).forEach(x=>{
+  let k=lc(x.item),o=M.get(k);if(!o){o={name:cn(x.item),n:0,last:'',brands:new Map(),units:new Map(),lb:'',lu:'',pb:new Map(),rate:{}};M.set(k,o)}
+  o.name=cn(x.item);o.n++;o.last=x.date;let b=cn(x.brand),u=cn(x.unit),bk=lc(b);
+  if(b){let e=o.brands.get(bk)||{name:b,n:0,lu:'',last:''};e.name=b;e.n++;e.last=x.date;if(u)e.lu=u;o.brands.set(bk,e);o.lb=b}
+  if(u){let e=o.units.get(lc(u))||{name:u,n:0,last:''};e.name=u;e.n++;e.last=x.date;o.units.set(lc(u),e);o.lu=u}
+  if(+x.price)o.rate[x.dir+'|'+bk]=+x.price});
+ return M}
+const byRecent=(a,b)=>a.last<b.last?1:a.last>b.last?-1:b.n-a.n;
+function pkBtns(id,list,cur,key){let h=list.map(n=>`<button type=button class="${lc(n)==lc(cur)?'on':''}" data-v="${esc(n)}" onclick="pickV('${key}',this.dataset.v)">${esc(n)}</button>`).join('');
+ let e=$('#'+id);if(e)e.innerHTML=h||`<small>${t('pickBelow')}</small>`}
+function pkAll(){if(!$('#it'))return;let M=memo(),q=lc(g('it')),m=M.get(q),all=[...M.values()].sort(byRecent);
+ pkBtns('pki',all.filter(o=>!q||lc(o.name).includes(q)).slice(0,60).map(o=>o.name),g('it'),'it');
+ let bl=m?[...m.brands.values()].sort(byRecent).map(b=>b.name):[];pkBtns('pkb',bl,g('br'),'br');
+ let ul=[],seen=new Set(),add=u=>{if(u&&!seen.has(lc(u))){seen.add(lc(u));ul.push(u)}};
+ if(m)[...m.units.values()].sort(byRecent).forEach(u=>add(u.name));
+ tx().forEach(x=>add(cn(x.unit)));BASEU.forEach(add);pkBtns('pku',ul.slice(0,24),g('un'),'un');
+ let dir=g('dir'),bk=lc(g('br')),r=m&&(m.rate[dir+'|'+bk]||(!bk&&m.rate[dir+'|'+lc(m.lb)]));$('#pr').placeholder=r?t('lastRate')+' ₹'+r:''}
+function onIt(){let m=memo().get(lc(g('it')));
+ if(m&&!NOFILL){if(!g('br').trim()&&m.lb)$('#br').value=m.lb;if(!g('un').trim()){let b=m.brands.get(lc(g('br')));$('#un').value=(b&&b.lu)||m.lu||''}}pkAll()}
+let NOFILL=0;
+function pickV(k,v){let id={it:'it',br:'br',un:'un'}[k];$('#'+id).value=v;
+ if(k=='it'){$('#br').value='';$('#un').value='';onIt()}
+ else if(k=='br'){let m=memo().get(lc(g('it'))),b=m&&m.brands.get(lc(v));if(b&&b.lu)$('#un').value=b.lu;pkAll()}else pkAll()}
+function fillE(){let x=byId(EDIT);if(!x)return;NOFILL=1;$('#dir').value=x.dir;$('#dt').value=x.date;$('#pt').value=x.party||'';$('#it').value=x.item;$('#br').value=x.brand||'';$('#q').value=x.qty;$('#un').value=x.unit||'';$('#pr').value=x.price||'';$('#am').value=x.amt;$('#pd').value=x.paid;
+ if(![...$('#md').options].some(o=>o.value==x.mode)){let o=document.createElement('option');o.textContent=x.mode;$('#md').append(o)}$('#md').value=x.mode;NOFILL=0;pkAll()}
+function calc(){let v=(+g('q')||0)*(+g('pr')||0);$('#am').value=v?r2(v):''}
+function saveE(){let it=cn(g('it')),q=+g('q');if(!it||!(q>0))return toast(t('needItem'));
+ let M=memo(),m=M.get(lc(it));if(m)it=m.name;
+ let br=cn(g('br')),un=cn(g('un'));
+ if(m&&br){let b=m.brands.get(lc(br));if(b)br=b.name}
+ if(m&&un){let u=m.units.get(lc(un));if(u)un=u.name}
+ if(un){let base=BASEU.find(u=>lc(u)==lc(un));if(base)un=base}
+ let pr=+g('pr')||0,am=r2(+g('am')||q*pr),md=g('md'),pv=g('pd'),pd=pv===''?(md=='Pending'?0:am):r2(+pv);
+ if(!(am>0))return toast(t('needAmt'));if(pd<0)return toast(t('badPaid'));
+ if(pd<am-.009&&!g('pt'))return toast(t('needParty'));
+ if(EDIT){let o=byId(EDIT);if(o){o.del=2;put(o)}EDIT=''}
+ let k=[g('dir'),g('pt')];put({id:uid(),type:'txn',shop:cur,date:g('dt')||today(),dir:k[0],party:k[1],item:it,brand:br,qty:q,unit:un,price:pr,amt:am,paid:pd,mode:md});
+ toast(t('saved'));r();$('#dir').value=k[0];$('#pt').value=k[1];$('#it').focus()}
+function saveX(){let a=+g('xa');if(!a)return toast(t('needAmt'));put({id:uid(),type:'exp',shop:cur,date:g('xd')||today(),cat:g('xc').trim()||'Other',amt:a,mode:g('xm'),note:g('xn').trim()});toast(t('saved'));r()}
+function delR(id){ask(`<h3>${t('delQ')}</h3><p class=mu>${t('delNote')}</p>`,()=>{let x=byId(id);x.del=1;put(x);r()})}
+function cp(){let f=g('cf'),to=g('ct'),s=g('cs');if(!f||!to)return toast(t('pickDates'));let src=tx().filter(x=>x.date==f);if(!src.length)return toast(t('noEntDay'));
+ ask(`<h3>${t('copyQ')}</h3><p>${fd(f)} → ${fd(to)} · <b>${src.length}</b> ${t('entries')} · ${esc(pn(s))}</p>`,()=>{
+ src.forEach(x=>{let n=x.party;if(n&&s!=cur){let p=byId(n),e=p&&L('party').find(y=>y.shop==s&&y.name==p.name);if(p&&!e){e={...p,id:uid(),shop:s};put(e)}n=e?e.id:''}put({...x,id:uid(),shop:s,date:to,party:n})});
+ toast(t('copied',{n:src.length}));r()},t('yesCopy'),t('no'),'g1')}
+
+V.parties=()=>{let B=bals(),e=byId(PEDIT)||{};return `<div class=card><h4>${PEDIT?t('editParty'):t('newParty')}</h4><div class=g><label>${t('name')}<input id=pnm value="${esc(e.name)}"></label><label>${t('phone')}<input id=pph type=tel inputmode=tel value="${esc(e.phone)}"></label><label>${t('address')}<input id=pad value="${esc(e.addr)}"></label><label>${t('type')}<select id=pk><option value=C ${e.kind=='C'||!e.kind?'selected':''}>${t('customer')}</option><option value=S ${e.kind=='S'?'selected':''}>${t('supplier')}</option><option value=B ${e.kind=='B'?'selected':''}>${t('both')}</option></select></label></div><button onclick=saveP()>${PEDIT?'💾 '+t('save'):t('add')}</button>${PEDIT?`<button class=o onclick="PEDIT='';r()">${t('cancel')}</button>`:''}</div>
+ <div class="card w"><h4>${t('partyList')} (${PA().length})</h4><table><thead><tr><th>${t('name')}<th>${t('phone')} / ${t('address')}<th>${t('type')}<th class=n>${t('balance')}<th></tr></thead><tbody>${PA().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{let b=B[p.id]||{r:0,p:0};return `<tr><td><b>${esc(p.name)}</b><td>${esc(p.phone)}<br><small class=mu>${esc(p.addr)}</small><td>${partyKind(p.kind)}<td class=n>${b.r?`<span class=red>${t('toGet')}: ${fmt(b.r)}</span>`:''}${b.r&&b.p?'<br>':''}${b.p?`<span class=bl>${t('toGive')}: ${fmt(b.p)}</span>`:''}${!b.r&&!b.p?'—':''}<td class=act><button class=s onclick="openSt('${p.id}')">📄</button><button class=s onclick="PEDIT='${p.id}';r();scrollTo(0,0)">✏</button><button class="s r" onclick="delR('${p.id}')">🗑</button></tr>`}).join('')||`<tr><td colspan=5>${NO()}</td></tr>`}</tbody></table></div>`};
+function saveP(){let n=g('pnm').trim();if(!n)return toast(t('needName'));let p=byId(PEDIT)||{id:uid(),type:'party',shop:cur};Object.assign(p,{name:n,phone:g('pph').trim(),addr:g('pad').trim(),kind:g('pk')});put(p);PEDIT='';toast(t('saved'));r()}
+
+V.pay=()=>{let P=PA(),B=bals(),M=pEv(),rows=P.map(p=>({p,b:B[p.id]||{r:0,p:0}})).filter(o=>Math.abs(o.b.r)>.009||Math.abs(o.b.p)>.009).sort((a,b)=>b.b.r-a.b.r),Y=py().sort((a,b)=>a.date<b.date?1:-1).slice(0,15);
+ return `<div class=card><h4>${t('recPay')}</h4>${P.length?`<div class=g><label>${t('party')}<select id=yp>${P.map(p=>`<option value=${p.id}>${esc(p.name)}</option>`).join('')}</select></label><label>${t('type')}<select id=yd><option value=in>${t('received')}<option value=out>${t('gave')}</select></label><label>${t('amount')}<input id=ya type=number step=any inputmode=decimal></label><label>${t('method')}<select id=ym><option>Cash<option>QR<option>Bank</select></label><label>${t('date')}<input type=date id=yt value="${today()}"></label></div><button onclick=savePay()>💾 ${t('save')}</button>`:`<p class=mu>${t('addPartyFirst')}</p>`}</div>
+ <div class="card w"><div class=hd><h4>${t('dueList')}</h4><button class=big style="margin:0" onclick="go('psum')">${t('partyRep')}</button></div><table><thead><tr><th>${t('party')}<th class=n>${t('toGet')}<th class=n>${t('toGive')}<th>${t('dueSince')}<th></tr></thead><tbody>${rows.map(({p,b})=>{let L=led(M[p.id]||[]),w=L.old.S||L.old.P,o=w?w.d:'';return `<tr><td><b>${esc(p.name)}</b><br><small class=mu>${esc(p.phone)}</small><td class="n red">${fmt(b.r)}<td class=n>${fmt(b.p)}<td>${o?fd(o)+'<br><small class=red>'+w.age+' '+t('days')+'</small>':'—'}<td class=act>${b.r>0?`<button class=s onclick="wa('${p.id}')">WhatsApp</button>`:''}<button class=s onclick="openSt('${p.id}')">📄 ${t('statement')}</button></tr>`}).join('')||`<tr><td colspan=5>${NO()}</td></tr>`}</tbody>
+ ${rows.length?`<tfoot><tr><td>${t('total')}<td class="n red">${fmt(sum(rows.map(o=>o.b),'r'))}<td class=n>${fmt(sum(rows.map(o=>o.b),'p'))}<td colspan=2></tr></tfoot>`:''}</table></div>
+ <div class="card w"><h4>${t('recentPay')}</h4><table><tbody>${Y.map(x=>`<tr><td>${fd(x.date)}<td>${esc(pn(x.party))}<td>${x.dir=='in'?`<span class=ok>${t('received')}</span>`:t('gave')}<td class=n>${fmt(x.amt)} <small class=mu>${esc(x.mode)}</small><td class=act><button class="s r" onclick="delR('${x.id}')">🗑</button></tr>`).join('')||`<tr><td>${NO()}</td></tr>`}</tbody></table></div>`};
+function savePay(){let a=+g('ya');if(!a||!g('yp'))return toast(t('needAmt'));put({id:uid(),type:'pay',shop:cur,party:g('yp'),dir:g('yd'),amt:a,mode:g('ym'),date:g('yt')||today()});toast(t('saved'));r()}
+const waUrl=(phone,m)=>{let ph=(phone||'').replace(/\D/g,'').slice(-10);return 'https://wa.me/'+(ph.length==10?'91'+ph:'')+'?text='+encodeURIComponent(m)};
+const waOpen=(phone,m)=>window.open(waUrl(phone,m),'_blank');
+function wa(id){let p=byId(id),b=bal(id);waOpen(p.phone,t('remind',{p:p.name,s:SN(),a:fmt(b.r)}))}
+
+/* ===== party ledger engine: opening / billed / received / closing, pending-extra-match, FIFO age ===== */
+const sg=n=>(n<0?'−':'')+fmt(Math.abs(n)),dsh=n=>n+t('dShort');
+function openSt(id){SP=id;SQ.q='';go('stmt')}
+function pEv(){let m={};const a=(p,e)=>{if(p)(m[p]=m[p]||[]).push(e)};
+ tx().forEach(x=>a(x.party,{d:x.date,u:x.u||0,x,k:x.dir}));py().forEach(x=>a(x.party,{d:x.date,u:x.u||0,x,k:x.dir=='in'?'in':'out'}));
+ for(let k in m)m[k].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.u-b.u);return m}
+function led(ev,f,to){let R=0,P=0,rows=ev.map(e=>{let x=e.x,k=e.k,w={d:e.d,k,x,amt:0,paid:0};
+  if(k=='S'){w.amt=+x.amt||0;w.paid=+x.paid||0;R+=w.amt-w.paid}else if(k=='P'){w.amt=+x.amt||0;w.paid=+x.paid||0;P+=w.amt-w.paid}
+  else if(k=='in'){w.paid=+x.amt||0;R-=w.paid}else{w.paid=+x.amt||0;P-=w.paid}R=r2(R);P=r2(P);w.R=R;w.P=P;return w});
+ let aR=Math.max(0,R),aP=Math.max(0,P),now=Date.now(),ag={r:[0,0,0,0],p:[0,0,0,0]},old={};
+ for(let i=rows.length-1;i>=0;i--){let w=rows[i],pe=w.amt-w.paid,sl=w.k=='S';
+  if((w.k=='S'||w.k=='P')&&pe>.009&&(sl?aR:aP)>.009){w.due=Math.min(pe,sl?aR:aP);if(sl)aR-=w.due;else aP-=w.due;
+   w.age=Math.max(0,Math.floor((now-new Date(w.d+'T00:00'))/864e5));ag[sl?'r':'p'][w.age<=30?0:w.age<=60?1:w.age<=90?2:3]+=w.due;old[w.k]=w}}
+ let ok=w=>(!f||w.d>=f)&&(!to||w.d<=to),sel=rows.filter(ok),bf=f?rows.filter(w=>w.d<f):[],up=rows.filter(w=>!to||w.d<=to),z={R:0,P:0};
+ return{rows,sel,o:bf.length?bf[bf.length-1]:z,c:up.length?up[up.length-1]:z,R,P,ag,old,n:sel.length,
+  sales:sum(sel.filter(w=>w.k=='S'),'amt'),pur:sum(sel.filter(w=>w.k=='P'),'amt'),recv:sum(sel.filter(w=>w.k=='S'||w.k=='in'),'paid'),out:sum(sel.filter(w=>w.k=='P'||w.k=='out'),'paid')}}
+/* party status from net (+ = they owe me). customer: + pending / − extra.  supplier: − pending / + extra */
+const pst=(kind,net)=>Math.abs(net)<=.009?{k:'match',a:0}:kind=='S'?(net<0?{k:'pend',a:-net}:{k:'extra',a:net}):(net>0?{k:'pend',a:net}:{k:'extra',a:-net});
+const stLbl=(s,net)=>s.k=='pend'?(net>0?t('toGet'):t('toGive')):s.k=='extra'?t('stExtra'):t('stMatch')+' ✔';
+const SCOL={red:'#c62828',ok:'#146c43',bl:'#0a58ca'};
+function stT(w){if(w.k=='in'||w.k=='out')return{c:'ok',v:t('payment')};let df=w.amt-w.paid;
+ return w.due>.009?{c:'red',v:`${t('stPend')} ${fmt(w.due)} · ${dsh(w.age)}`}:df>.009?{c:'ok',v:t('stClear')}:df<-.009?{c:'bl',v:`${t('stExtra')} ${fmt(-df)}`}:{c:'ok',v:t('stMatch')+' ✔'}}
+const det=w=>w.k=='in'||w.k=='out'?`${t('payment')} ${w.x.mode} (${w.k=='in'?t('received'):t('gave')})`:`${w.k=='S'?t('sale'):t('purchase')}: ${[w.x.item,w.x.brand].filter(Boolean).join(' ')} ${w.x.sm?'':w.x.qty+(w.x.unit||'')}`.trim();
+function stData(pid){let L=led(pEv()[pid]||[],SQ.f,SQ.t),q=SQ.q.trim().toLowerCase();if(q)L.sel=L.sel.filter(w=>[fd(w.d),det(w),stT(w).v,w.x.mode].join(' ').toLowerCase().includes(q));return L}
+const rngTxt=(f,to)=>f||to?t('rangeTo',{f:f?fd(f):'…',t:to?fd(to):'…'}):t('allDates');
+const agBox=(a,cls)=>`<div class=ag>${['0–30','31–60','61–90','90+'].map((l,i)=>`<div class="${i>1&&a[i]>0?'hot':''}">${l} ${t('days')}<b>${fmt(a[i])}</b></div>`).join('')}</div>`;
+function stBody(){let L=stData(SP);return (SQ.f?`<tr class=mu><td style="white-space:nowrap">${fd(SQ.f)}<td>${t('opening')}<td><td><td><td class=n><b>${sg(L.o.R-L.o.P)}</b></tr>`:'')+
+ (L.sel.map(w=>{let s=stT(w);return `<tr><td style="white-space:nowrap">${fd(w.d)}<td>${esc(det(w))}<td class=n>${w.k=='in'||w.k=='out'?'':fmt(w.amt)}<td class=n>${fmt(w.paid)}<td class="${s.c}">${esc(s.v)}<td class=n><b>${sg(w.R-w.P)}</b></tr>`}).join('')||`<tr><td colspan=6>${NO()}</td></tr>`)}
+V.stmt=()=>{let p=byId(SP);if(!p)return'';let L=stData(SP),net=L.c.R-L.c.P,s=pst(p.kind,net),ac=s.k=='pend'?'#dc3545':s.k=='extra'?'#0d6efd':'#198754',w=L.old.S||L.old.P,ag=L.old.S||!L.old.P?L.ag.r:L.ag.p;
+ const setR=(f,to)=>`SQ.f='${f}';SQ.t='${to}';r()`;
+ return `<div class=card><div class=np><button class=o onclick="go('pay')">← ${t('back')}</button><button class=big onclick="shareDoc('stmt')">📤 ${t('share')} / PDF</button></div><h3 style="margin-top:14px">${esc(SN())} — ${esc(p.name)} ${t('statement')}</h3><p class=mu style="margin:0">${esc(p.phone)} ${esc(p.addr)}</p></div>
+ <div class="card np"><div class=g><label>${t('from')}<input type=date value="${SQ.f}" onchange="SQ.f=this.value;r()"></label><label>${t('to')}<input type=date value="${SQ.t}" onchange="SQ.t=this.value;r()"></label><label>&nbsp;<input id=sq placeholder="${t('searchSt')}" value="${esc(SQ.q)}" oninput="SQ.q=this.value;$('#stb').innerHTML=stBody()"></label></div>
+ <button class=o onclick="${setR('','')}">${t('allDates')}</button><button class=o onclick="${setR(today().slice(0,8)+'01','')}">${t('thisMonth')}</button><button class=o onclick="let d=new Date();d.setDate(d.getDate()-29);SQ.f=ld(d);SQ.t='';r()">${t('d30')}</button><button class=o onclick="${setR(today().slice(0,4)+'-01-01','')}">${t('thisYear')}</button></div>
+ <div class=k style="margin-top:0"><div style="--a:#6c757d"><small>${t('opening')}</small><b>${sg(L.o.R-L.o.P)}</b></div><div><small>${t('billed')} (${t('sale')})</small><b>${fmt(L.sales)}</b></div><div style="--a:#0d6efd"><small>${t('recvd')}</small><b>${fmt(L.recv)}</b></div>${L.pur||L.out?`<div style="--a:#fd7e14"><small>${t('purchase')} / ${t('paidOut')}</small><b>${fmt(L.pur)}</b><small>${fmt(L.out)}</small></div>`:''}
+ ${p.kind=='B'?`<div style="--a:#dc3545"><small>${t('receivable')}</small><b>${fmt(L.c.R)}</b></div><div style="--a:#0d6efd"><small>${t('payable')}</small><b>${fmt(L.c.P)}</b></div>`:''}
+ <div style="--a:${ac}"><small>${t('finalBal')}</small><b style="color:${ac}">${fmt(Math.abs(net))}</b><small>${s.k=='match'?'':t('stPend')+' / '}${stLbl(s,net)}</small></div></div>
+ ${w?`<div class=card><h4>⏳ ${t('aging')} · <span class=red>${t('oldest')}: ${fd(w.d)} (${dsh(w.age)})</span></h4>${agBox(ag)}</div>`:''}
+ <div class="card w"><table><thead><tr><th>${t('date')}<th>${t('details')}<th class=n>${t('billed')}<th class=n>${t('paid')}<th>${t('statusL')}<th class=n>${t('runBal')}</tr></thead><tbody id=stb>${stBody()}</tbody></table><p class=mu style="font-size:12px;margin:8px 0 0">${t('legend')} · ${L.sel.length} ${t('entries')}</p></div>`};
+/* ===== party-wise report (all parties, date range, search) ===== */
+function psData(){let M=pEv(),q=PS.q.trim().toLowerCase(),rows=[];
+ PA().forEach(p=>{if(q&&!(p.name+' '+(p.phone||'')).toLowerCase().includes(q))return;let L=led(M[p.id]||[],PS.f,PS.t),o=L.o.R-L.o.P,c=L.c.R-L.c.P,st=pst(p.kind,c),w=p.kind=='S'?(L.old.P||L.old.S):(L.old.S||L.old.P);
+  if(!q&&!L.n&&Math.abs(o)<.01&&Math.abs(c)<.01)return;rows.push({p,L,o,c,st,days:st.k=='pend'&&w?w.age:0,since:st.k=='pend'&&w?w.d:''})});
+ if(PS.s)rows=rows.filter(r=>r.st.k==PS.s);rows.sort((a,b)=>(b.st.k=='pend')-(a.st.k=='pend')||Math.abs(b.c)-Math.abs(a.c));
+ let T={rec:0,pay:0,adv:0,ag:[0,0,0,0],n:rows.length,sales:0,recv:0};rows.forEach(r=>{T.rec+=Math.max(0,r.L.c.R);T.pay+=Math.max(0,r.L.c.P);T.adv+=Math.max(0,-r.L.c.R);T.sales+=r.L.sales;T.recv+=r.L.recv;r.L.ag.r.forEach((v,i)=>T.ag[i]+=v)});return{rows,T}}
+const psTxt=r=>r.st.k=='pend'?`${t('stPend')}${r.days?' · '+dsh(r.days):''}`:r.st.k=='extra'?t('stExtra'):t('stMatch')+' ✔',psCol=r=>r.st.k=='pend'?'red':r.st.k=='extra'?'bl':'ok';
+function psBody(){let{rows,T}=psData();
+ return `<div class=k style="margin-top:0"><div style="--a:#dc3545"><small>${t('receivable')}</small><b class=red>${fmt(T.rec)}</b></div><div style="--a:#fd7e14"><small>${t('payable')}</small><b>${fmt(T.pay)}</b></div><div style="--a:#0d6efd"><small>${t('extraAmt')}</small><b class=bl>${fmt(T.adv)}</b></div><div><small>${t('billed')} / ${t('recvd')}</small><b>${fmt(T.sales)}</b><small>${fmt(T.recv)}</small></div></div>
+ ${T.ag.some(v=>v)?`<div class=card><h4>⏳ ${t('aging')} (${t('receivable')})</h4>${agBox(T.ag)}</div>`:''}
+ <div class="card w"><table><thead><tr><th>${t('party')}<th class=n>${t('opening')}<th class=n>${t('billed')}<th class=n>${t('recvd')}<th class=n>${t('purchase')}<th class=n>${t('paidOut')}<th class=n>${t('finalBal')}<th>${t('statusL')}</tr></thead><tbody>${rows.map(r=>`<tr class=clk onclick="openSt('${r.p.id}')"><td><b>${esc(r.p.name)}</b><br><small class=mu>${esc(r.p.phone)}</small><td class=n>${sg(r.o)}<td class=n>${fmt(r.L.sales)}<td class=n>${fmt(r.L.recv)}<td class=n>${fmt(r.L.pur)}<td class=n>${fmt(r.L.out)}<td class=n><b>${sg(r.c)}</b><td class="${psCol(r)}"><b>${esc(psTxt(r))}</b>${r.since?`<br><small class=mu>${fd(r.since)}</small>`:''}</tr>`).join('')||`<tr><td colspan=8>${NO()}</td></tr>`}</tbody></table><p class=mu style="font-size:12px;margin:8px 0 0">${t('legend')} · ${rows.length} ${t('nParty')}</p></div>`}
+V.psum=()=>`<div class="card np"><div class=hd><h3 style="margin:0">${t('partyRep')}</h3><button class=o style="margin:0" onclick="go('pay')">← ${t('back')}</button></div><div class=g><label>${t('from')}<input type=date value="${PS.f}" onchange="PS.f=this.value;r()"></label><label>${t('to')}<input type=date value="${PS.t}" onchange="PS.t=this.value;r()"></label>
+ <label>${t('statusL')}<select onchange="PS.s=this.value;r()"><option value="">${t('all')}</option><option value=pend ${PS.s=='pend'?'selected':''}>${t('stPend')}</option><option value=extra ${PS.s=='extra'?'selected':''}>${t('stExtra')}</option><option value=match ${PS.s=='match'?'selected':''}>${t('stMatch')}</option></select></label>
+ <label>&nbsp;<input placeholder="${t('searchP')}" value="${esc(PS.q)}" oninput="PS.q=this.value;$('#psr').innerHTML=psBody()"></label></div>
+ <button class=o onclick="PS.f='';PS.t='';r()">${t('allDates')}</button><button class=o onclick="PS.f=today().slice(0,8)+'01';PS.t='';r()">${t('thisMonth')}</button><button class=o onclick="let d=new Date();d.setDate(d.getDate()-29);PS.f=ld(d);PS.t='';r()">${t('d30')}</button><br>
+ <button class=big onclick="shareDoc('psum')">📤 ${t('share')} / PDF</button><button class=o onclick=csvP()>📊 Excel</button></div><div id=psr>${psBody()}</div>`;
+function csvP(){let q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',{rows}=psData();dl(new Blob(['\ufeff'+['Party,Phone,Opening,Billed,Received,Purchase,Paid out,Closing (+receive / -pay),Status,Days,Due since',...rows.map(r=>[r.p.name,r.p.phone,r.o,r.L.sales,r.L.recv,r.L.pur,r.L.out,r.c,r.st.k,r.days,r.since?fd(r.since):''].map(q).join(','))].join('\n')],{type:'text/csv'}),'SBM_PartyReport_'+SN()+'_'+today()+'.csv')}
+const billT=()=>tx().filter(x=>(x.party||'')==BP&&x.date==BD&&x.dir=='S');
+V.bill=()=>{let T=billT(),p=byId(BP)||{name:t('directCust')},a=sum(T,'amt'),pd=sum(T,'paid');
+ return `<div class=card style="max-width:640px;margin:12px auto"><div class=np><button class=o onclick="go('entry')">← ${t('back')}</button><button class=big onclick="shareDoc('bill')">📤 ${t('share')} / PDF</button></div><h2 style="text-align:center;margin:16px 0 2px">${esc(SN())}</h2><p style="text-align:center;margin:0" class=mu>${t('invoice')} · ${fd(BD)}</p><p><b>${esc(p.name)}</b><br>${esc(p.phone||'')} ${esc(p.addr||'')}</p><div class=w><table><thead><tr><th>#<th>${t('item')}<th class=n>${t('qty')}<th class=n>${t('rate')}<th class=n>${t('amount')}</tr></thead><tbody>${T.map((x,i)=>`<tr><td>${i+1}<td>${esc(x.item)} ${esc(x.brand)}<td class=n>${x.qty} ${esc(x.unit)}<td class=n>${fmt(x.price)}<td class=n>${fmt(x.amt)}</tr>`).join('')}</tbody><tfoot><tr><td colspan=4>${t('total')}<td class=n>${fmt(a)}</tr><tr><td colspan=4>${t('paid')}<td class=n>${fmt(pd)}</tr><tr><td colspan=4>${t('balance')}<td class="n red">${fmt(a-pd)}</tr></tfoot></table></div><p style="text-align:center" class=mu>${t('thanks')}</p></div>`};
+
+V.stock=()=>{let q=SSQ.toLowerCase(),A=stock().filter(s=>!q||(s.i+' '+s.b).toLowerCase().includes(q)).sort((a,b)=>b.q-a.q);
+ return `<div class="card w"><div class=hd><h4>${t('stockT')}</h4><input placeholder="${t('searchItem')}" value="${esc(SSQ)}" onchange="SSQ=this.value;r()" style="max-width:240px"></div><table><thead><tr><th>${t('item')}<th>${t('brand')}<th class=n>${t('inQ')}<th class=n>${t('soldQ')}<th class=n>${t('nowQ')}<th class=n>${t('age')}<th>${t('supplier')}</tr></thead><tbody>${A.map(s=>`<tr class="${s.q>0&&s.age>=AGE?'red':''}"><td><b>${esc(s.i)}</b><td>${esc(s.b)}<td class=n>${s.bi} ${esc(s.u)}<td class=n>${s.so}<td class=n><b class="${s.q<0?'red':''}">${s.q}</b><td class=n>${s.q>0?s.age+' '+t('days'):'—'}<td>${esc(s.sup)}</tr>`).join('')||`<tr><td colspan=7>${NO()}</td></tr>`}</tbody></table><p class=mu style="font-size:12px">${t('stockNote',{n:AGE})}</p></div>`};
+
+const rpy=()=>py().filter(x=>inR(x)&&(!R.p||x.party==R.p)).sort(byDate),inR=x=>x.date>=R.f&&x.date<=R.t,rt=()=>tx().filter(x=>inR(x)&&(!R.p||x.party==R.p)).sort(byDate),rx=()=>R.p?[]:ex().filter(inR).sort(byDate),sR=(k,v)=>{R[k]=v;if((k=='f'||k=='t')&&R.f&&R.t&&R.f>R.t){toast(t('badDates'),3500);R[k=='f'?'t':'f']=v}r()};
+function repData(){let T=rt(),S=T.filter(x=>x.dir=='S'),P=T.filter(x=>x.dir=='P'),E=rx(),Y=rpy(),YI=Y.filter(x=>x.dir=='in'),YO=Y.filter(x=>x.dir!='in'),M=R.g=='m',k=x=>M?x.date.slice(0,7):x.date,K=M?months(R.f,R.t):days(R.f,R.t);
+ let sa=sum(S,'amt'),sp=sum(S,'paid'),pa=sum(P,'amt'),pp=sum(P,'paid'),ea=sum(E,'amt'),di=sum(YI,'amt'),dout=sum(YO,'amt'),EV=pEv(),outR=0,outP=0;
+ (R.p?[R.p]:PA().map(p=>p.id)).forEach(id=>{let c=led(EV[id]||[],'',R.t).c;outR+=Math.max(0,c.R);outP+=Math.max(0,c.P)});outR=r2(outR);outP=r2(outP);
+ let mi={};S.forEach(x=>{if(+x.paid)mi[x.mode]=r2((mi[x.mode]||0)+(+x.paid))});YI.forEach(x=>{mi[x.mode]=r2((mi[x.mode]||0)+(+x.amt))});
+ return{T,S,P,E,Y,YI,YO,M,K,lf:M?mLab:dLab,SS:[{n:t('sale'),o:grp(S,k),c:0},{n:t('purchase'),o:grp(P,k),c:1}],sa,sp,pa,pp,ea,di,dout,outR,outP,mi,
+  credit:r2(sa-sp),recvT:r2(sp+di),paidT:r2(pp+dout),net:r2(sa-pa-ea),cash:r2(sp+di-pp-dout-ea)}}
+const repK=d=>[{l:t('sale'),v:fmt(d.sa),c:'#198754',i:'🛒',a:'#198754'},{l:t('rSaleRecv'),v:fmt(d.recvT),c:'#0d6efd',i:'💵',a:'#0d6efd'},{l:t('rDues'),v:fmt(d.di),c:'#0a58ca',i:'💰',a:'#0d6efd'},{l:t('rCredit'),v:fmt(d.credit),c:'#d4a106',i:'🧾',a:'#d4a106'},{l:t('rOutR'),v:fmt(d.outR),c:'#dc3545',i:'⏳',a:'#dc3545'},
+ {l:t('purchase'),v:fmt(d.pa),c:'#fd7e14',i:'📦',a:'#fd7e14'},{l:t('rPaidOut'),v:fmt(d.paidT),c:'#6f42c1',i:'💸',a:'#6f42c1'},{l:t('rDuesOut'),v:fmt(d.dout),c:'#6f42c1',i:'🏦',a:'#6f42c1'},{l:t('rOutP'),v:fmt(d.outP),c:'#fd7e14',i:'📤',a:'#fd7e14'},
+ {l:t('expense'),v:fmt(d.ea),c:'#6f42c1',i:'🧾',a:'#6f42c1'},{l:t('net'),v:sg(d.net),c:'#0e9f8a',i:'📈',a:'#20c997'},{l:t('rCash'),v:sg(d.cash),c:'#0e9f8a',i:'💹',a:'#20c997'}];
+V.rep=()=>{let d=repData(),{T,S,E,M,K,lf,SS}=d;
+ return `<div class="card np"><div class=g><label>${t('from')}<input type=date value=${R.f} onchange="sR('f',this.value)"></label><label>${t('to')}<input type=date value=${R.t} onchange="sR('t',this.value)"></label><label>${t('party')}<select onchange="sR('p',this.value)"><option value="">${t('all')}</option>${PA().map(p=>`<option value=${p.id} ${p.id==R.p?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label>${t('chart')}<select onchange="sR('g',this.value)"><option value=d>${t('daily')}<option value=m ${M?'selected':''}>${t('monthlyG')}</select></label></div>
+ <button class=o onclick="R.f=today().slice(0,8)+'01';R.t=today();R.g='d';r()">${t('thisMonth')}</button><button class=o onclick="let d=new Date();d.setDate(d.getDate()-6);R.f=ld(d);R.t=today();R.g='d';r()">${t('d7')}</button><button class=o onclick="R.f=today().slice(0,4)+'-01-01';R.t=today();R.g='m';r()">${t('thisYear')}</button><br>
+ <button class=big onclick="shareDoc('rep')">${t('sendRep')}</button><button class=o onclick=csv()>📊 Excel</button><button class=o onclick="go('psum')">${t('partyRep')}</button></div>
+ <div class=card><h3>${esc(SN())} — ${t('rangeTo',{f:fd(R.f),t:fd(R.t)})}${R.p?' · '+esc(pn(R.p)):''}</h3><div class="k kw" style="margin-bottom:0">${repK(d).map(k=>`<div style="--a:${k.a}"><small>${k.l}</small><b style="color:${k.c}">${k.v}</b></div>`).join('')}</div></div>
+ <div class=card><h4>${t('saleVsPur')}</h4>${K.length>31?line(SS,K,lf):col(SS,K,lf)}</div>
+ <div class=ch><div class=card><h4>${t('byItem')}</h4>${dn(topN(grp(S,x=>x.item)))}</div><div class=card><h4>${t('rByModeIn')}</h4>${dn(d.mi)}</div><div class=card><h4>${t('byParty')}</h4>${bars(topN(grp(S,x=>pn(x.party)),8))}</div><div class=card><h4>${t('byExp')}</h4>${dn(topN(grp(E,x=>x.cat)))}</div></div>
+ <div class="card w"><h4>${t('allEnt')} (${T.length})</h4><table><thead><tr><th>${t('date')}<th>${t('type')}<th>${t('party')}<th>${t('item')}<th class=n>${t('qty')}<th class=n>${t('rate')}<th class=n>${t('amount')}<th class=n>${t('paid')}</tr></thead><tbody>${T.map(x=>`<tr><td style="white-space:nowrap">${fd(x.date)}<td>${typeTag(x.dir)}<td>${esc(pn(x.party))}<td>${esc(x.item)} ${esc(x.brand)}<td class=n>${x.qty} ${esc(x.unit)}<td class=n>${fmt(x.price)}<td class=n>${fmt(x.amt)}<td class=n>${fmt(x.paid)} <small class=mu>${esc(x.mode)}</small></tr>`).join('')}${E.map(x=>`<tr><td>${fd(x.date)}<td>${typeTag('E')}<td>—<td>${esc(x.cat)} <small class=mu>${esc(x.note)}</small><td><td><td class=n>${fmt(x.amt)}<td class=n><small class=mu>${esc(x.mode)}</small></tr>`).join('')}</tbody></table></div>
+ <div class="card w"><h4>${t('rPayList')} (${d.Y.length})</h4><table><thead><tr><th>${t('date')}<th>${t('party')}<th>${t('type')}<th>${t('method')}<th class=n>${t('amount')}</tr></thead><tbody>${d.Y.map(x=>`<tr><td style="white-space:nowrap">${fd(x.date)}<td>${esc(pn(x.party))}<td>${x.dir=='in'?`<span class=ok>${t('received')}</span>`:t('gave')}<td>${esc(x.mode)}<td class=n><b>${fmt(x.amt)}</b></tr>`).join('')||`<tr><td colspan=5>${NO()}</td></tr>`}</tbody><tfoot><tr><td colspan=4>${t('rDues')}<td class=n>${fmt(d.di)}</tr><tr><td colspan=4>${t('rDuesOut')}<td class=n>${fmt(d.dout)}</tr></tfoot></table><p class=mu style="font-size:12px;margin:8px 0 0">${t('rBalNote')}</p></div>`};
+function dl(b,n){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function csv(){let q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl(new Blob(['﻿'+['Date,Type,Party,Item,Brand,Qty,Unit,Price,Amount,Paid,Mode',...rt().map(x=>[fd(x.date),x.dir=='S'?'Sale':'Purchase',pn(x.party),x.item,x.brand,x.qty,x.unit,x.price,x.amt,x.paid,x.mode].map(q).join(',')),...rx().map(x=>[fd(x.date),'Expense','',x.cat,x.note,'','','',x.amt,x.amt,x.mode].map(q).join(',')),...rpy().map(x=>[fd(x.date),x.dir=='in'?'Dues received':'Dues paid out',pn(x.party),'','','','','',x.amt,x.amt,x.mode].map(q).join(','))].join('\n')],{type:'text/csv'}),'SBM_'+SN()+'_'+R.f+'_'+R.t+'.csv')}
+
+/* ================= built-in PDF maker (offline; Kannada / Hindi supported) ================= */
+const PW=1240,PH=1754,PM=56,PF=40,FONT='system-ui,"Noto Sans Kannada","Noto Sans Devanagari","Segoe UI",Roboto,sans-serif';
+function mkDoc(){let P={pages:[]};P.add=()=>{let c=document.createElement('canvas');c.width=PW;c.height=PH;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);P.pages.push(c);P.x=x;P.y=PM+10};P.need=h=>{if(P.y+h>PH-PF-10){P.add();return 1}return 0};P.add();return P}
+function fit(x,s,w){s=String(s??'');if(!w||x.measureText(s).width<=w)return s;while(s.length>1&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
+function tx2(x,s,X,Y,o={}){let z=o.s||22,f=()=>`${o.b?'700 ':''}${z}px ${FONT}`;x.font=f();s=String(s??'');
+ if(o.w&&o.sh)while(z>11&&x.measureText(s).width>o.w){z--;x.font=f()}
+ x.fillStyle=o.c||'#1d2521';x.textAlign=o.a||'left';x.textBaseline='alphabetic';x.fillText(fit(x,s,o.w),X,Y)}
+function rr(x,X,Y,w,h,r,fill){x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fillStyle=fill;x.fill()}
+const grad=(x,X0,X1,cs)=>{let gr=x.createLinearGradient(X0,0,X1,0);cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));return gr};
+function drawLogo(x,X,Y,sz){let k=sz/512;x.save();x.translate(X,Y);x.scale(k,k);x.beginPath();x.roundRect?x.roundRect(0,0,512,512,112):x.rect(0,0,512,512);x.clip();
+ let gr=x.createLinearGradient(0,0,512,512);gr.addColorStop(0,'#0b3d27');gr.addColorStop(.6,'#157347');gr.addColorStop(1,'#20c997');x.fillStyle=gr;x.fillRect(0,0,512,512);
+ x.fillStyle='#ffffff12';x.beginPath();x.arc(440,60,150,0,7);x.fill();
+ [[146,186,76,'#ffffffeb'],[228,142,120,'#ffffffeb'],[310,90,172,'#ffd166']].forEach(([a,b,h,c])=>{x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(a,b,56,h,10):x.rect(a,b,56,h);x.fill()});
+ x.textAlign='center';x.textBaseline='alphabetic';try{x.letterSpacing='4px'}catch(e){}x.fillStyle='#fff';x.font='800 100px Arial,Helvetica,sans-serif';x.fillText('SBM',258,358);
+ try{x.letterSpacing='9px'}catch(e){}x.fillStyle='#d6f5e4';x.font='700 30px Arial,Helvetica,sans-serif';x.fillText('SERVICES',260,412);try{x.letterSpacing='0px'}catch(e){}x.restore()}
+function pHead(P,title,sub){let x=P.x,B=biz();x.fillStyle=grad(x,0,PW,['#0f5132','#198754','#20c997']);x.fillRect(0,0,PW,340);
+ x.fillStyle='#ffffff14';x.beginPath();x.arc(PW-70,20,190,0,7);x.fill();x.beginPath();x.arc(PW-300,330,100,0,7);x.fill();x.fillStyle='#ffffff10';x.beginPath();x.arc(120,350,140,0,7);x.fill();
+ drawLogo(x,PM,34,136);let X0=PM+164,W=PW-X0-PM,ph=[B.phone?t('phone')+': '+B.phone:'',B.gst?'GSTIN: '+B.gst:''].filter(Boolean).join('    ·    ');
+ tx2(x,B.name,X0,86,{s:46,b:1,c:'#fff',w:W});tx2(x,B.tag,X0,122,{s:22,c:'#d6f5e4',w:W});
+ let yy=156;if(B.addr){tx2(x,B.addr,X0,yy,{s:21,c:'#eafff3',w:W});yy+=32}if(ph)tx2(x,ph,X0,yy,{s:21,b:1,c:'#fff7c2',w:W});
+ x.fillStyle='#ffffff40';x.fillRect(PM,218,PW-2*PM,2);
+ tx2(x,SN(),PM,276,{s:48,b:1,c:'#fff',w:PW-2*PM});tx2(x,title,PM,322,{s:28,b:1,c:'#fff7c2',w:PW-2*PM-430});tx2(x,sub,PW-PM,322,{s:22,c:'#e8fff1',a:'right',w:420});
+ P.y=376}
+function pSec(P,s,c='#198754'){P.need(80);let x=P.x;rr(x,PM,P.y,10,38,5,c);tx2(x,s,PM+24,P.y+30,{s:29,b:1,c:'#16201b',w:PW-2*PM-30});P.y+=62}
+function pKpi(P,list,n=3){let gap=20,w=(PW-2*PM-gap*(n-1))/n,h=128;for(let i=0;i<list.length;i++){if(i%n==0){if(i)P.y+=h+gap;P.need(h)}let k=list[i],X=PM+(i%n)*(w+gap),Y=P.y,x=P.x;
+ rr(x,X,Y,w,h,20,k.c+'1c');rr(x,X,Y,12,h,6,k.c);x.fillStyle=k.c+'26';x.beginPath();x.arc(X+w-40,Y+40,26,0,7);x.fill();tx2(x,k.i||'',X+w-40,Y+50,{s:26,a:'center'});
+ tx2(x,k.l,X+32,Y+46,{s:n>3?20:22,c:'#4d5b53',w:w-(n>3?90:110),sh:1});tx2(x,k.v,X+32,Y+100,{s:n>3?32:38,b:1,c:k.c,w:w-50,sh:1})}P.y+=h+34}
+function pPanels(P,list,h=420){let gap=24,n=list.length,w=(PW-2*PM-gap*(n-1))/n;P.need(h);list.forEach((p,i)=>{let X=PM+i*(w+gap),Y=P.y,x=P.x;rr(x,X,Y,w,h,20,'#f5faf7');x.strokeStyle='#dcebe2';x.lineWidth=2;x.stroke();
+ rr(x,X+22,Y+26,8,30,4,p.c||'#198754');tx2(x,p.t,X+40,Y+50,{s:25,b:1,c:'#16201b',w:w-60});p.f(x,X+24,Y+76,w-48,h-100)});P.y+=h+28}
+function cEmpty(x,X,Y,w,h){tx2(x,t('nodata'),X+w/2,Y+h/2,{s:22,c:'#8a968f',a:'center'})}
+function cCol(S,K,lf){return(x,X,Y,w,h)=>{if(!has(S,K))return cEmpty(x,X,Y,w,h);let lg=S.length>1?36:0,ch=h-46-lg,m=Math.max(1,...S.flatMap(s=>K.map(k=>s.o[k]||0))),bw=w/K.length,sw=bw*.72/S.length,YY=v=>Y+lg+ch-v/m*ch+10,sk=Math.ceil(K.length/12);
+ if(lg)S.forEach((s,j)=>{rr(x,X+j*190,Y,22,22,5,PAL[s.c]);tx2(x,s.n,X+j*190+30,Y+19,{s:19,c:'#4d5b53',w:150})});
+ x.strokeStyle='#d5e3da';x.lineWidth=1.5;x.setLineDash([6,6]);[0,.5,1].forEach(f=>{x.beginPath();x.moveTo(X,YY(m*f));x.lineTo(X+w,YY(m*f));x.stroke()});x.setLineDash([]);
+ K.forEach((k,i)=>{S.forEach((s,j)=>{let v=s.o[k]||0;if(!v)return;let bx=X+i*bw+bw*.14+j*sw,bh=v/m*ch;rr(x,bx,YY(v),Math.max(2,sw-3),bh,5,PAL[s.c]);if(K.length<=16)tx2(x,short(v),bx+sw/2-1,YY(v)-6,{s:K.length>10?13:16,b:1,c:'#33413a',a:'center'})});
+  if(i%sk==0)tx2(x,lf(k),X+i*bw+bw/2,Y+h-6,{s:16,c:'#5d6b63',a:'center'})})}}
+function cDon(o){return(x,X,Y,w,h)=>{let e=Object.entries(o).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8),tt=e.reduce((s,a)=>s+a[1],0);if(!tt)return cEmpty(x,X,Y,w,h);
+ let r=Math.min(h/2-14,150),cx=X+r+14,cy=Y+h/2,a=-Math.PI/2;x.lineWidth=r*.42;e.forEach(([k,v],i)=>{let b=a+v/tt*Math.PI*2;x.strokeStyle=PAL[i%8];x.beginPath();x.arc(cx,cy,r*.79,a,b);x.stroke();a=b});
+ tx2(x,t('total'),cx,cy-6,{s:18,c:'#5d6b63',a:'center'});tx2(x,short(tt),cx,cy+26,{s:30,b:1,c:'#16201b',a:'center',w:r*1.2,sh:1});
+ let lx=cx+r+36,R2=X+w,pw=84,aw=250,nw=R2-lx-24-pw-aw-12,rh=Math.min(44,(h-10)/e.length),y0=cy-rh*e.length/2+rh*.7;
+ e.forEach(([k,v],i)=>{let yy=y0+i*rh;x.fillStyle=PAL[i%8];x.beginPath();x.arc(lx+8,yy-7,8,0,7);x.fill();tx2(x,k,lx+26,yy,{s:20,c:'#33413a',w:nw});tx2(x,fmt(v),R2-pw-8,yy,{s:20,b:1,a:'right',w:aw,sh:1});tx2(x,(v/tt*100).toFixed(1)+'%',R2,yy,{s:18,c:'#5d6b63',a:'right',w:pw,sh:1})})}}
+function cBar(o){return(x,X,Y,w,h)=>{let e=Object.entries(o).filter(a=>a[1]>0).slice(0,8);if(!e.length)return cEmpty(x,X,Y,w,h);let m=Math.max(...e.map(a=>a[1])),rh=Math.min(46,h/e.length),lw=w*.32,vw=w*.24;
+ e.forEach(([k,v],i)=>{let yy=Y+i*rh+rh/2;tx2(x,k,X,yy+7,{s:19,c:'#33413a',w:lw-12});rr(x,X+lw,yy-9,w-lw-vw,18,9,'#e3eee7');rr(x,X+lw,yy-9,Math.max(10,(w-lw-vw-10)*v/m),18,9,grad(x,X+lw,X+w-vw,[PAL[i%8],PAL[(i+5)%8]]));tx2(x,fmt(v),X+w,yy+7,{s:19,b:1,a:'right',w:vw-6,sh:1})})}}
+function pTable(P,cols,rows,o={}){let tw=PW-2*PM,rh=48,hc=o.hc||['#0f5132','#198754'],head=()=>{let x=P.x;rr(x,PM,P.y,tw,rh+4,12,grad(x,PM,PM+tw,hc));let X=PM;cols.forEach(c=>{let cw=c.w*tw;tx2(x,c.h,c.a=='r'?X+cw-12:X+12,P.y+33,{s:19,b:1,c:'#fff',a:c.a=='r'?'right':'left',w:cw-20,sh:1});X+=cw});P.y+=rh+6};
+ P.need(rh*3);head();
+ rows.forEach((r,i)=>{if(P.need(rh))head();let x=P.x;if(i%2)rr(x,PM,P.y,tw,rh,8,'#f0f8f3');let X=PM;r.forEach((v,j)=>{let c=cols[j],cw=c.w*tw,q=v&&typeof v=='object'?v:{v};
+  if(q.tag){let bw=Math.min(cw-20,120);rr(x,X+10,P.y+10,bw,28,14,q.bg);tx2(x,q.v,X+10+bw/2,P.y+30,{s:16,b:1,c:q.tag,a:'center',w:bw-12})}
+  else tx2(x,q.v,c.a=='r'?X+cw-12:X+12,P.y+31,{s:19,b:q.b,c:q.c||'#1d2521',a:c.a=='r'?'right':'left',w:cw-20,sh:1});X+=cw});x.fillStyle='#e1ebe5';x.fillRect(PM,P.y+rh-1,tw,1.5);P.y+=rh});
+ if(!rows.length){tx2(P.x,t('nodata'),PM+tw/2,P.y+32,{s:19,c:'#8a968f',a:'center'});P.y+=rh}
+ (o.foot||[]).forEach(f=>{if(P.need(rh+6))head();let x=P.x;rr(x,PM,P.y+4,tw,rh,10,f.bg||'#e2f3e9');tx2(x,f.l,PM+18,P.y+36,{s:21,b:1,c:'#16201b',w:tw*.62,sh:1});tx2(x,f.v,PM+tw-16,P.y+36,{s:23,b:1,c:f.c||'#0f5132',a:'right',w:tw*.34,sh:1});P.y+=rh+8});P.y+=26}
+const TG={S:['#146c43','#d8f2e3'],P:['#0a58ca','#dde9ff'],E:['#6f42c1','#ece1ff']},tg=(d,v)=>({v:v||(d=='S'?t('sale'):d=='P'?t('purchase'):t('expense')),tag:TG[d][0],bg:TG[d][1]});
+function pdfBytes(pages){const enc=new TextEncoder();let parts=[],off=0,xr=[];const push=b=>{if(typeof b=='string')b=enc.encode(b);parts.push(b);off+=b.length},obj=(id,f)=>{xr[id]=off;push(id+' 0 obj\n');f();push('\nendobj\n')};
+ const imgs=pages.map(c=>{let s=atob(c.toDataURL('image/jpeg',.9).split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u});
+ const n=pages.length,w=595.28,h=841.89;push('%PDF-1.4\n%âãÏÓ\n');
+ obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${pages.map((_,k)=>(3+3*k)+' 0 R').join(' ')}] >>`));
+ imgs.forEach((im,k)=>{let p=3+3*k,cs=`q ${w} 0 0 ${h} 0 0 cm /Im${k} Do Q`;
+  obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Im${k} ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`));
+  obj(p+1,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(p+2,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${PW} /Height ${PH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.length} >>\nstream\n`);push(im);push('\nendstream')})});
+ let NN=3+3*n,xo=off;push(`xref\n0 ${NN}\n0000000000 65535 f \n`+xr.slice(1,NN).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));push(`trailer\n<< /Size ${NN} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
+function buildRep(){let P=mkDoc(),d=repData(),{T,S,E,K,lf,SS}=d,Pu=d.P;
+ pHead(P,'📊 '+t('salesRep'),t('rangeTo',{f:fd(R.f),t:fd(R.t)})+(R.p?' · '+pn(R.p):''));
+ pKpi(P,repK(d));
+ let big=K.length>31,KK=big?months(R.f,R.t):K,kf=big?mLab:lf,SS2=big?[{n:t('sale'),o:grp(S,x=>x.date.slice(0,7)),c:0},{n:t('purchase'),o:grp(Pu,x=>x.date.slice(0,7)),c:1}]:SS;
+ pPanels(P,[{t:'📊 '+t('saleVsPur'),f:cCol(SS2,KK,kf)}],400);
+ pPanels(P,[{t:'🥧 '+t('byItem'),f:cDon(topN(grp(S,x=>x.item),6)),c:'#fd7e14'}],360);
+ pPanels(P,[{t:'💳 '+t('rByModeIn'),f:cDon(d.mi),c:'#0d6efd'}],360);
+ pPanels(P,[{t:'👥 '+t('byParty'),f:cBar(topN(grp(S,x=>pn(x.party)),6)),c:'#6f42c1'}],340);
+ if(E.length)pPanels(P,[{t:'💸 '+t('byExp'),f:cBar(topN(grp(E,x=>x.cat),6)),c:'#dc3545'}],340);
+ pSec(P,'📋 '+t('allEnt')+' ('+T.length+')');
+ pTable(P,[{h:t('date'),w:.10},{h:t('type'),w:.10},{h:t('party'),w:.17},{h:t('item'),w:.21},{h:t('qty'),w:.10,a:'r'},{h:t('amount'),w:.16,a:'r'},{h:t('paid'),w:.16,a:'r'}],
+  T.map(x=>[fd(x.date),tg(x.dir),pn(x.party),x.item+' '+(x.brand||''),x.qty+' '+(x.unit||''),{v:fmt(x.amt),b:1},{v:fmt(x.paid),c:+x.paid<+x.amt?'#c62828':'#146c43'}]),
+  {foot:[{l:t('sale'),v:fmt(d.sa)},{l:t('purchase'),v:fmt(d.pa),c:'#0a58ca',bg:'#e3edff'},{l:t('rCredit'),v:fmt(d.credit),c:'#c62828',bg:'#fdecec'}]});
+ pSec(P,'💰 '+t('rPayList')+' ('+d.Y.length+')','#0d6efd');
+ pTable(P,[{h:t('date'),w:.14},{h:t('party'),w:.30},{h:t('type'),w:.18},{h:t('method'),w:.14},{h:t('amount'),w:.24,a:'r'}],
+  d.Y.map(x=>[fd(x.date),pn(x.party),{v:x.dir=='in'?t('received'):t('gave'),c:x.dir=='in'?'#146c43':'#6f42c1',b:1},x.mode,{v:fmt(x.amt),b:1}]),
+  {hc:['#0a58ca','#0d6efd'],foot:[{l:t('rDues'),v:fmt(d.di),c:'#146c43',bg:'#e2f3e9'},{l:t('rDuesOut'),v:fmt(d.dout),c:'#6f42c1',bg:'#efe6ff'},{l:t('rOutR'),v:fmt(d.outR),c:'#c62828',bg:'#fdecec'},{l:t('rOutP'),v:fmt(d.outP),c:'#0a58ca',bg:'#e3edff'}]});
+ P.need(40);tx2(P.x,t('rBalNote'),PM,P.y+10,{s:17,c:'#5d6b63',w:PW-2*PM,sh:1});P.y+=30;
+ if(E.length){pSec(P,'💸 '+t('expList'),'#6f42c1');pTable(P,[{h:t('date'),w:.16},{h:t('category'),w:.22},{h:t('note'),w:.30},{h:t('method'),w:.12},{h:t('amount'),w:.20,a:'r'}],E.map(x=>[fd(x.date),tg('E',x.cat),x.note||'',x.mode,{v:fmt(x.amt),b:1}]),{hc:['#6f42c1','#0d6efd'],foot:[{l:t('total')+' '+t('expense'),v:fmt(d.ea),c:'#6f42c1',bg:'#efe6ff'}]})}
+ return{P,name:`SBM_${SN()}_${R.f}_${R.t}.pdf`,msg:t('waMsgRep',{s:SN(),r:fd(R.f)+' – '+fd(R.t),a:fmt(d.sa),d:fmt(d.outR)}),phone:R.p?(byId(R.p)||{}).phone:''}}
+function partyBox(P,p){let x=P.x;rr(x,PM,P.y,PW-2*PM,110,18,'#eef4ff');tx2(x,p.name,PM+26,P.y+46,{s:30,b:1,w:PW-2*PM-40});tx2(x,[p.phone,p.addr].filter(Boolean).join('  ·  '),PM+26,P.y+86,{s:21,c:'#4d5b53',w:PW-2*PM-40});P.y+=140}
+function buildBill(){let P=mkDoc(),T=billT(),p=byId(BP)||{name:t('directCust')},a=sum(T,'amt'),pd=sum(T,'paid');
+ pHead(P,'🧾 '+t('invoice'),fd(BD));pSec(P,'👤 '+t('billTo'),'#0d6efd');partyBox(P,p);
+ pTable(P,[{h:'#',w:.07},{h:t('item'),w:.37},{h:t('qty'),w:.16,a:'r'},{h:t('rate'),w:.18,a:'r'},{h:t('amount'),w:.22,a:'r'}],T.map((x,i)=>[i+1,x.item+' '+(x.brand||''),x.qty+' '+(x.unit||''),fmt(x.price),{v:fmt(x.amt),b:1}]),
+  {foot:[{l:t('total'),v:fmt(a)},{l:t('paid'),v:fmt(pd),c:'#0a58ca',bg:'#e3edff'},{l:t('balance'),v:fmt(a-pd),c:'#c62828',bg:'#fdecec'}]});
+ P.need(60);tx2(P.x,t('thanks'),PW/2,P.y+30,{s:28,b:1,c:'#198754',a:'center'});P.y+=60;
+ return{P,name:`Bill_${SN()}_${p.name}_${BD}.pdf`,msg:`🧾 ${SN()} — ${t('bill')} ${fd(BD)}\n${p.name}\n${t('total')}: ${fmt(a)}\n${t('paid')}: ${fmt(pd)}\n${t('balance')}: *${fmt(a-pd)}*\n${t('thanks')}`,phone:p.phone}}
+function agPdf(P,a){if(!a.some(v=>v))return;pSec(P,'⏳ '+t('aging'),'#dc3545');pKpi(P,['0–30','31–60','61–90','90+'].map((l,i)=>({l:l+' '+t('days'),v:fmt(a[i]),c:['#198754','#d4a106','#fd7e14','#dc3545'][i],i:''})),4)}
+function buildStmt(){let P=mkDoc(),p=byId(SP),L=stData(SP),o=L.o.R-L.o.P,net=L.c.R-L.c.P,s=pst(p.kind,net),ac=s.k=='pend'?'#dc3545':s.k=='extra'?'#0d6efd':'#198754',w=L.old.S||L.old.P,ag=L.old.S||!L.old.P?L.ag.r:L.ag.p;
+ pHead(P,'📄 '+t('statement'),rngTxt(SQ.f,SQ.t));pSec(P,'👤 '+t('partyDet'),'#0d6efd');partyBox(P,p);
+ let k=[{l:t('opening'),v:sg(o),c:'#6c757d',i:'🏁'},{l:t('billed'),v:fmt(L.sales),c:'#198754',i:'🧾'},{l:t('recvd'),v:fmt(L.recv),c:'#0d6efd',i:'💵'}];
+ if(L.pur||L.out)k.push({l:t('purchase'),v:fmt(L.pur),c:'#fd7e14',i:'📦'},{l:t('paidOut'),v:fmt(L.out),c:'#6f42c1',i:'💸'});
+ if(p.kind=='B')k.push({l:t('receivable'),v:fmt(L.c.R),c:'#dc3545',i:'⏳'},{l:t('payable'),v:fmt(L.c.P),c:'#0d6efd',i:'📦'});
+ k.push({l:t('finalBal'),v:fmt(Math.abs(net)),c:ac,i:s.k=='match'?'✅':'⏳'});pKpi(P,k);
+ if(w)agPdf(P,ag);
+ let rows=L.sel.map(r=>{let z=stT(r);return [fd(r.d),det(r),r.k=='in'||r.k=='out'?'':fmt(r.amt),fmt(r.paid),{v:z.v,c:SCOL[z.c],b:1},{v:sg(r.R-r.P),b:1}]});
+ if(SQ.f)rows.unshift([fd(SQ.f),{v:t('opening'),c:'#6c757d'},'','','',{v:sg(o),b:1}]);
+ pSec(P,'📋 '+t('details')+' ('+L.sel.length+')');
+ pTable(P,[{h:t('date'),w:.13},{h:t('details'),w:.24},{h:t('billed'),w:.12,a:'r'},{h:t('paid'),w:.12,a:'r'},{h:t('statusL'),w:.25},{h:t('balance'),w:.14,a:'r'}],rows,
+  {foot:[{l:t('finalBal')+' — '+stLbl(s,net),v:fmt(Math.abs(net)),c:ac,bg:s.k=='pend'?'#fdecec':s.k=='extra'?'#e3edff':'#e2f3e9'}]});
+ return{P,name:`Statement_${SN()}_${p.name}_${today()}.pdf`,msg:t('remind',{p:p.name,s:SN(),a:fmt(Math.max(0,net))}),phone:p.phone}}
+function buildPsum(){let P=mkDoc(),{rows,T}=psData();
+ pHead(P,t('partyRep'),rngTxt(PS.f,PS.t));
+ pKpi(P,[{l:t('receivable'),v:fmt(T.rec),c:'#dc3545',i:'⏳'},{l:t('payable'),v:fmt(T.pay),c:'#fd7e14',i:'📦'},{l:t('extraAmt'),v:fmt(T.adv),c:'#0d6efd',i:'➕'}]);
+ agPdf(P,T.ag);
+ pSec(P,'👥 '+t('partyList')+' ('+rows.length+')','#6f42c1');
+ pTable(P,[{h:t('party'),w:.18},{h:t('opening'),w:.10,a:'r'},{h:t('billed'),w:.10,a:'r'},{h:t('recvd'),w:.10,a:'r'},{h:t('purchase'),w:.10,a:'r'},{h:t('paidOut'),w:.10,a:'r'},{h:t('finalBal'),w:.13,a:'r'},{h:t('statusL'),w:.19}],
+  rows.map(r=>[r.p.name,sg(r.o),fmt(r.L.sales),fmt(r.L.recv),fmt(r.L.pur),fmt(r.L.out),{v:sg(r.c),b:1},{v:psTxt(r),c:SCOL[psCol(r)],b:1}]),
+  {foot:[{l:t('receivable'),v:fmt(T.rec),c:'#c62828',bg:'#fdecec'},{l:t('payable'),v:fmt(T.pay),c:'#0a58ca',bg:'#e3edff'},{l:t('extraAmt'),v:fmt(T.adv),c:'#0a58ca',bg:'#e3edff'}]});
+ P.need(40);tx2(P.x,t('legend'),PM,P.y+16,{s:18,c:'#5d6b63',w:PW-2*PM});P.y+=30;
+ return{P,name:`SBM_PartyReport_${SN()}_${today()}.pdf`,msg:`📋 ${SN()} — ${t('partyRep')} (${rngTxt(PS.f,PS.t)})\n${t('receivable')}: ${fmt(T.rec)}\n${t('payable')}: ${fmt(T.pay)}`,phone:''}}
+
+/* ================= share menu: Download / WhatsApp / Email / Other apps / Print ================= */
+function shareDoc(kind){let d=document.createElement('div');d.className='mod';d.innerHTML=`<div class=bx><h3>${t('shareT')}</h3><p class=mu data-k=st>⏳ ${t('making')}</p><div class=shg>
+ <button data-a=dl disabled style="background:#198754"><span>⬇</span>${t('dlPdf')}</button><button data-a=wa disabled style="background:#25d366"><span>💬</span>WhatsApp</button>
+ <button data-a=mail disabled style="background:#0d6efd"><span>✉</span>${t('mail')}</button><button data-a=more disabled style="background:#6f42c1"><span>📲</span>${t('moreApps')}</button>
+ <button data-a=open disabled style="background:#fd7e14;grid-column:1/-1;flex-direction:row;justify-content:center"><span style="font-size:18px">🖨</span>${t('openPrint')}</button></div>
+ <div class=bt><button class=o data-a=x>${t('cancel')}</button></div></div>`;document.body.append(d);d.onclick=e=>{if(e.target==d)d.remove()};d.querySelector('[data-a=x]').onclick=()=>d.remove();
+ setTimeout(()=>{let o;try{o=(kind=='bill'?buildBill:kind=='stmt'?buildStmt:kind=='psum'?buildPsum:buildRep)()}catch(e){d.querySelector('[data-k=st]').textContent='⚠ '+e;return}
+  let name=o.name.replace(/[\\/:*?"<>|]+/g,'_'),F=new File([pdfBytes(o.P.pages)],name,{type:'application/pdf'}),canF=!!(navigator.canShare&&navigator.canShare({files:[F]}));
+  d.querySelector('[data-k=st]').textContent='✅ '+t('ready',{n:o.P.pages.length})+' · '+(F.size/1024/1024).toFixed(1)+' MB';d.querySelectorAll('[data-a]').forEach(b=>b.disabled=false);
+  const sh=async()=>{try{await navigator.share({files:[F],title:name,text:o.msg});return 1}catch(e){return e.name=='AbortError'?1:0}};
+  d.querySelector('[data-a=dl]').onclick=()=>{dl(F,name);toast(t('dlDone'))};
+  d.querySelector('[data-a=wa]').onclick=async()=>{if(mob&&canF&&await sh())return;dl(F,name);waOpen(o.phone,o.msg+'\n\n📎 '+name);toast(t('attach'),5000)};
+  d.querySelector('[data-a=mail]').onclick=async()=>{if(mob&&canF&&await sh())return;dl(F,name);location.href='mailto:?subject='+encodeURIComponent(name.replace('.pdf',''))+'&body='+encodeURIComponent(o.msg+'\n\n📎 '+name);toast(t('attachMail'),5000)};
+  d.querySelector('[data-a=more]').onclick=async()=>{if(canF&&await sh())return;dl(F,name);toast(t('dlDone'))};
+  d.querySelector('[data-a=open]').onclick=()=>{let w=window.open(URL.createObjectURL(F),'_blank');if(!w)dl(F,name)};
+  window.__lastPdf=F},60)}
+
+/* ================= settings / backup ================= */
+const lbl=x=>x.type=='txn'?`${fd(x.date)} · ${x.dir=='S'?t('sale'):t('purchase')} · ${esc(x.item)} · ${fmt(x.amt)}`:x.type=='party'?`${t('party')} · ${esc(x.name)}`:x.type=='pay'?`${fd(x.date)} · ${t('payment')} · ${esc(pn(x.party))} · ${fmt(x.amt)}`:x.type=='exp'?`${fd(x.date)} · ${t('expense')} · ${esc(x.cat)} · ${fmt(x.amt)}`:esc(x.name);
+const BIN=new Set(),KINDS=['shop','party','txn','pay','exp'];
+const recLbl=(x,m)=>{let nm=id=>{let y=byId(id);return(y&&y.name)||(m&&m.get(id)||{}).name||''};
+ let a=x.type=='pay'?`${fd(x.date)} · ${t('payment')} · ${esc(nm(x.party))} · ${fmt(x.amt)}`:x.type=='shop'?`🏪 ${esc(x.name)} (${t('shop')})`:lbl(x);
+ return x.type=='shop'?a:`${a}<br><small class=mu>🏪 ${esc(nm(x.shop))}</small>`};
+const binList=()=>D.filter(x=>x.del==1&&KINDS.includes(x.type)).sort((a,b)=>(b.u||0)-(a.u||0));
+/* bring one record back; its shop / party come back with it so totals and dues stay correct */
+function revive(src,m,st){let l=byId(src.id);if(l&&!l.del)return;
+ if(src.sm&&D.some(y=>y.sm&&!y.del&&y.type=='txn'&&y.shop==src.shop&&y.date==src.date)){st.skip++;return}
+ for(let pid of [src.shop,src.party]){if(!pid)continue;let p=byId(pid);if(p&&!p.del)continue;let b=m&&m.get(pid);
+  if(b)revive(b,m,st);else if(p&&p.name)revive(p.del==3?{id:p.id,type:p.type,shop:p.shop,name:p.name,kind:'B'}:p,m,st)}
+ let o={...src,del:0};delete o.via;delete o.was;put(o);st.n++;if(o.type=='shop')cur=o.id}
+function restoreMany(list,m){let st={n:0,skip:0};list.forEach(x=>revive(x,m,st));toast(t('nRest',{n:st.n})+(st.skip?' · '+t('smSkip',{n:st.skip}):''),st.skip?5000:2200);r()}
+function restore(id){let x=byId(id);if(x){BIN.delete(id);restoreMany([x])}}
+/* permanent delete: keep only an empty marker so Drive sync / merge cannot silently bring it back */
+function tomb(x,via){let o={id:x.id,type:x.type,del:3,was:x.del||0};if(x.shop)o.shop=x.shop;if(x.type=='shop'||x.type=='party')o.name=x.name;if(via)o.via=via;put(o);BIN.delete(x.id)}
+function purge(ids){ids=ids.filter(i=>(byId(i)||{}).del==1);if(!ids.length)return toast(t('pickFirst'));
+ let all=new Set(ids);ids.forEach(i=>{if(byId(i).type=='shop')D.forEach(y=>{if(y.shop==i&&y.del!=3)all.add(y.id)})});
+ ask(`<h3>${t('purgeQ',{n:all.size})}</h3><p class=mu>${t('purgeNote')}</p>`,()=>{
+  ids.forEach(i=>{let x=byId(i);if(x.type=='shop')D.filter(y=>y.shop==i&&y.del!=3).forEach(y=>tomb(y,i));if(x.del!=3)tomb(x)});toast(t('purged'));r()})}
+const binSel=()=>binList().map(x=>x.id).filter(i=>BIN.has(i));
+function binRestore(){let a=binSel();if(!a.length)return toast(t('pickFirst'));BIN.clear();restoreMany(a.map(byId))}
+function binAll(on){binList().forEach(x=>on?BIN.add(x.id):BIN.delete(x.id));r()}
+function binCard(){let a=binList(),all=a.length&&a.every(x=>BIN.has(x.id));
+ return `<div class=card><h4>${t('binT')} (${a.length})</h4>${a.length?`<label style="flex-direction:row;align-items:center"><input type=checkbox ${all?'checked':''} onchange="binAll(this.checked)">${t('selAll')}</label>
+ <button onclick=binRestore()>${t('restSel')}</button><button class=r onclick="purge(binSel())">${t('purge')}</button><div style="max-height:420px;overflow:auto;margin-top:8px">${a.map(x=>`<div class=li><input type=checkbox data-id="${esc(x.id)}" ${BIN.has(x.id)?'checked':''} onchange="this.checked?BIN.add(this.dataset.id):BIN.delete(this.dataset.id)"><span style="flex:1">${recLbl(x)}</span><span style="white-space:nowrap"><button class=s data-id="${esc(x.id)}" onclick="restore(this.dataset.id)">${t('restoreBtn')}</button><button class="s r" data-id="${esc(x.id)}" title="${t('purge')}" onclick="purge([this.dataset.id])">❌</button></span></div>`).join('')}</div>`:`<span class=mu style="font-size:13px">${t('nothing')}</span>`}</div>`}
+/* ===== selective restore from a backup file / Drive backup ===== */
+function modal(html){let d=document.createElement('div');d.className='mod';d.innerHTML=`<div class=bx>${html}<div class=bt><button class=o data-k=n>${t('cancel')}</button></div></div>`;document.body.append(d);d.querySelector('[data-k=n]').onclick=()=>d.remove();return d}
+function mergeAll(data){let n=merge(data);if(n){localStorage.dirty=(+localStorage.dirty||0)+n;sync()}toast(t('merged',{n}));r()}
+function bkChoose(data,at){let n=data.filter(x=>x&&x.type=='txn'&&!x.del).length;
+ ask(`<h3>${t('rQ')}</h3><p class=mu>${t('rNote')}</p><p style="margin:6px 0"><b>${n}</b> ${t('entries')}${at?' · '+t('rBackup')+': <b>'+new Date(at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'</b>':''}</p>`,()=>mergeAll(data),t('rYes'),t('cancel'),'s')}
+function bkCandidates(data){return data.filter(b=>{if(!b||!b.id||!KINDS.includes(b.type)||b.del==2||b.del==3)return false;let l=byId(b.id);return !l||l.del==1||(l.del==3&&l.was!=2)})}
+function bkPick(data){let m=new Map(data.filter(x=>x&&x.id&&x.del!=3).map(x=>[x.id,x])),a=bkCandidates(data).sort((x,y)=>KINDS.indexOf(x.type)-KINDS.indexOf(y.type)||String(y.date||'').localeCompare(String(x.date||'')));
+ let d=modal(`<h3>${t('bkList')} (${a.length})</h3>${a.length?`<label style="flex-direction:row;align-items:center"><input type=checkbox data-k=all>${t('selAll')}</label><button data-k=go>${t('restSel')}</button>${a.map((x,i)=>`<div class=li><input type=checkbox data-i=${i}><span style="flex:1">${recLbl(x,m)}</span><button class=s data-one=${i}>${t('restoreBtn')}</button></div>`).join('')}`:`<p class=mu>${t('nothing')}</p>`}`);
+ if(!a.length)return;let boxes=[...d.querySelectorAll('[data-i]')];
+ const run=sel=>{if(!sel.length)return toast(t('pickFirst'));
+  /* a shop brings back everything that was removed together with it */
+  let list=[...sel];sel.filter(x=>x.type=='shop').forEach(s=>{let l=byId(s.id);if(l&&l.del==1)return;a.forEach(y=>{let o=byId(y.id);if(y.shop==s.id&&!y.del&&(!o||(o.del==3&&o.via==s.id&&!o.was)))list.push(y)})});
+  d.remove();restoreMany(list,m)};
+ d.querySelector('[data-k=all]').onchange=e=>boxes.forEach(c=>c.checked=e.target.checked);
+ d.querySelector('[data-k=go]').onclick=()=>run(boxes.filter(c=>c.checked).map(c=>a[c.dataset.i]));
+ d.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>run([a[b.dataset.one]]))}
+function saveBiz(){put({...(byId('cfg')||{}),id:'cfg',type:'cfg',name:g('bn').trim(),phone:g('bp').trim(),addr:g('ba').trim(),gst:g('bg').trim(),tag:g('bt').trim()});toast(t('saved'));r()}
+V.bak=()=>{let on=GC&&localStorage.gc,B=byId('cfg')||{},b=biz();
+ return `<div class=card><div class=hd><h4>${t('lang')}</h4><select onchange="setLang(this.value)" style="max-width:200px"><option value=kn ${LANG=='kn'?'selected':''}>ಕನ್ನಡ</option><option value=en ${LANG=='en'?'selected':''}>English</option><option value=hi ${LANG=='hi'?'selected':''}>हिंदी</option></select></div></div><div class=card><div class=hd><h4>🔑 ${sbmT('lic2')}</h4><button onclick="sbmLogout()">${sbmT('lo')}</button></div></div>
+ <div class=card><div class=hd><h4>${t('syncT')}</h4><b class="${on?'ok':'red'}">${on?t('on'):t('off')}</b></div>
+ <p style="margin:0 0 8px;font-size:13.5px">${t('lastSync')}: <b>${localStorage.gs||'—'}</b> · ${t('pending')}: <b>${+localStorage.dirty||0}</b></p>
+ <label>${t('cid')}<input id=gid value="${esc(GC)}" placeholder="xxxx.apps.googleusercontent.com"></label>
+ <button onclick="GC=localStorage.gcid=g('gid').trim();gsi();toast(t('idSaved'));r()">${t('saveId')}</button><button onclick="sync(true)" ${GC?'':'disabled'}>${on?t('syncNow'):t('startSync')}</button>${on?`<button class=o onclick=driveRestore()>${t('driveRestore')}</button><button class=o onclick=gOff()>${t('stopSync')}</button>`:''}
+ <div class=note>${t('syncInfo')}<br>${t('tapInfo')}</div></div>
+ <div class=card><h4>${t('shops')}</h4>${L('shop').map(s=>{let c=cnt(s.id);return `<div class=li><span><b>${esc(s.name)}</b> ${s.id==cur?`<span class="tag S">${t('current')}</span>`:''}<br><small class=mu>${c.t} ${t('entries')} · ${c.p} ${t('party')}</small></span><span style="white-space:nowrap"><button class=s onclick="renShop('${s.id}')">✏ ${t('edit')}</button><button class="s r" onclick="delShop('${s.id}')">🗑 ${t('del')}</button></span></div>`}).join('')||NO()}<button onclick=addShop()>${t('newShopBtn')}</button></div>
+ <div class=card><h4>${t('bizT')}</h4><div class=g><label>${t('bizName')}<input id=bn value="${esc(b.name)}"></label><label>${t('phone')}<input id=bp type=tel value="${esc(B.phone||b.phone)}"></label><label>${t('address')}<input id=ba value="${esc(B.addr)}"></label><label>${t('gst')}<input id=bg value="${esc(B.gst)}"></label><label style="grid-column:1/-1">${t('tagline')}<input id=bt value="${esc(B.tag)}" placeholder="${esc(t('defTag'))}"></label></div><button onclick=saveBiz()>💾 ${t('save')}</button></div>
+ <div class=card><h4>${t('fileBak')}</h4><p style="margin:0;font-size:13.5px">${t('lastFile')}: <b>${localStorage.lb?fd(localStorage.lb):'—'}</b></p><button onclick=exp()>${t('download')}</button><button onclick=shr()>${t('shareFile')}</button>
+ <label style="margin-top:12px">${t('openBak')}<input type=file accept=".json,application/json" onchange=imp(this.files[0])></label></div>
+ ${binCard()}
+ <div class=card><h4>${t('otherT')}</h4><div class=g><label>${t('ageWarn')}<input type=number value=${AGE} onchange="AGE=+this.value||60;localStorage.age=AGE;toast(t('saved'))"></label></div>
+ ${DP?`<button onclick=inst()>${t('install')}</button>`:''}<p class=mu style="font-size:12px;margin-bottom:0">${t('records')}: ${D.length} · v6.4</p></div>`};
+const hh=s=>{let h=5381;for(let c of s+'sbm')h=(h*33^c.charCodeAt(0))>>>0;return ''+h};
+const pack=()=>JSON.stringify({app:'SBMDAS',v:2,at:Date.now(),data:D});
+const mk=()=>new File([pack()],'SBMDAS_'+today()+'.json',{type:'application/json'});
+function exp(){let f=mk();dl(f,f.name);localStorage.lb=today();r()}
+async function shr(){let f=mk();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name});localStorage.lb=today();r()}catch(e){}}else exp()}
+function imp(f){if(!f)return;let fr=new FileReader();fr.onload=()=>{try{let j=JSON.parse(fr.result),a=Array.isArray(j)?j:j.data;if(!Array.isArray(a))throw 0;bkChoose(a,j.at)}catch(e){alert(t('badFile'))}};fr.readAsText(f);let i=$('input[type=file]');if(i)i.value=''}
+function inst(){if(DP){DP.prompt();DP=null}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(tab=='bak')r()});
+
+/* ================= Google Drive sync + auto restore ================= */
+const API='https://www.googleapis.com/drive/v3/',UPL='https://www.googleapis.com/upload/drive/v3/';
+let gsiP;const gsi=()=>gsiP=gsiP||new Promise(res=>{if(window.google&&google.accounts)return res();let s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>{gsiP=null;res()};document.head.append(s)});
+const tokOk=()=>GT&&Date.now()<GE;
+function gtoken(){return TOKP=TOKP||(async()=>{await gsi();if(!(window.google&&google.accounts&&google.accounts.oauth2))throw 'Google script (internet?)';
+ return new Promise((ok,no)=>google.accounts.oauth2.initTokenClient({client_id:GC,scope:'https://www.googleapis.com/auth/drive.file',
+  callback:k=>{if(k&&k.access_token){GT=k.access_token;GE=Date.now()+((+k.expires_in||3600)-120)*1e3;localStorage.gt=JSON.stringify({t:GT,e:GE});ok()}else no(k&&k.error||'denied')},
+  error_callback:e=>no(e&&e.type||'popup')}).requestAccessToken({prompt:localStorage.gc?'':'consent'}))})().finally(()=>setTimeout(()=>TOKP=null,0))}
+const gf=(u,o={})=>fetch(u,{...o,headers:{Authorization:'Bearer '+GT,...(o.headers||{})}}).then(r=>{if(!r.ok)throw r.status;return r});
+const gq=async q=>{let all=[],pt='';do{let j=await(await gf(API+'files?q='+encodeURIComponent(q)+'&orderBy=createdTime&pageSize=1000&fields=nextPageToken,files(id,name)'+(pt?'&pageToken='+encodeURIComponent(pt):''))).json();all=all.concat(j.files||[]);pt=j.nextPageToken||''}while(pt);return all};
+async function folder(){if(FID)return FID;let f=(await gq("name='SBMDAS' and mimeType='application/vnd.google-apps.folder' and trashed=false"))[0];
+ if(!f)f=await(await gf(API+'files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'SBMDAS',mimeType:'application/vnd.google-apps.folder'})})).json();return FID=f.id}
+async function up(n,body,parent){let b='sbm77'+uid(),meta={name:n,mimeType:'application/json'};if(parent)meta.parents=[parent];
+ await gf(UPL+'files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`})}
+function cl(s){if(s!=null)CLS=s;let e=$('#cl'),d=+localStorage.dirty||0;if(!e)return;
+ e.textContent=!GC?t('cSetup'):!localStorage.gc?t('cStart'):({busy:t('cBusy'),err:t('cErr'),tap:t('cTap'),off:t('cOff')}[CLS]||(d?t('cPend',{n:d}):t('cOk')))}
+async function sync(mode){let manual=mode===true,user=mode===true||mode=='auto';
+ if(!GC){if(manual)go('bak');return}if(!user&&!localStorage.gc)return;
+ if(!navigator.onLine){cl('off');if(manual)toast(t('offlineMsg'));return}
+ if(SYNCING){AGAIN=1;return}
+ if(!tokOk()){if(!user){if(CLS!='tap'){cl('tap');if(tab=='dash')r()}return}try{await gtoken()}catch(e){cl(mode=='auto'?'tap':'err');if(manual)alert(t('loginFail')+': '+e+'\n\n'+t('loginHelp',{o:location.origin}));return}}
+ SYNCING=1;let wasTap=CLS=='tap';cl('busy');let d0=+localStorage.dirty||0;
+ try{let fid=await folder(),f=(await gq("name='SBMDAS_sync.json' and trashed=false"))[0],n=0,rm=new Map();
+  if(f){let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();(j.data||[]).forEach(x=>x&&rm.set(x.id,+x.u||0));n=merge(j.data)}
+  let body=pack(),need=!f||D.some(x=>!rm.has(x.id)||(+x.u||0)>rm.get(x.id));
+  if(need){if(f)await gf(UPL+'files/'+f.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});else await up('SBMDAS_sync.json',body,fid)}
+  if(!localStorage.cl1){for(let o of await gq("name contains 'SBMDAS_backup_' and trashed=false"))try{await gf(API+'files/'+o.id,{method:'DELETE'})}catch(e){}localStorage.cl1=1}
+  localStorage.gc=1;localStorage.gs=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});localStorage.dirty=Math.max(0,(+localStorage.dirty||0)-d0);cl('');
+  if(n)toast(t('newRec',{n}));else if(manual)toast(t('syncOk'));
+  if((n||manual||wasTap)&&!(document.activeElement&&document.activeElement.matches('input,select,textarea'))&&!document.querySelector('.mod'))r()}
+ catch(e){if(e==401||e==403){GT='';localStorage.removeItem('gt');cl('tap')}else if(e==404){FID='';cl('err')}else cl('err');
+  if(manual&&e!=401)alert(t('syncFail')+': '+e+'\n\n'+t('apiHelp'))}
+ finally{SYNCING=0;if(AGAIN){AGAIN=0;setTimeout(()=>sync(),500)}}}
+async function driveRestore(){try{if(!tokOk())await gtoken();let f=(await gq("name='SBMDAS_sync.json' and trashed=false"))[0];
+ if(!f)return alert(t('noDriveBk'));let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();bkChoose(j.data||[],j.at)}
+ catch(e){alert(t('syncFail')+': '+e)}}
+function gOff(){ask(`<h3>${t('stopQ')}</h3><p class=mu>${t('stopNote')}</p>`,()=>{['gt','gc','gs'].forEach(k=>localStorage.removeItem(k));GT='';r()},t('yesStop'),t('no'))}
+/* first tap anywhere after the hourly Google sign-in expires → reconnect and pull the latest data automatically */
+document.addEventListener('click',()=>{if(GC&&localStorage.gc&&!tokOk()&&navigator.onLine&&!SYNCING&&!TOKP&&Date.now()-lastAuto>90000){lastAuto=Date.now();sync('auto')}},true);
+
+/* ================= lock & render ================= */
+const RA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',recN=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function wipeAll(){let keep={gcid:localStorage.gcid,lang:localStorage.lang},go2=()=>{localStorage.clear();sessionStorage.clear();for(let k in keep)if(keep[k])localStorage[k]=keep[k];location.reload()};
+ try{DB.close()}catch(e){}let q=indexedDB.deleteDatabase('sbmdas');q.onsuccess=q.onerror=q.onblocked=go2}
+function forgot(lk){let d=document.createElement('div');d.className='mod';
+ d.innerHTML=`<div class=bx><h3>🔑 ${t('forgot')}</h3><label>${t('recEnter')}<input data-k=c placeholder="XXXX-XXXX" autocapitalize=characters autocomplete=off style="text-transform:uppercase;letter-spacing:3px;font-size:18px;text-align:center"></label><button data-k=ok style="width:100%">${t('recReset')}</button>
+ <hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><p class=mu style="font-size:13px;margin:0 0 4px">${t('wipeInfo')}</p><button class=r data-k=w style="width:100%">${t('wipeBtn')}</button><div class=bt><button class=o data-k=x>${t('cancel')}</button></div></div>`;document.body.append(d);
+ d.querySelector('[data-k=x]').onclick=()=>d.remove();
+ d.querySelector('[data-k=ok]').onclick=()=>{let v=recN(d.querySelector('[data-k=c]').value);if(localStorage.pinrec&&v&&hh(v)==localStorage.pinrec){localStorage.removeItem('pin');localStorage.removeItem('pinrec');sessionStorage.ok=1;d.remove();lk.remove();toast(t('pinReset'),5000);r()}else toast(t('recBad'))};
+ d.querySelector('[data-k=w]').onclick=()=>inp(t('wipeAsk'),'',v=>{v.trim().toUpperCase()=='DELETE'?wipeAll():toast(t('recBad'))})}
+function lock(){localStorage.removeItem("pin");localStorage.removeItem("pinrec");}
+function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localStorage.cur=cur;$('#lng').value=LANG;
+ $('#shop').innerHTML=S.length?S.map(s=>`<option value=${s.id} ${s.id==cur?'selected':''}>🏪 ${esc(s.name)}</option>`).join(''):`<option>${t('noShop')}</option>`;
+ $('#nav').innerHTML=N.map(([k,i,l])=>`<a class="${k==tab||(k=='pay'&&(tab=='stmt'||tab=='psum'))||(k=='entry'&&tab=='bill')?'on':''}" onclick="go('${k}')"><span>${i}</span>${t(l)}</a>`).join('');
+ $('#m').innerHTML=!cur&&tab!='bak'?`<div class=card style="text-align:center;padding:30px 16px"><div style="font-size:44px">🏪</div><h3>${t('welcome')}</h3><p class=mu>${t('addShopFirst')}</p><button onclick=addShop()>${t('addShopBtn')}</button><p class=mu style="font-size:13px;margin-top:18px"><a href="#" onclick="go('bak');return false">${t('haveData')}</a></p></div>`:(V[tab]||V.dash)();
+ if(tab=='entry'){if(EDIT)fillE();pkAll()}cl()}
+document.documentElement.lang=LANG;
+$('.ic').innerHTML=LOGO;
+sbmLicenseBoot().then(()=>dbOpen()).then(load).then(async()=>{await sbmCloudPull();if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}lock();r();sbmCloudSave();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+ if(GC&&navigator.onLine)gsi();
+ addEventListener('online',()=>{cl('');sync()});addEventListener('offline',()=>cl('off'));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+ setInterval(()=>{if(!document.hidden)sync()},30000);sync()}).catch(e=>{$('#m').innerHTML=`<div class=card>${t('dbFail')}: ${esc(e)}</div>`});
+</script></body></html>
