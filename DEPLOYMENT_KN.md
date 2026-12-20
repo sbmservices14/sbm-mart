@@ -82,11 +82,23 @@
 - **WhatsApp**: shop key ಅನ್ನು message ರೂಪದಲ್ಲಿ share ಮಾಡಲು link ತೆರೆಯುತ್ತದೆ. Key ಕಳುಹಿಸುವ ಮೊದಲು ಸರಿಯಾದ ಗ್ರಾಹಕನೇ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
 - **Payment requests**: backend ಗೆ ಬಂದ PENDING payment request ಅನ್ನು ಪರಿಶೀಲಿಸಿ Approve ಅಥವಾ Reject ಮಾಡಬಹುದು.
 
-## 10. Google Sheet admin menu
+## 10. ಪ್ರತಿ ಗ್ರಾಹಕರ Google Drive Backup ಮತ್ತು ಡೇಟಾ ಪ್ರತ್ಯೇಕತೆ
+
+1. ಪ್ರತಿ ಅಂಗಡಿಗೆ Admin Panel ಮೂಲಕ ಪ್ರತ್ಯೇಕ Activation Key ರಚಿಸಿ. ಒಂದೇ key ಅನ್ನು ಬೇರೆ ಅಂಗಡಿಗಳಿಗೆ ಹಂಚಬೇಡಿ.
+2. ಗ್ರಾಹಕರು ತಮ್ಮ ಅಂಗಡಿಯ key ಬಳಸಿ login ಮಾಡಿದಾಗ ಆ key ಗೆ ಸೇರಿದ `shopId` ಆಧರಿಸಿ browser ನಲ್ಲಿ ಪ್ರತ್ಯೇಕ database ತೆರೆಯುತ್ತದೆ.
+3. ಗ್ರಾಹಕರು Settings → Backup ತೆರೆಯಬೇಕು. Google OAuth Client ID ಅನ್ನು app ಮಾಲೀಕರು ಒಮ್ಮೆ configure ಮಾಡಿರಬೇಕು.
+4. ಪ್ರತಿಯೊಬ್ಬ ಗ್ರಾಹಕರು ತಮ್ಮದೇ Google ಖಾತೆಯಿಂದ **Start Sync / Sync Now** ಒತ್ತಿ ಅನುಮತಿ ನೀಡಬೇಕು. Admin/ನಿಮ್ಮ ವೈಯಕ್ತಿಕ Google ಖಾತೆಯನ್ನು ಗ್ರಾಹಕರಿಗೆ ಬಳಸಬೇಡಿ.
+5. Drive ನ `SBMDAS` folder ಒಳಗೆ `SBMDAS_<shopId>_sync.json` ಪ್ರತ್ಯೇಕ ಫೈಲ್ ರಚನೆಯಾಗುತ್ತದೆ. ಅದೇ Google ಖಾತೆಯಲ್ಲಿದ್ದರೂ ಬೇರೆ Shop ID ಗಳ ಫೈಲ್‌ಗಳು ಬೇರೆ.
+6. Restore ಮಾಡುವಾಗ app ಪ್ರಸ್ತುತ license `shopId` ಮತ್ತು backup `shopId` ಒಂದೇ ಆಗಿದೆಯೇ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಬೇರೆ ಅಂಗಡಿಯ backup ಆಗಿದ್ದರೆ restore ತಡೆಯುತ್ತದೆ.
+7. ಇಬ್ಬರು test customers ಸೃಷ್ಟಿಸಿ, ವಿಭಿನ್ನ ಹೆಸರು/ಮಾರಾಟದ ದಾಖಲೆಗಳನ್ನು ಸೇರಿಸಿ. ಒಂದೇ browser ನಲ್ಲಿ ಒಬ್ಬರಿಂದ logout ಮಾಡಿ ಮತ್ತೊಬ್ಬರ key ಬಳಸಿ login ಮಾಡಿ; ಅವರ ದಾಖಲೆಗಳು ಪ್ರತ್ಯೇಕವಾಗಿವೆ ಎಂದು ಪರೀಕ್ಷಿಸಿ. ನಂತರ ಇಬ್ಬರಿಗೂ ತಮ್ಮದೇ Google Drive account ಬಳಸಿ Sync/Restore ಪರೀಕ್ಷಿಸಿ.
+
+**ಹಳೆಯ ಆವೃತ್ತಿಯಿಂದ upgrade:** ಹಿಂದಿನ v6.4 build ಒಂದು browser database ಅನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತಿತ್ತು. ಹೊಸ build ಅದನ್ನು ಪ್ರತಿ `shopId` ಗೆ ಪ್ರತ್ಯೇಕಗೊಳಿಸುತ್ತದೆ; ಹಳೆಯ database ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ migrate ಮಾಡುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ಅದರಲ್ಲಿ ಹಲವು ಗ್ರಾಹಕರ ದಾಖಲೆಗಳು ಬೆರೆತಿರಬಹುದು. ಹಳೆಯ ಆವೃತ್ತಿಯಲ್ಲಿ ಪ್ರತಿ ಅಂಗಡಿಗೆ ಸರಿಯಾದ JSON export ತೆಗೆದು, ಹೊಸ build ನಲ್ಲಿ ಆ ಅಂಗಡಿಯ key ಬಳಸಿ login ಆದ ನಂತರ ಮಾತ್ರ ಆ backup import ಮಾಡಿ.
+
+## 11. Google Sheet admin menu
 
 Google spreadsheet ತೆರೆಯಿರಿ. `SBM Admin` menu ಮೂಲಕ selected shop approve, key create, expiry extend, suspend/reactivate ಮತ್ತು payment approve ಮಾಡಬಹುದು. ಈ menu spreadsheet owner/editor ಗಾಗಿ ಮಾತ್ರ; spreadsheet ಅನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ share ಮಾಡಬೇಡಿ.
 
-## 11. ಕೊನೆಯ ಪರೀಕ್ಷಾ checklist — ನಿಜವಾದ customer data ಮುಂಚೆ
+## 12. ಕೊನೆಯ ಪರೀಕ್ಷಾ checklist — ನಿಜವಾದ customer data ಮುಂಚೆ
 
 - [ ] `/exec?action=ping` browser ನಲ್ಲಿ JSON `ok:true` ತೋರಿಸುತ್ತದೆ.
 - [ ] App ನ Test server connection ಯಶಸ್ವಿ.

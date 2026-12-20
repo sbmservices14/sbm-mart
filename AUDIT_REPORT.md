@@ -50,3 +50,12 @@
 - Offline license lease ಮತ್ತು browser clock tamper-proof ಅಲ್ಲ.
 - Backend ನಲ್ಲಿ manual payment approval ಇದೆ; ಈ UI ಯಲ್ಲಿ ಗ್ರಾಹಕರಿಗೆ payment/renewal screen ಇಲ್ಲ.
 - Apps Script project, Script Properties, spreadsheet, Drive folder ಮತ್ತು deployment ಅನ್ನು ಮಾಲೀಕರ Google ಖಾತೆಯಲ್ಲಿ configure ಮಾಡಿ ಪರೀಕ್ಷಿಸಬೇಕು.
+
+
+## ಗ್ರಾಹಕರ ಪ್ರತ್ಯೇಕ ಡೇಟಾ / Drive backup ತಿದ್ದುಪಡಿ (ಈ build)
+
+1. IndexedDB ಹೆಸರು ಈಗ license `shopId` ಆಧರಿಸಿದೆ (`sbmdas_<shopId>`); ಒಂದೇ browser/origin ನಲ್ಲಿ ಬೇರೆ ಗ್ರಾಹಕರ ದಾಖಲೆಗಳು ಬೇರೆ database ಗಳಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.
+2. Google Drive backup ಫೈಲ್ ಹೆಸರು `SBMDAS_<shopId>_sync.json`; ಒಂದೇ Google Drive ಖಾತೆಯಲ್ಲಿ ಹಲವು ಅಂಗಡಿಗಳ backup ಗಳು ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತವೆ.
+3. Drive Restore ಮತ್ತು JSON import ನಲ್ಲಿ backup ಒಳಗಿನ `shopId` ಇದ್ದರೆ ಪ್ರಸ್ತುತ license `shopId` ಜೊತೆ ಹೋಲಿಕೆ ಮಾಡಲಾಗುತ್ತದೆ; mismatch ಇದ್ದರೆ Restore ನಿಲ್ಲುತ್ತದೆ.
+4. ಹಿಂದಿನ generic `SBMDAS_sync.json` backup ಅನ್ನು ಹೊಸ build ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಓದುವುದಿಲ್ಲ; ಹಾಗೆಯೇ ಹಿಂದಿನ shared IndexedDB ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ migrate ಮಾಡುವುದಿಲ್ಲ. ಹಳೆಯ version ನಿಂದ ಅಂಗಡಿ-ವಾರು JSON export ತೆಗೆದು, ಸರಿಯಾದ license login ನಂತರ import ಮಾಡಬೇಕು.
+5. Browser JavaScript syntax, Apps Script syntax, manifest JSON parsing ಮತ್ತು tenant-isolation static assertions ಪರೀಕ್ಷಿಸಲಾಗಿದೆ. ನಿಜವಾದ Google OAuth consent, Drive API permission, Apps Script live deployment, multi-customer end-to-end login/restore ಅನ್ನು ಮಾಲೀಕರ Google ಖಾತೆಯಲ್ಲಿ ಪರೀಕ್ಷಿಸಬೇಕು.

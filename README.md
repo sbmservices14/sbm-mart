@@ -29,6 +29,14 @@
 
 ಸ್ಥಳೀಯ code syntax ಮತ್ತು package ಪರಿಶೀಲನೆ ಪಾಸಾಗಿರುವುದು ಮಾತ್ರದಿಂದ ನಿಮ್ಮ Google ಖಾತೆಯ live deployment, Script Properties, spreadsheet permissions ಅಥವಾ ನಿಜವಾದ admin login ದೃಢವಾಗುವುದಿಲ್ಲ. ಅವನ್ನು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ `DEPLOYMENT_KN.md` ಯ checklist ಪ್ರಕಾರ ಪರೀಕ್ಷಿಸಬೇಕು.
 
+## ಪ್ರತಿ ಗ್ರಾಹಕರ ಪ್ರತ್ಯೇಕ ಡೇಟಾ ಮತ್ತು Google Drive Backup
+
+- Activation Key ಪರಿಶೀಲನೆಯಿಂದ ಬಂದ `shopId` ಆಧರಿಸಿ ಪ್ರತಿ ಗ್ರಾಹಕರ browser data ಬೇರೆ IndexedDB database ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ. ಒಂದೇ browser ನಲ್ಲಿ ಬೇರೆ ಗ್ರಾಹಕರು login ಮಾಡಿದರೂ ಅವರ local records ಪರಸ್ಪರ ಕಾಣುವುದಿಲ್ಲ.
+- Google Drive ನಲ್ಲಿ `SBMDAS` folder ಒಳಗೆ `SBMDAS_<shopId>_sync.json` ಎಂಬ ಪ್ರತ್ಯೇಕ backup ಫೈಲ್ ಬಳಕೆಯಾಗುತ್ತದೆ. ಒಂದೇ Google ಖಾತೆಯನ್ನು ಹಲವು ಅಂಗಡಿಗಳು ಬಳಸಿದರೂ ಫೈಲ್‌ಗಳು ಬೇರೆಬೇರೆ.
+- Restore ಮಾಡುವ ಮೊದಲು backup ಒಳಗಿನ `shopId` ಪ್ರಸ್ತುತ login shop ID ಗೆ ಹೊಂದಿದೆಯೇ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಹೊಂದದಿದ್ದರೆ Restore ನಿರಾಕರಿಸಲಾಗುತ್ತದೆ.
+- ಪ್ರತಿ ಗ್ರಾಹಕರು Settings → Backup ನಲ್ಲಿ ತಮ್ಮದೇ Google ಖಾತೆಗೆ Sign in ಮಾಡಬೇಕು. ನಿಮ್ಮ Admin Google ಖಾತೆಯನ್ನು ಗ್ರಾಹಕರಿಗೆ ಬಳಸಲು ಕೊಡಬೇಡಿ.
+- ಹಳೆಯ v6.4 shared-browser database ನ ದಾಖಲೆಗಳನ್ನು ಹೊಸ ಪ್ರತ್ಯೇಕ database ಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಕಲಿಸುವುದಿಲ್ಲ; ತಪ್ಪಾಗಿ ಒಬ್ಬರ ಡೇಟಾ ಇನ್ನೊಬ್ಬರಿಗೆ ಹೋಗದಂತೆ ಈ ಸುರಕ್ಷತಾ ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ. ಹಳೆಯ ಆವೃತ್ತಿಯಲ್ಲಿ ಪ್ರತಿ ಅಂಗಡಿಗೆ ಪ್ರತ್ಯೇಕ JSON export ತೆಗೆದು, ಹೊಸ ಆವೃತ್ತಿಯಲ್ಲಿ ಆ ಅಂಗಡಿಯ Activation Key ಮೂಲಕ login ಆದ ನಂತರ ಮಾತ್ರ ಆ backup import ಮಾಡಿ.
+
 ## ಭದ್ರತೆ ಮತ್ತು ಮಿತಿಗಳು
 
 - Admin password login ವಿನಿಮಯಕ್ಕೆ ಮಾತ್ರ; ನಂತರ ಒಂದು ಗಂಟೆಯ server-side session token ಬಳಕೆಯಾಗುತ್ತದೆ. Logout ಮಾಡಿದಾಗ token revoke ಆಗುತ್ತದೆ.

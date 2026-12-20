@@ -82,7 +82,7 @@ tr.clk{cursor:pointer}
 <nav id=nav></nav><main id=m></main>
 <script>
 /* ================= SBM online license gate ================= */
-const SBM_LICENSE_API = 'https://script.google.com/macros/s/AKfycbzPSL-jBVuCrZ9TU6QI_S0zH6lZhlWp1DBotTM-GcFOhrcnEJveEXlWNGJxu62YxNKU5Q/exec'; // configure after Apps Script deployment
+const SBM_LICENSE_API = 'https://script.google.com/macros/s/AKfycbwOX29yZVwdf-2T40GrQQfaNj2Kz1RyMaSM0XtmcXXPLh2pjp8CySrtzlCto4QJ_bgclw/exec'; // configure after Apps Script deployment
 const SBM_DEVICE_KEY = 'sbm_device_id_v1';
 const sbmDevice = () => { let v=localStorage.getItem(SBM_DEVICE_KEY); if(!v){v=(crypto.randomUUID?crypto.randomUUID():('dev-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(SBM_DEVICE_KEY,v)} return v };
 const SBM_OFFLINE_LEASE_DAYS=30;
@@ -316,7 +316,11 @@ try{let k=JSON.parse(localStorage.gt||'{}');if(k.e>Date.now()){GT=k.t;GE=k.e}}ca
 const N=[['dash','📊','nDash'],['entry','✍','nEntry'],['parties','👥','nParty'],['pay','💰','nPay'],['stock','📦','nStock'],['rep','📈','nRep'],['bak','⚙','nSet']];
 
 /* ================= database (same structure as before) ================= */
-const dbOpen=()=>new Promise((ok,no)=>{let q=indexedDB.open('sbmdas',1);q.onupgradeneeded=()=>q.result.createObjectStore('d',{keyPath:'id'});q.onsuccess=()=>{DB=q.result;ok()};q.onerror=()=>no(q.error)});
+/* Each licensed shop gets its own browser database. This prevents two customers using the same browser/origin from seeing each other's records. */
+const sbmTenantId=()=>{try{let c=JSON.parse(localStorage.sbmLicense||'null');return String(c&&c.shopId||'').trim()}catch(_){return ''}};
+const sbmTenantDb=()=>{let id=sbmTenantId();return 'sbmdas_'+(id?id.replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80):'unlicensed')};
+function sbmPrepareTenant(){let id=sbmTenantId();if(!id)throw new Error('ಈ ಲೈಸೆನ್ಸ್‌ಗೆ Shop ID ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.');let old=localStorage.sbmDriveTenant||'';if(old!==id){['gt','gc','gs','dirty','cl1'].forEach(k=>localStorage.removeItem(k));GT='';GE=0;TOKP=null;FID='';localStorage.sbmDriveTenant=id;}}
+const dbOpen=()=>new Promise((ok,no)=>{let q=indexedDB.open(sbmTenantDb(),1);q.onupgradeneeded=()=>q.result.createObjectStore('d',{keyPath:'id'});q.onsuccess=()=>{DB=q.result;ok()};q.onerror=()=>no(q.error)});
 const load=()=>new Promise(ok=>{DB.transaction('d').objectStore('d').getAll().onsuccess=e=>{D=e.target.result;reindex();ok()}});
 const reindex=()=>{IX=new Map(D.map((x,i)=>[x.id,i]))},byId=id=>D[IX.get(id)];
 function mem(x){let i=IX.get(x.id);if(i==null){IX.set(x.id,D.length);D.push(x)}else D[i]=x}
@@ -779,11 +783,11 @@ V.bak=()=>{let on=GC&&localStorage.gc,B=byId('cfg')||{},b=biz();
  <div class=card><h4>${t('otherT')}</h4><div class=g><label>${t('ageWarn')}<input type=number value=${AGE} onchange="AGE=+this.value||60;localStorage.age=AGE;toast(t('saved'))"></label></div>
  ${DP?`<button onclick=inst()>${t('install')}</button>`:''}<p class=mu style="font-size:12px;margin-bottom:0">${t('records')}: ${D.length} · v6.4</p></div>`};
 const hh=s=>{let h=5381;for(let c of s+'sbm')h=(h*33^c.charCodeAt(0))>>>0;return ''+h};
-const pack=()=>JSON.stringify({app:'SBMDAS',v:2,at:Date.now(),data:D});
+const pack=()=>JSON.stringify({app:'SBMDAS',v:3,shopId:sbmTenantId(),at:Date.now(),data:D});
 const mk=()=>new File([pack()],'SBMDAS_'+today()+'.json',{type:'application/json'});
 function exp(){let f=mk();dl(f,f.name);localStorage.lb=today();r()}
 async function shr(){let f=mk();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name});localStorage.lb=today();r()}catch(e){}}else exp()}
-function imp(f){if(!f)return;let fr=new FileReader();fr.onload=()=>{try{let j=JSON.parse(fr.result),a=Array.isArray(j)?j:j.data;if(!Array.isArray(a))throw 0;bkChoose(a,j.at)}catch(e){alert(t('badFile'))}};fr.readAsText(f);let i=$('input[type=file]');if(i)i.value=''}
+function imp(f){if(!f)return;let fr=new FileReader();fr.onload=()=>{try{let j=JSON.parse(fr.result),a=Array.isArray(j)?j:j.data;if(!Array.isArray(a))throw 0;if(j.shopId&&j.shopId!==sbmTenantId())throw new Error('ಈ Backup ಬೇರೆ ಅಂಗಡಿಗೆ ಸೇರಿದೆ. Restore ನಿಲ್ಲಿಸಲಾಗಿದೆ.');bkChoose(a,j.at)}catch(e){alert(e.message||t('badFile'))}};fr.readAsText(f);let i=$('input[type=file]');if(i)i.value=''}
 function inst(){if(DP){DP.prompt();DP=null}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(tab=='bak')r()});
 
@@ -799,6 +803,7 @@ const gf=(u,o={})=>fetch(u,{...o,headers:{Authorization:'Bearer '+GT,...(o.heade
 const gq=async q=>{let all=[],pt='';do{let j=await(await gf(API+'files?q='+encodeURIComponent(q)+'&orderBy=createdTime&pageSize=1000&fields=nextPageToken,files(id,name)'+(pt?'&pageToken='+encodeURIComponent(pt):''))).json();all=all.concat(j.files||[]);pt=j.nextPageToken||''}while(pt);return all};
 async function folder(){if(FID)return FID;let f=(await gq("name='SBMDAS' and mimeType='application/vnd.google-apps.folder' and trashed=false"))[0];
  if(!f)f=await(await gf(API+'files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'SBMDAS',mimeType:'application/vnd.google-apps.folder'})})).json();return FID=f.id}
+const driveBackupName=()=>{let id=sbmTenantId();if(!id)throw new Error('License Shop ID missing');return 'SBMDAS_'+id+'_sync.json'};
 async function up(n,body,parent){let b='sbm77'+uid(),meta={name:n,mimeType:'application/json'};if(parent)meta.parents=[parent];
  await gf(UPL+'files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`})}
 function cl(s){if(s!=null)CLS=s;let e=$('#cl'),d=+localStorage.dirty||0;if(!e)return;
@@ -809,19 +814,18 @@ async function sync(mode){let manual=mode===true,user=mode===true||mode=='auto';
  if(SYNCING){AGAIN=1;return}
  if(!tokOk()){if(!user){if(CLS!='tap'){cl('tap');if(tab=='dash')r()}return}try{await gtoken()}catch(e){cl(mode=='auto'?'tap':'err');if(manual)alert(t('loginFail')+': '+e+'\n\n'+t('loginHelp',{o:location.origin}));return}}
  SYNCING=1;let wasTap=CLS=='tap';cl('busy');let d0=+localStorage.dirty||0;
- try{let fid=await folder(),f=(await gq("name='SBMDAS_sync.json' and trashed=false"))[0],n=0,rm=new Map();
-  if(f){let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();(j.data||[]).forEach(x=>x&&rm.set(x.id,+x.u||0));n=merge(j.data)}
+ try{let fid=await folder(),bn=driveBackupName(),f=(await gq("name='"+bn+"' and trashed=false"))[0],n=0,rm=new Map();
+  if(f){let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();if(j.shopId!==sbmTenantId())throw new Error('ಈ Google Drive Backup ಬೇರೆ Shop ID ಗೆ ಸೇರಿದೆ. ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.');(j.data||[]).forEach(x=>x&&rm.set(x.id,+x.u||0));n=merge(j.data)}
   let body=pack(),need=!f||D.some(x=>!rm.has(x.id)||(+x.u||0)>rm.get(x.id));
-  if(need){if(f)await gf(UPL+'files/'+f.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});else await up('SBMDAS_sync.json',body,fid)}
-  if(!localStorage.cl1){for(let o of await gq("name contains 'SBMDAS_backup_' and trashed=false"))try{await gf(API+'files/'+o.id,{method:'DELETE'})}catch(e){}localStorage.cl1=1}
+  if(need){if(f)await gf(UPL+'files/'+f.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});else await up(bn,body,fid)}
   localStorage.gc=1;localStorage.gs=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});localStorage.dirty=Math.max(0,(+localStorage.dirty||0)-d0);cl('');
   if(n)toast(t('newRec',{n}));else if(manual)toast(t('syncOk'));
   if((n||manual||wasTap)&&!(document.activeElement&&document.activeElement.matches('input,select,textarea'))&&!document.querySelector('.mod'))r()}
  catch(e){if(e==401||e==403){GT='';localStorage.removeItem('gt');cl('tap')}else if(e==404){FID='';cl('err')}else cl('err');
   if(manual&&e!=401)alert(t('syncFail')+': '+e+'\n\n'+t('apiHelp'))}
  finally{SYNCING=0;if(AGAIN){AGAIN=0;setTimeout(()=>sync(),500)}}}
-async function driveRestore(){try{if(!tokOk())await gtoken();let f=(await gq("name='SBMDAS_sync.json' and trashed=false"))[0];
- if(!f)return alert(t('noDriveBk'));let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();bkChoose(j.data||[],j.at)}
+async function driveRestore(){try{if(!tokOk())await gtoken();let bn=driveBackupName(),f=(await gq("name='"+bn+"' and trashed=false"))[0];
+ if(!f)return alert(t('noDriveBk'));let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();if(j.shopId!==sbmTenantId())throw new Error('ಈ Backup ಬೇರೆ ಅಂಗಡಿಗೆ ಸೇರಿದೆ. Restore ನಿಲ್ಲಿಸಲಾಗಿದೆ.');bkChoose(j.data||[],j.at)}
  catch(e){alert(t('syncFail')+': '+e)}}
 function gOff(){ask(`<h3>${t('stopQ')}</h3><p class=mu>${t('stopNote')}</p>`,()=>{['gt','gc','gs'].forEach(k=>localStorage.removeItem(k));GT='';r()},t('yesStop'),t('no'))}
 /* first tap anywhere after the hourly Google sign-in expires → reconnect and pull the latest data automatically */
@@ -845,7 +849,7 @@ function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localS
  if(tab=='entry'){if(EDIT)fillE();pkAll()}cl()}
 document.documentElement.lang=LANG;
 $('.ic').innerHTML=LOGO;
-sbmLicenseBoot().then(()=>dbOpen()).then(load).then(async()=>{await sbmCloudPull();if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}lock();r();sbmCloudSave();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+sbmLicenseBoot().then(()=>{sbmPrepareTenant();return dbOpen()}).then(load).then(async()=>{await sbmCloudPull();if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}lock();r();sbmCloudSave();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
  if(GC&&navigator.onLine)gsi();
  addEventListener('online',()=>{cl('');sync()});addEventListener('offline',()=>cl('off'));
