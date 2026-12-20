@@ -7,7 +7,10 @@ let _book=null,_ADMIN_OK=false;
 function ymd_(d){if(!d)return '';if(Object.prototype.toString.call(d)==='[object Date]')return isNaN(d.getTime())?'':Utilities.formatDate(d,CFG.TZ,'yyyy-MM-dd');return String(d).slice(0,10)}
 function expEnd_(x){return new Date(ymd_(x)+'T23:59:59+05:30')}
 function doGet(e){
-  const p=e.parameter||{}, action=String(p.action||''), cb=String(p.callback||'');
+  e = e || {};
+  const p = e.parameter || {};
+  const action = String(p.action || '');
+  const cb = String(p.callback || '');
   let out;
   try { out=route_(action,p,null); } catch(err){out={ok:false,error:String(err.message||err)}}
   const body=JSON.stringify(out);
