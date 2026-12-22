@@ -129,6 +129,8 @@ main{overflow-x:clip}input,textarea{scroll-margin:90px 0 120px}
 .tiles{grid-template-columns:repeat(6,1fr)}.tiles .tile{grid-column:span 2}
 .tiles .tile:nth-child(-n+2){grid-column:span 3;min-height:150px;font-size:22px;border-width:3px}
 .tiles .tile:nth-child(-n+2) span{width:84px;height:84px;line-height:84px;font-size:48px}.ppl{width:100%;font-size:19px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .today{margin:0;padding:14px 6px;cursor:pointer}.two .today b{font-size:28px}
+.tdall{width:100%;margin:10px 0;font-size:19px}.now{text-align:center;margin:8px 0}
 </style></head><body>
 <header><button id=hb onclick="go('dash')" aria-label="Home">🏠</button><div class=lg onclick="go('me')"><div style="min-width:0"><b id=hn></b><small id=hd></small></div></div>
 <button onclick="sbmShareApp()" title="Share app" aria-label="Share app" style="background:#fff;color:#0f5132;border:0;border-radius:8px;padding:7px 11px;font-weight:700">📤</button>
@@ -699,7 +701,7 @@ function openP(k){const a=tx().filter(x=>gKey(x)==k).sort(newest);if(!a.length)r
  const days=[...new Set(a.map(z=>z.date))];
  d.innerHTML=`<div class=bx style="max-width:560px"><h3>${esc(gName(x))}</h3><p class=mu>${esc((byId(x.party)||{}).phone||x.wp||'')}${x.party?` · ${t('balance')}: <b class=red>${fmt(x.dir=='S'?bal(x.party).r:bal(x.party).p)}</b>`:''}</p>${days.map(day=>{const L=a.filter(z=>z.date==day);return `<div class=card><div class=hd><b>📅 ${fd(day)}</b><b>${fmt(sum(L,'amt'))}</b></div>${L.map(z=>`<div class=li><span><b>${esc(z.item)}</b> <small class=mu>${esc(z.brand)} ${qd(z)}</small><br><small>${t('paid')} ${fmt(z.paid)}</small></span><span><b>${fmt(z.amt)}</b>${ro?'':`${z.sm?'':` <button class=s data-e="${z.id}">✏</button>`}<button class="s r" data-d="${z.id}">🗑</button>`}</span></div>`).join('')}${x.dir=='S'&&!x.sm?billBtns(L[0].id):''}</div>`}).join('')}<div class=bt><button class=o data-x=1>${sbmT('close')}</button></div></div>`;
  document.body.append(d);d.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==d)d.remove();return}d.remove();const s=b.dataset;
-  if(s.e){EDIT=s.e;r();scrollTo(0,0)}else if(s.d)delR(s.d);else if(s.a)billAct(s.a,s.id)}}
+  if(s.e){EDIT=s.e;tab='entry';r();scrollTo(0,0)}else if(s.d)delR(s.d);else if(s.a)billAct(s.a,s.id)}}
 /* 4 simple bill buttons */
 Object.assign(TR,{bShare:['ಹಂಚಿ','Share','शेयर'],bPrint:['ಪ್ರಿಂಟ್','Print','प्रिंट']});
 const billBtns=id=>`<div class=bill4>${[['wa','💬','WhatsApp'],['sh','📤',t('bShare')],['pr','🖨️',t('bPrint')],['dl','⬇️','PDF']].map(([a,i,n])=>`<button data-a="${a}" data-id="${id}"><span>${i}</span>${n}</button>`).join('')}</div>`;
@@ -725,6 +727,16 @@ function onlyMode(){const m=$('#m'),dir=$('#dir'),card=s=>{const e=$(s);return e
  if(MODE=='P'){['#swa','#ssh'].forEach(s=>{const b=$(s);if(b)b.classList.add('adv')});const w=$('#wn');if(w){w.removeAttribute('list');w.closest('label').firstChild.textContent='👤 '+t('supName')}}
  pkAll();wkSh()}
 Object.assign(TR,{supName:['ವ್ಯಾಪಾರಿ ಹೆಸರು','Supplier name','सप्लायर का नाम'],newS:['🆕 ಹೊಸ ವ್ಯಾಪಾರಿ','🆕 New supplier','🆕 नया सप्लायर']});
+/* dates: never in the future, taken from this phone / PC clock */
+const wrongDate=()=>today()<ld(new Date(+localStorage.sbmSeen||0));
+document.addEventListener('change',e=>{const i=e.target;if(i.type=='date'&&i.closest('#m')&&i.value>today()){i.value=today();toast(t('noFuture'),3500)}},true);
+const putD=put;put=function(x,k){if(!x.del&&['txn','exp','pay'].includes(x.type)){if(wrongDate()){toast(t('badDate'),5000);return}if(x.date>today()){toast(t('noFuture'),3500);return}}putD(x,k)};
+const dateOk=f=>function(...a){if(wrongDate()){toast(t('badDate'),5000);return}return f.apply(this,a)};
+saveE=dateOk(saveE);saveX=dateOk(saveX);savePay=dateOk(savePay);smAdd=dateOk(smAdd);smFix=dateOk(smFix);
+V.today=()=>{const td=today(),A=tx().filter(x=>x.date==td).sort(newest),X=ex().filter(x=>x.date==td);
+ const sec=(d,title)=>{const L=A.filter(x=>x.dir==d);return `<div class=card><div class=hd><h4>${title}</h4><b>${fmt(sum(L,'amt'))}</b></div>${L.map(x=>`<button class=person data-k="${esc(gKey(x))}" onclick="openP(this.dataset.k)"><span><b>${esc(gName(x))}</b><small>${esc(x.item)} ${x.sm?'':qd(x)}</small></span><span class=n><b>${fmt(x.amt)}</b><small>${t('paid')} ${fmt(x.paid)}${x.amt-x.paid>0?` · <span class=red>${t('balance')} ${fmt(r2(x.amt-x.paid))}</span>`:''}</small></span></button>`).join('')||NO()}</div>`};
+ return `<h3>📋 ${t('tdAll')} · ${fd(td)}</h3>${sec('S','🛒 '+t('hSell'))}${sec('P','📦 '+t('hBuy'))}<div class=card><div class=hd><h4>🧾 ${t('hExp')}</h4><b>${fmt(sum(X,'amt'))}</b></div>${X.map(x=>`<div class=li><span>${esc(x.cat)} <small class=mu>${esc(x.note||'')}</small></span><b>${fmt(x.amt)}</b></div>`).join('')||NO()}</div>`};
+Object.assign(TR,{tdS:['ಇಂದಿನ ಮಾರಾಟ',"Today's sales",'आज की बिक्री'],tdP:['ಇಂದಿನ ಖರೀದಿ',"Today's purchase",'आज की खरीद'],tdAll:['ಇಂದಿನ ವ್ಯವಹಾರ',"Today's transactions",'आज का लेन-देन'],noFuture:['ಮುಂದಿನ ದಿನಾಂಕ ಹಾಕುವಂತಿಲ್ಲ','Future date is not allowed','आगे की तारीख नहीं डाल सकते'],badDate:['⚠ ಫೋನ್ / PC ದಿನಾಂಕ ತಪ್ಪಾಗಿದೆ. ಸರಿಪಡಿಸಿ.','⚠ Phone / PC date is wrong. Please correct it.','⚠ फ़ोन / PC की तारीख गलत है। ठीक करें।']});
 /* tap to open, tap again to close */
 const OPEN={qa:0,xd:0};
 Object.assign(TR,{fQa:['ಚಿಲ್ಲರೆ ಮಾರಾಟ','Small sales','छोटी बिक्री'],fXd:['ಖರ್ಚು','Expenses','खर्च'],okB:['ಸರಿ, ಗೊತ್ತಾಯಿತು','OK','ठीक है'],oldMsg:['ಹಳೆಯ ಪ್ರಕಟಣೆಗಳು','Past messages','पुरानी सूचनाएँ']});
@@ -1230,13 +1242,13 @@ addEventListener('pointerup',e=>{if(e.pointerType!='mouse'&&e.target.closest('bu
 V.more=V.dash;
 const tile=(i,k,c,a)=>`<button class=tile style="background:${c}" onclick="${a}"><span>${i}</span>${t(k)}</button>`;
 V.dash=()=>{const ro=isRO(),td=today(),S=tx().filter(x=>x.dir=='S');
- return `${ro?'':licWarn()}${noticeH()}<div class=today><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=tiles>${ro?tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('👥','hPpl','#a5530b',"go('parties')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}</div>`};
+ return `${ro?'':licWarn()}${noticeH()}<p class="mu now">📅 ${fd(td)} · 🕒 ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</p>${wrongDate()?`<div class=lockbar><b>${t('badDate')}</b></div>`:''}<div class=two><div class=today onclick="qa('S')"><small>${t('tdS')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=today onclick="qa('P')"><small>${t('tdP')}</small><b>${fmt(sum(tx().filter(x=>x.dir=='P'&&x.date==td),'amt'))}</b></div></div><button class=tdall onclick="go('today')">📋 ${t('tdAll')}</button><div class=tiles>${ro?tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('👥','hPpl','#a5530b',"go('parties')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}</div>`};
 V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-height:2.1"><h3>👤 ${t('hMe')}</h3>${[['🙂',c.person],['🏪',c.shopName],['✉️',c.owner||c.email],['📞',c.phone],['📍',c.address],['🧾',c.gst],['🎫',c.plan],['📅',c.expiry&&fd(c.expiry)]].filter(a=>a[1]).map(a=>`<div>${a[0]} ${esc(a[1])}</div>`).join('')}<p class=mu style="font-size:14px">${t('chg')}</p><button onclick=sbmContact()>${t('renew')}</button></div>`+(NT.length?`<div class=card><h4>📢 ${t('oldMsg')}</h4>${NT.map(z=>`<p style="white-space:pre-wrap"><b>${esc(z.title)}</b><br>${esc(z.message)}</p>`).join('')}</div>`:'')};
 qa=function(d){const show=()=>{tab='entry';EDIT='';r();scrollTo(0,0)};setMode(d);
  if(CART.length&&!isRO())ask(`<h3>🛒 ${CART.length} ${t('item')}: ${t('unsavedQ')}</h3>`,()=>{CART=[];show()},t(d=='P'?'newS':'newC'),t('keepC'),'g1').querySelector('[data-k=n]').addEventListener('click',show);else show()};
 Object.assign(TR,{unsavedQ:['ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ','not saved yet','अभी सेव नहीं'],newC:['🆕 ಹೊಸ ಗ್ರಾಹಕ','🆕 New customer','🆕 नया ग्राहक'],keepC:['ಹಳೆಯ ಬಿಲ್ ಮುಂದುವರಿಸಿ','Continue old bill','पुराना बिल जारी']});
 let ADV=0;const r0=r;
-let lastTab='';r=function(){const y=scrollY,key=tab+(tab=='entry'?MODE:''),same=lastTab==key;if(tab=='entry'&&EDIT&&byId(EDIT))setMode(byId(EDIT).dir);lastTab=key;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry'){onlyMode();folds()}
+let lastTab='';r=function(){setTimeout(()=>document.querySelectorAll('#m input[type=date]').forEach(i=>i.max=today()));const y=scrollY,key=tab+(tab=='entry'?MODE:''),same=lastTab==key;if(tab=='entry'&&EDIT&&byId(EDIT))setMode(byId(EDIT).dir);lastTab=key;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry'){onlyMode();folds()}
   if(tab=='entry'){const a=$('#nav').children;a[2].classList.toggle('on',MODE=='S');a[3].classList.toggle('on',MODE=='P')}
   const c=lic();if(!$('#hd').textContent)$('#hd').textContent=[c.phone,c.address].filter(Boolean).join(' · ');document.body.classList.toggle('ro',ro);
  if(tab=='entry'&&$('#it')){const hide=ADV||EDIT;['br','un','idv','idt','dsv','dst'].forEach(i=>{const e=$('#'+i);if(e){const w=e.closest('label');(i=='br'||i=='un'?w.parentElement:w).classList.toggle('adv',!hide)}});
