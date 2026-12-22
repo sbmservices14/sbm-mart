@@ -34,16 +34,18 @@
 4. Function ಆಯ್ಕೆಯಲ್ಲಿ `setup` → **Run** → ಬರುವ ಅನುಮತಿ (Drive, Sheets, **external service ಗೆ ಸಂಪರ್ಕ**) **Allow** ಮಾಡಿ. (ಹೊಸ ಅನುಮತಿ ಬರುತ್ತದೆ — ಇದನ್ನು ಕೊಡದಿದ್ದರೆ Google ಲಾಗಿನ್ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.)
 5. **Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy.** (URL ಬದಲಾಗುವುದಿಲ್ಲ.)
    - Execute as: **Me**, Who has access: **Anyone**.
-6. ಬ್ರೌಸರ್‌ನಲ್ಲಿ `ನಿಮ್ಮ /exec URL?action=ping` ತೆರೆಯಿರಿ → `"version":"3.0"` ಮತ್ತು `"googleReady":true` ಕಾಣಬೇಕು.
+6. ಬ್ರೌಸರ್‌ನಲ್ಲಿ `ನಿಮ್ಮ /exec URL?action=ping` ತೆರೆಯಿರಿ → `"version":"3.2"` ಮತ್ತು `"googleReady":true` ಕಾಣಬೇಕು.
+
+Admin Google ಲಾಗಿನ್: Script Property `ADMIN_EMAIL` ನಲ್ಲಿರುವ ಇಮೇಲ್ (ಇಲ್ಲದಿದ್ದರೆ sbmservices14@gmail.com) "Continue with Google" ಒತ್ತಿದರೆ ನೇರವಾಗಿ Admin Panel ತೆರೆಯುತ್ತದೆ.
 
 ## ಹಂತ 3 — index.html ಮತ್ತು GitHub
-1. `index.html` ನ ಆರಂಭದಲ್ಲಿರುವ `SBM_LICENSE_API` — ಇದು ಹಂತ 2 ರ **ಅದೇ** /exec URL ಆಗಿರಬೇಕು. (ZIP ನ `URL.gs` ನಲ್ಲಿರುವ URL ಬೇರೆ ಇದೆ — ನಿಜವಾಗಿ ಬಳಸುತ್ತಿರುವ deployment ಯದನ್ನೇ ಹಾಕಿ.)
+1. `index.html` ನ ಆರಂಭದಲ್ಲಿರುವ `SBM_LICENSE_API` — ಇದು ಹಂತ 2 ರ **ಅದೇ** /exec URL ಆಗಿರಬೇಕು.
 2. `SBM_SUPPORT_PHONE` — ಗ್ರಾಹಕರಿಗೆ ತೋರಿಸುವ ನಿಮ್ಮ WhatsApp ನಂಬರ್ (10 ಅಂಕೆ) ಸರಿಯೇ ಎಂದು ನೋಡಿ.
 3. ZIP ನ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು GitHub repository ಗೆ upload (ಹಳೆಯವನ್ನು replace). 1–2 ನಿಮಿಷ ಕಾಯಿರಿ.
 4. ಹಳೆಯ ಆವೃತ್ತಿ ತೋರಿದರೆ: ಬ್ರೌಸರ್ Ctrl+Shift+R, ಅಥವಾ ಫೋನ್‌ನಲ್ಲಿ site data clear ಮಾಡಿ.
 
 ## ಹಂತ 4 — ಪರೀಕ್ಷೆ (ನಿಜವಾದ ಗ್ರಾಹಕರಿಗೆ ಕೊಡುವ ಮೊದಲು)
-- [ ] ಲಾಗಿನ್ ಪರದೆಯ "🔌 ಸರ್ವರ್ ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಿ" → "ಹೊಸ ಕೋಡ್ v3.0" ಬರಬೇಕು.
+- [ ] ಲಾಗಿನ್ ಪರದೆಯ "🔌 ಸರ್ವರ್ ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಿ" → "ಹೊಸ ಕೋಡ್ v3.2" ಬರಬೇಕು.
 - [ ] "Continue with Google" ಬಟನ್ ಕಾಣುತ್ತದೆ → ಒತ್ತಿ ಬೇರೆ Gmail ಆರಿಸಿ → ಅಂಗಡಿ ಹೆಸರು + ಮೊಬೈಲ್ → **ಉಚಿತ ಟ್ರಯಲ್ ಆರಂಭಿಸಿ** → ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ.
 - [ ] ಕೆಲವು ಎಂಟ್ರಿ ಹಾಕಿ → Settings → "Google ಗೆ ಲಾಗಿನ್ ಆಗಿ ಸಿಂಕ್ ಆರಂಭಿಸಿ" → ಅನುಮತಿ ಕೊಡಿ → Drive ನ `SBMDAS` ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಫೈಲ್ ಕಾಣುತ್ತದೆ.
 - [ ] ಇನ್ನೊಂದು ಫೋನ್/PC ಯಲ್ಲಿ ಅದೇ Gmail ಲಾಗಿನ್ → "ಅನುಮತಿ ಬೇಕು" ಸಂದೇಶ ಬರುತ್ತದೆ (device ಮಿತಿ 1). Admin ನಲ್ಲಿ "Device ಮಿತಿ" 2 ಮಾಡಿ → ಮತ್ತೆ ಲಾಗಿನ್ → ಡೇಟಾ ತಾನಾಗಿ ಬರುತ್ತದೆ.

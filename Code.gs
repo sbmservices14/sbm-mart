@@ -2,7 +2,7 @@
  * Deploy as Web app: Execute as Me; access Anyone. Keep the spreadsheet/Drive private.
  * Set Script Properties ADMIN_USER and ADMIN_PASS before deployment. Never commit credentials.
  */
-const CFG={SHEET:'SBM_Licenses',DATA_FOLDER:'SBM_Tenant_Data',VERSION:'3.1',TZ:'Asia/Kolkata'};
+const CFG={SHEET:'SBM_Licenses',DATA_FOLDER:'SBM_Tenant_Data',VERSION:'3.2',TZ:'Asia/Kolkata'};
 let _book=null,_ADMIN_OK=false;
 function ymd_(d){if(!d)return '';if(Object.prototype.toString.call(d)==='[object Date]')return isNaN(d.getTime())?'':Utilities.formatDate(d,CFG.TZ,'yyyy-MM-dd');return String(d).slice(0,10)}
 function expEnd_(x){return new Date(ymd_(x)+'T23:59:59+05:30')}
@@ -26,12 +26,8 @@ function route_(a,p,body){
   if(a===''||a==='ping'){const st=settings_();return {ok:true,service:'SBM License Server',version:CFG.VERSION,time:new Date().toISOString(),clientId:googleClientId_(),googleReady:!!googleClientId_(),trialDays:trialDays_(st)}}
   if(a==='googleLogin')return googleLogin_(p);
   if(a==='adminShopData')return adminShopData_(p);
-  if(a==='register')return register_(p);
   if(a==='updateProfile')return updateProfile_(p);
-  if(a==='renewalQuote')return renewalQuote_(p);
-  if(a==='requestManualPayment')return requestManualPayment_(p);
   if(a==='verify')return verify_(p);
-  if(a==='activate')return activate_(p);
   if(a==='sync'){const lk=LockService.getScriptLock();lk.waitLock(20000);try{return sync_(p)}finally{lk.releaseLock()}}
   if(a==='pull')return pull_(p);
   if(a==='adminLogin')return adminLogin_(p);
@@ -58,7 +54,7 @@ function book_(){if(_book)return _book;const pr=PropertiesService.getScriptPrope
 function setup(){book_();sheet_();settingsSheet_();paymentSheet_();DriveApp.getRootFolder();(function(){const pr=PropertiesService.getScriptProperties();if(!pr.getProperty('ADMIN_USER')||!(pr.getProperty('ADMIN_PASS')||pr.getProperty('ADMIN_PIN')))throw new Error('Script Properties ನಲ್ಲಿ ADMIN_USER ಮತ್ತು ADMIN_PASS ಸೆಟ್ ಮಾಡಿ, ನಂತರ setup ಮತ್ತೆ Run ಮಾಡಿ')})();try{UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=setup-check',{muteHttpExceptions:true})}catch(e){}
 if(!googleClientId_())Logger.log('WARNING: GOOGLE_CLIENT_ID is not set in Script Properties — customer Google login will not work until you add it.');
 Logger.log('SETUP OK — sheet: '+book_().getUrl())}
-function sheet_(){let b=book_(),s=b.getSheetByName(CFG.SHEET);if(!s){s=b.insertSheet(CFG.SHEET);s.appendRow(['Shop ID','Shop Name','Owner Login','Phone','License Key','Plan','Status','Start Date','Expiry Date','Device Limit','Device IDs','Last Seen','Notes','Address'])}if(s.getLastColumn()<16)s.getRange(1,16).setValue('Owner Name');if(s.getLastColumn()<15){s.getRange(1,14).setValue('Address');s.getRange(1,15).setValue('GSTIN')}return s}
+function sheet_(){let b=book_(),s=b.getSheetByName(CFG.SHEET);if(!s){s=b.insertSheet(CFG.SHEET);s.appendRow(['Shop ID','Shop Name','Owner Login','Phone','License Key','Plan','Status','Start Date','Expiry Date','Device Limit','Device IDs','Last Seen','Notes','Address'])}if(s.getLastColumn()<16)s.getRange(1,14,1,3).setValues([['Address','GSTIN','Owner Name']]);return s}
 function rowObj_(r){return {shopId:r[0],shopName:r[1],owner:r[2],phone:r[3],key:r[4],plan:r[5],status:r[6],start:ymd_(r[7]),expiry:ymd_(r[8]),limit:Number(r[9]||1),devices:r[10]?String(r[10]).split(',').filter(Boolean):[],lastSeen:r[11],notes:r[12],address:r[13],gst:r[14],person:r[15]}}
 function rows_(){let s=sheet_(),v=s.getDataRange().getValues();return v.slice(1).map((r,i)=>({row:i+2,data:rowObj_(r)}))}
 function register_(p){let name=String(p.shopName||'').trim(),owner=String(p.owner||'').trim().toLowerCase(),phone=String(p.phone||'').replace(/\D/g,'').slice(-10),address=String(p.address||'').trim().slice(0,200);if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(owner)||phone.length!==10||address.length<5)throw new Error('Shop name, email, 10-digit mobile and address are mandatory');let lock=LockService.getScriptLock();lock.waitLock(10000);try{let all=rows_();if((owner&&all.some(x=>String(x.data.owner||'').toLowerCase()===owner))||(phone&&all.some(x=>String(x.data.phone||'').replace(/\D/g,'')===phone)))return {ok:false,status:'IDENTITY_EXISTS',message:'ಈ owner/mobile ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಲಾಗಿದೆ. ಹೊಸ Shop ID ಬೇಕಿದ್ದರೆ Admin ಮೂಲಕ ಪ್ರತ್ಯೇಕ ಅಂಗಡಿ ಸೇರಿಸಿ.'};let id=Utilities.getUuid();sheet_().appendRow([id,name,owner,phone,'','LIFETIME','PENDING','','',1,'','', 'Separate shop license; awaiting admin approval',address]);return {ok:true,status:'PENDING',shopId:id,message:'Registration submitted. Admin approval is required.'}}finally{lock.releaseLock()}}
@@ -80,11 +76,10 @@ function verify_(p,lockAlreadyHeld){
     return {ok:!old,status:old?'EXPIRED':'ACTIVE',readOnly:old,person:x.person,shopId:x.shopId,shopName:x.shopName,owner:x.owner,phone:x.phone,address:x.address,gst:x.gst,plan:x.plan,expiry:x.expiry,deviceLimit:x.limit,devices:dev,serverTime:now.toISOString()};
   }finally{if(lk)lk.releaseLock()}
 }
-function activate_(p){let key=normKey_(p.key),device=String(p.device||'');let f=find_(key);if(!f)return {ok:false,status:'INVALID'};let x=f.data;if(x.status!=='ACTIVE')return {ok:false,status:x.status};return verify_({key,device})}
 function sync_(p){let v=verify_({key:p.key,device:p.device},true);if(!v.ok)throw new Error('License '+v.status);let data=p.data;if(!Array.isArray(data))throw new Error('Invalid data');let folderId=PropertiesService.getScriptProperties().getProperty('SBM_DATA_FOLDER');if(!folderId){let folder=DriveApp.createFolder(CFG.DATA_FOLDER);folderId=folder.getId();PropertiesService.getScriptProperties().setProperty('SBM_DATA_FOLDER',folderId)}let folder=DriveApp.getFolderById(folderId),name='tenant_'+v.shopId+'.json',it=folder.getFilesByName(name),file=it.hasNext()?it.next():folder.createFile(name,'{}',MimeType.PLAIN_TEXT),old={data:[]};try{old=JSON.parse(file.getBlob().getDataAsString())}catch(_){}let m={};(old.data||[]).forEach(x=>{if(x&&x.id)m[x.id]=x});data.forEach(x=>{if(x&&x.id&&(!m[x.id]||Number(x.u||0)>=Number(m[x.id].u||0)))m[x.id]=x});let merged=Object.values(m);file.setContent(JSON.stringify({shopId:v.shopId,shopName:v.shopName,updated:new Date().toISOString(),data:merged}));return {ok:true,shopId:v.shopId,saved:data.length,total:merged.length}}
 function pull_(p){let v=verify_({key:p.key,device:p.device});if(!v.ok&&!v.readOnly)return v;let folderId=PropertiesService.getScriptProperties().getProperty('SBM_DATA_FOLDER');if(!folderId)return {ok:true,data:[]};let it=DriveApp.getFolderById(folderId).getFilesByName('tenant_'+v.shopId+'.json');if(!it.hasNext())return {ok:true,data:[]};let j=JSON.parse(it.next().getBlob().getDataAsString());return {ok:true,shopId:v.shopId,data:j.data||[]}}
 function adminLogin_(p){
-  const pr=PropertiesService.getScriptProperties(),u=pr.getProperty('ADMIN_USER'),pw=pr.getProperty('ADMIN_PASS')||pr.getProperty('ADMIN_PIN');
+  const pr=PropertiesService.getScriptProperties(),u=String(pr.getProperty('ADMIN_USER')||'').trim(),pw=pr.getProperty('ADMIN_PASS')||pr.getProperty('ADMIN_PIN');
   if(!u||!pw)throw new Error('Admin not configured: set ADMIN_USER and ADMIN_PASS in Script Properties');
   const c=CacheService.getScriptCache(),n=Number(c.get('adm_fail')||0),typed=String(p.adminUser||'').trim(),userOk=typed===u||typed.toLowerCase()===adminEmail_();
   if(userOk&&n>=5)throw new Error('Admin locked for 15 minutes (too many wrong passwords).');
@@ -160,9 +155,6 @@ const SBM_BILLING={SETTINGS:'SBM_Settings',PAYMENTS:'SBM_Payment_Requests'};
 function settingsSheet_(){let b=book_(),s=b.getSheetByName(SBM_BILLING.SETTINGS);if(!s){s=b.insertSheet(SBM_BILLING.SETTINGS);s.appendRow(['Key','Value']);[['dailyRate',2],['currency','INR'],['firstYearFree',true],['graceDays',0],['unpaidPolicy','LOCK'],['billingBasis','SHOP'],['monthlyDays',30],['yearlyDays',365],['allowManualPayment',true],['autoPayEnabled',false]].forEach(x=>s.appendRow(x))}return s}
 function settings_(){let s=settingsSheet_(),v=s.getDataRange().getValues(),o={};v.slice(1).forEach(r=>{if(r[0])o[String(r[0])]=r[1]});return o}
 function paymentSheet_(){let b=book_(),s=b.getSheetByName(SBM_BILLING.PAYMENTS);if(!s){s=b.insertSheet(SBM_BILLING.PAYMENTS);s.appendRow(['Request ID','Shop ID','Shop Name','Plan','Days','Amount INR','Method','Reference','Proof URL','Status','Created At','Reviewed At','Admin Note'])}return s}
-function shopByKey_(key){let f=find_(key);if(!f)throw new Error('Invalid license key');return f}
-function renewalQuote_(p){let f=shopByKey_(String(p.key||'')),x=f.data;if(x.status!=='ACTIVE')return {ok:false,status:x.status};let st=settings_(),plan=String(p.plan||'YEARLY').toUpperCase();if(!['MONTHLY','YEARLY'].includes(plan))throw new Error('Plan must be MONTHLY or YEARLY');let days=plan==='MONTHLY'?Number(st.monthlyDays||30):Number(st.yearlyDays||365),rate=Number(st.dailyRate||0),amount=Math.round(rate*days*100)/100;return {ok:true,shopId:x.shopId,shopName:x.shopName,plan,days,dailyRate:rate,billingBasis:'SHOP',amount,currency:'INR',expiry:x.expiry||null}}
-function requestManualPayment_(p){let q=renewalQuote_({key:p.key,plan:p.plan});if(!q.ok)return q;let st=settings_();if(String(st.allowManualPayment)!=='true')throw new Error('Manual payment is disabled');let method=String(p.method||'UPI').toUpperCase();if(!['UPI','CASH','BANK'].includes(method))throw new Error('Invalid payment method');let ref=String(p.reference||'').trim().slice(0,200),proof=String(p.proofUrl||'').trim();if(proof&&(!/^https:\/\//i.test(proof)||proof.length>2000))throw new Error('Proof URL must be a valid HTTPS URL');if(!ref&&!proof)throw new Error('Payment reference or proof URL is required');let id='PAY-'+Utilities.getUuid().replace(/-/g,'').slice(0,12).toUpperCase();paymentSheet_().appendRow([id,q.shopId,q.shopName,q.plan,q.days,q.amount,method,ref,proof,'PENDING',new Date(),'','']);return {ok:true,status:'PENDING',requestId:id,amount:q.amount,currency:'INR',message:'Payment approval is pending. License will renew only after admin approval.'}}
 function adminSettings_(p){admin_(p);return {ok:true,settings:settings_()}}
 function adminSaveSettings_(p){
   admin_(p);const incoming=(p.settings&&typeof p.settings==='object')?p.settings:p;
@@ -203,6 +195,7 @@ function googleVerify_(idToken){
 }
 function googleLogin_(p){
   const g=googleVerify_(p.idToken),device=String(p.device||'').trim();
+  if(g.email===adminEmail_())return {...adminSession_(),admin:true};
   if(!device||device.length>200)return {ok:false,status:'INVALID'};
   const lk=LockService.getScriptLock();lk.waitLock(25000);
   try{
