@@ -69,9 +69,9 @@ function verify_(p,lockAlreadyHeld){
     const key=normKey_(p.key),device=String(p.device||'').trim();
     if(!key||!device||device.length>200)return {ok:false,status:'INVALID'};
     const f=find_(key);if(!f)return {ok:false,status:'INVALID'};
-    const x=f.data;if(x.status!=='ACTIVE')return {ok:false,status:x.status};
+    const x=f.data;if(x.status!=='ACTIVE'&&x.status!=='EXPIRED')return {ok:false,status:x.status};
     const now=new Date(),exp=expEnd_(x.expiry);
-    const old=!!x.expiry&&(!isFinite(exp.getTime())||now>exp);
+    const old=x.status==='EXPIRED'||!!x.expiry&&(!isFinite(exp.getTime())||now>exp);
     const dev=x.devices;
     if(!dev.includes(device)){if(dev.length>=x.limit)return {ok:false,status:'DEVICE_LIMIT',limit:x.limit};dev.push(device);sheet_().getRange(f.row,11).setValue(dev.join(','));}
     sheet_().getRange(f.row,12).setValue(now);
