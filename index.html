@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f5132"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a86"><link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>SBM Services</title>
@@ -83,6 +83,28 @@ tr.clk{cursor:pointer}
 @media(max-height:480px) and (orientation:landscape){nav a span{display:inline;font-size:15px;margin-right:4px}.toast{bottom:60px}}
 img,svg,canvas{max-width:100%}
 .mod{z-index:200000!important}.toast{z-index:200001!important}.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0 0}.qa button{margin:0;padding:15px 8px;font-size:15px;border-radius:14px;background:linear-gradient(120deg,#0f5132,#198754)}.stk{position:sticky;bottom:64px;z-index:5;background:var(--cd);border-top:1px solid var(--bd);padding:8px 0;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.stk button{margin:0;flex:1;min-width:130px;padding:13px 10px;font-size:15px}@media(min-width:820px){.stk{bottom:0}}@media(max-width:640px){button{min-height:44px}#svb{width:100%;font-size:17px}#swa,#ssh{flex:1;font-size:16px}}
+.sh{display:none}body{font-size:17px}nav a{font-size:14px}nav a span{font-size:28px}
+.today{background:var(--cd);border:2px solid var(--c2);border-radius:18px;text-align:center;padding:12px;margin:10px 0}.today b{display:block;font-size:38px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.tiles .tile{margin:0;min-height:120px;border-radius:22px;font-size:20px;font-weight:700;color:#fff}.tile span{display:block;font-size:50px;line-height:1.25}
+.adv{display:none!important}.lockbar{background:var(--red2);color:var(--red);border:2px solid var(--red);border-radius:14px;padding:12px;margin-bottom:10px;text-align:center}.lockbar b{display:block}
+body.ro [onclick^="EDIT="],body.ro [onclick^="PEDIT="],body.ro [onclick^="delR"],body.ro [onclick^="mkParty"],body.ro [onclick^="addShop"]{display:none!important}
+/* v9: metro-style look and touch */
+:root{--c:#5b2a86;--c2:#7b3fb5;--c3:#f1e8fa;--bg:#f5f3f8}
+@media(prefers-color-scheme:dark){:root{--c3:#2b1f3a;--c2:#9b63d6;--bg:#121016;--cd:#1c1924;--bd:#322c3d}}
+a,button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,nav a{transition:transform .08s,filter .08s;user-select:none}
+button:active,nav a:active,.tile:active{transform:scale(.93);filter:brightness(.88)}
+button{min-height:48px;border-radius:14px}button.s{min-height:40px}
+input,select{min-height:50px;border-radius:14px;font-size:18px}
+header{background:linear-gradient(120deg,var(--c),var(--c2));border-radius:0 0 24px 24px;padding-bottom:16px}
+.card{border-radius:22px;border:0;box-shadow:0 4px 18px #3a1c5a14}
+.today{background:linear-gradient(120deg,#5b2a86,#8a4cc7);color:#fff;border:0;box-shadow:0 8px 22px #5b2a8640;border-radius:24px;padding:18px}
+.tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles .tile{background:var(--cd)!important;color:var(--t);min-height:112px;padding:10px 4px;font-size:16px;box-shadow:0 4px 16px #3a1c5a1a}
+.tile span{width:62px;height:62px;line-height:62px;margin:0 auto 6px;border-radius:50%;font-size:34px;background:var(--c3)}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:819px){body{padding-bottom:96px}nav{border-radius:24px 24px 0 0;overflow:visible}nav a{overflow:visible;padding:8px 0}
+nav a:nth-child(3) span{width:62px;height:62px;line-height:62px;margin:-32px auto 0;border-radius:50%;background:var(--c2);border:4px solid var(--cd);box-shadow:0 6px 16px #5b2a8660}}
 </style></head><body>
 <header><div class=lg><div><b id=hn></b><small id=hd></small></div></div>
 <button onclick="sbmShareApp()" title="Share app" aria-label="Share app" style="background:#fff;color:#0f5132;border:0;border-radius:8px;padding:7px 11px;font-weight:700">📤</button>
@@ -213,7 +235,7 @@ function showNotices(){let seen=noticeSeen(),n=NT.find(z=>!seen.includes(z.id));
  d.querySelector('[data-k=y]').onclick=()=>{let q=noticeSeen();q.push(n.id);localStorage.noticeSeen=JSON.stringify(q.slice(-100));d.remove();setTimeout(showNotices,200)}}
 async function pullNotices(){let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(!c||!c.key||!navigator.onLine||!/^https:\/\//.test(SBM_LICENSE_API))return;
  try{let x=await sbmCall({action:'notices',key:c.key});if(!(x&&x.ok))return;NT=x.notices||[];let ch=0;
-  if(x.shop){let c2={...c,...x.shop};if(JSON.stringify(c2)!==JSON.stringify(c)){localStorage.sbmLicense=JSON.stringify(c2);ch=1;let ls=L('shop')[0];if(ls&&x.shop.shopName&&ls.name!==x.shop.shopName){ls.name=x.shop.shopName;put(ls)}}}
+  if(x.shop){let c2={...c,...x.shop};if(!sbmRO({key:c.key,expiry:x.shop.expiry}))delete c2.readOnly;if(JSON.stringify(c2)!==JSON.stringify(c)){localStorage.sbmLicense=JSON.stringify(c2);ch=1;let ls=L('shop')[0];if(ls&&x.shop.shopName&&ls.name!==x.shop.shopName){ls.name=x.shop.shopName;put(ls)}}}
   showNotices();if((ch||NT.length)&&tab=='dash'&&!document.querySelector('.mod'))r();else if(ch)fillHead()}catch(e){}}
 const noticeH=()=>NT.length?`<div class=card style="border-color:var(--c2)"><h4>📢 ${sbmT('msgsT')}</h4>${NT.slice(0,3).map(z=>`<div class=li style="display:block"><b>${esc(z.title)}</b> <small class=mu>${esc(String(z.date||'').slice(0,10))}</small><br><span style="white-space:pre-wrap;font-size:13.5px">${esc(z.message)}</span></div>`).join('')}</div>`:'';
 function sbmAdminUI(cred){sessionStorage.sbmAdmin=JSON.stringify(cred);return new Promise(()=>{const d=document.getElementById('sbm-admin')||document.createElement('div');d.id='sbm-admin';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f2f5f3;color:#17211c;overflow:auto;padding:12px;font:14px system-ui';document.body.append(d);let S=[],P=[],F='',O={},N='',FL='';
@@ -320,14 +342,14 @@ function sbmJsonp(params){return sbmCall(params)}
 function sbmStatusText(s){return SBT[s]?sbmT(s):sbmT('lic')+s}
 function sbmExpOk(c){if(!c||!c.key)return false;if(c.verifiedAt&&Date.now()-c.verifiedAt>SBM_OFFLINE_LEASE_DAYS*864e5)return false;if(!c.expiry)return true;const t=new Date(String(c.expiry).slice(0,10)+'T23:59:59+05:30').getTime();return isFinite(t)&&Date.now()<=t}
 function sbmGateUI(first){return new Promise(resolve=>{let d=document.getElementById('sbm-license-gate');if(d)d.remove();d=document.createElement('div');d.id='sbm-license-gate';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f2f5f3;color:#17211c;display:grid;place-items:center;padding:16px;font:15px system-ui;overflow:auto';document.body.append(d);
-const V={key:'',shop:'',phone:'',addr:''},G={tok:'',email:''};let note=first?sbmStatusText(first):'',tab=location.hash==='#admin'?'a':(localStorage.sbmKeyMode==='1'?'k':'g'),TD=+localStorage.sbmTrialDays||30,busy=false;
+const V={key:'',shop:'',phone:'',addr:'',person:'',gst:''},G={tok:'',email:''};let note=first?sbmStatusText(first):'',tab=location.hash==='#admin'?'a':(localStorage.sbmKeyMode==='1'?'k':'g'),TD=+localStorage.sbmTrialDays||30,busy=false;
 const IN='display:block;width:100%;padding:11px;margin-top:5px;box-sizing:border-box;font-size:16px;border:1px solid #cfd8d2;border-radius:8px',BT='width:100%;padding:12px;border-radius:8px;margin-top:10px;font-size:15px;cursor:pointer;border:0';
 const h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=x=>d.querySelector(x),msg=x=>{note=x;const m=q('#sbm-msg');if(m)m.textContent=x},gv=i=>{const e=q(i);return e?e.value:null};
-const save=()=>{const a=gv('#sbm-shop'),c=gv('#sbm-phone'),k=gv('#sbm-key'),ad=gv('#sbm-addr');if(ad!==null)V.addr=ad;if(a!==null)V.shop=a;if(c!==null)V.phone=c;if(k!==null)V.key=k};
+const save=()=>{const a=gv('#sbm-shop'),c=gv('#sbm-phone'),k=gv('#sbm-key'),ad=gv('#sbm-addr');if(ad!==null)V.addr=ad;const pn=gv('#sbm-person'),gs=gv('#sbm-gst');if(pn!==null)V.person=pn;if(gs!==null)V.gst=gs;if(a!==null)V.shop=a;if(c!==null)V.phone=c;if(k!==null)V.key=k};
 const wa='https://wa.me/91'+String(SBM_SUPPORT_PHONE).replace(/\D/g,'').slice(-10);
 const finish=x=>{localStorage.sbmLicense=JSON.stringify({...x,verifiedAt:Date.now()});localStorage.sbmShopName=x.shopName;localStorage.sbmReg='1';msg(sbmT('okOpen'));d.remove();resolve(x)};
-const goog=async extra=>{const x=await sbmCall({action:'googleLogin',idToken:G.tok,device:sbmDevice(),...extra});if(x.ok&&x.key){finish(x);return}if(x.status==='NEW_USER'){G.email=x.email||'';tab='n';note='';draw();return}msg(x.message||x.error||sbmStatusText(x.status))};
+const goog=async extra=>{const x=await sbmCall({action:'googleLogin',idToken:G.tok,device:sbmDevice(),...extra});if((x.ok||x.readOnly)&&x.key){finish(x);return}if(x.status==='NEW_USER'){G.email=x.email||'';tab='n';note='';draw();return}msg(x.message||x.error||sbmStatusText(x.status))};
 const onCred=async resp=>{if(busy)return;busy=true;try{G.tok=(resp&&resp.credential)||'';msg(sbmT('checking'));await goog({})}catch(e){msg(e.message)}finally{busy=false}};
 const initG=async()=>{const box=q('#sbm-gbtn');if(!box)return;box.textContent=sbmT('loadingG');box.style.color='#66736b';
  let cid=sbmClientId();
@@ -340,11 +362,11 @@ const initG=async()=>{const box=q('#sbm-gbtn');if(!box)return;box.textContent=sb
  box.textContent='';google.accounts.id.renderButton(box,{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',logo_alignment:'left',width:Math.max(220,Math.min(320,d.clientWidth-90)),locale:sbmL()==='kn'?'kn':sbmL()==='hi'?'hi':'en'})};
 const draw=()=>{const l=sbmL();document.documentElement.lang=l;let body;
  if(tab==='g')body=`<p style="color:#66736b;font-size:13.5px;margin:8px 0">${sbmT('gIntro')}</p><div style="background:#e7f3ec;color:#0f5132;border-radius:10px;padding:9px 12px;font-size:13.5px;margin:10px 0">🎁 ${sbmT('trialNote').replace('{n}',TD)}</div><div id="sbm-gbtn" style="display:flex;justify-content:center;align-items:center;min-height:46px;margin:14px 0 6px;font-size:13px"></div><p style="text-align:center;margin:10px 0 0"><a href="#" id="sbm-tokey" style="color:#0a58ca;font-size:13px">${sbmT('useKey')}</a></p>`;
- else if(tab==='n')body=`<b style="color:#0f5132">${sbmT('newTitle')}</b><p style="font-size:13.5px;color:#66736b;margin:6px 0">✉ ${h(G.email)}</p><label style="display:block;margin:10px 0">${sbmT('shop')}<input id="sbm-shop" style="${IN}" autocomplete="organization"></label><label style="display:block;margin:10px 0">${sbmT('phone')}<input id="sbm-phone" type="tel" inputmode="numeric" maxlength="14" style="${IN}" placeholder="${sbmT('phPh')}" autocomplete="tel"></label><label style="display:block;margin:10px 0">${sbmT('addrL')}<textarea id="sbm-addr" style="${IN};height:72px;font-family:inherit"></textarea></label><button id="sbm-go" style="${BT};background:#198754;color:#fff">${sbmT('startTrial')}</button><p style="text-align:center;margin:10px 0 0"><a href="#" id="sbm-togl" style="color:#0a58ca;font-size:13px">${sbmT('useGoogle')}</a></p>`;
+ else if(tab==='n')body=`<b style="color:#0f5132">${sbmT('newTitle')}</b><p style="font-size:13.5px;color:#66736b;margin:6px 0">✉ ${h(G.email)}</p><label style="display:block;margin:10px 0">👤 ${sbmT('ownerN')}<input id="sbm-person" style="${IN}" autocomplete="name"></label><label style="display:block;margin:10px 0">${sbmT('shop')}<input id="sbm-shop" style="${IN}" autocomplete="organization"></label><label style="display:block;margin:10px 0">${sbmT('phone')}<input id="sbm-phone" type="tel" inputmode="numeric" maxlength="14" style="${IN}" placeholder="${sbmT('phPh')}" autocomplete="tel"></label><label style="display:block;margin:10px 0">${sbmT('addrL')}<textarea id="sbm-addr" style="${IN};height:72px;font-family:inherit"></textarea></label><label style="display:block;margin:10px 0">${sbmT('gstO')}<input id="sbm-gst" maxlength="20" style="${IN}"></label><button id="sbm-go" style="${BT};background:#198754;color:#fff">${sbmT('startTrial')}</button><p style="text-align:center;margin:10px 0 0"><a href="#" id="sbm-togl" style="color:#0a58ca;font-size:13px">${sbmT('useGoogle')}</a></p>`;
  else if(tab==='k')body=`<b style="color:#0f5132">${sbmT('s2')}</b><label style="display:block;margin:10px 0">${sbmT('key')}<input id="sbm-key" style="${IN}" placeholder="SBM-..." autocapitalize="characters" autocomplete="off"></label><p style="color:#66736b;font-size:12px;margin:0">${sbmT('loginHelp')}</p><button id="sbm-go" style="${BT};background:#0f5132;color:#fff">${sbmT('act')}</button><p style="text-align:center;margin:10px 0 0"><a href="#" id="sbm-togl" style="color:#0a58ca;font-size:13px">${sbmT('useGoogle')}</a></p>`;
  else body=`<label style="display:block;margin:10px 0">${sbmT('adUser')}<input id="sbm-au" autocomplete="off" autocapitalize="off" style="${IN}"></label><label style="display:block;margin:10px 0">${sbmT('adPass')}<input id="sbm-pin" type="password" autocomplete="off" style="${IN}"></label><button id="sbm-go" style="${BT};background:#0f5132;color:#fff">${sbmT('act')}</button>`;
  d.innerHTML=`<section style="background:#fff;border:1px solid #dce5df;border-radius:16px;padding:22px;max-width:460px;width:100%;box-shadow:0 8px 30px #0002;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;color:#0f5132;font-size:19px">${tab==='a'?'🛡 '+sbmT('adPanel'):sbmT('title')}</h2><select id="sbm-lang" style="padding:6px;font-size:14px"><option value="kn" ${l=='kn'?'selected':''}>ಕನ್ನಡ</option><option value="en" ${l=='en'?'selected':''}>English</option><option value="hi" ${l=='hi'?'selected':''}>हिंदी</option></select></div>${body}<p id="sbm-msg" style="font-size:13px;color:#9b2525;min-height:18px;white-space:pre-wrap;word-break:break-word;margin:10px 0 4px"></p><div style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;border-top:1px solid #eef2ef;padding-top:8px"><a href="#" id="sbm-test" style="color:#0f5132;font-size:12.5px">${sbmT('test')}</a>${tab==='a'?`<a href="#" id="sbm-cul" style="color:#0f5132;font-size:12.5px">${sbmT('custLink')}</a>`:`<a href="${wa}?text=${encodeURIComponent(sbmT('waHelp'))}" target="_blank" rel="noopener" style="color:#0f5132;font-size:12.5px">${sbmT('contactAdmin')}</a><a href="#" id="sbm-adl" style="color:#66736b;font-size:12px">${sbmT('adminLink')}</a>`}</div><small style="color:#99a39d;font-size:11px">Device ID: ${h(sbmDevice().slice(0,12))}…</small></section>`;
- const sv=(i,v)=>{const e=q(i);if(e)e.value=v};sv('#sbm-shop',V.shop);sv('#sbm-phone',V.phone);sv('#sbm-key',V.key);sv('#sbm-addr',V.addr);q('#sbm-msg').textContent=note;
+ const sv=(i,v)=>{const e=q(i);if(e)e.value=v};sv('#sbm-shop',V.shop);sv('#sbm-phone',V.phone);sv('#sbm-key',V.key);sv('#sbm-addr',V.addr);sv('#sbm-person',V.person);sv('#sbm-gst',V.gst);q('#sbm-msg').textContent=note;
  const lk=(i,f)=>{const e=q(i);if(e)e.onclick=ev=>{ev.preventDefault();f()}};
  q('#sbm-lang').onchange=e=>{save();localStorage.lang=e.target.value;try{LANG=e.target.value;LI={kn:0,en:1,hi:2}[LANG]}catch(_){}note=first?sbmStatusText(first):'';draw()};
  lk('#sbm-test',async()=>{try{msg(sbmT('testing'));const x=await sbmCall({action:'ping'});if(x&&x.ok){if(x.clientId)localStorage.sbmClientId=x.clientId;msg(String(x.version||'').charAt(0)>='3'?sbmT('testNew').replace('{v}',x.version):sbmT('testOld').replace('{v}',x.version||'?'))}else msg(sbmT('testBad'))}catch(e){msg(e.message)}});
@@ -353,13 +375,13 @@ const draw=()=>{const l=sbmL();document.documentElement.lang=l;let body;
  lk('#sbm-adl',()=>{save();tab='a';note='';draw()});
  lk('#sbm-cul',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}tab=localStorage.sbmKeyMode==='1'?'k':'g';note='';draw()});
  const go=q('#sbm-go');
- if(tab==='n'&&go)go.onclick=async()=>{if(busy)return;save();const ph=V.phone.replace(/\D/g,'').slice(-10);if(!V.shop.trim()||ph.length!==10||V.addr.trim().length<5){msg(sbmT('needShopPh'));return}busy=true;go.disabled=true;try{msg(sbmT('checking'));await goog({shopName:V.shop.trim(),phone:ph,address:V.addr.trim()})}catch(e){msg(e.message)}finally{busy=false;if(go.isConnected)go.disabled=false}};
- if(tab==='k'&&go)go.onclick=async()=>{if(busy)return;try{save();const key=V.key.trim().toUpperCase().replace(/\s+/g,'');if(!key){msg(sbmT('needKey'));return}busy=true;go.disabled=true;msg(sbmT('checking'));const x=await sbmCall({action:'verify',key,device:sbmDevice()});if(!x.ok){msg(sbmStatusText(x.status));return}finish({...x,key})}catch(e){msg(e.message)}finally{busy=false;if(go.isConnected)go.disabled=false}};
+ if(tab==='n'&&go)go.onclick=async()=>{if(busy)return;save();const ph=V.phone.replace(/\D/g,'').slice(-10);if(!V.person.trim()||!V.shop.trim()||ph.length!==10||V.addr.trim().length<5){msg(sbmT('needShopPh'));return}busy=true;go.disabled=true;try{msg(sbmT('checking'));await goog({shopName:V.shop.trim(),phone:ph,address:V.addr.trim(),person:V.person.trim(),gst:V.gst.trim()})}catch(e){msg(e.message)}finally{busy=false;if(go.isConnected)go.disabled=false}};
+ if(tab==='k'&&go)go.onclick=async()=>{if(busy)return;try{save();const key=V.key.trim().toUpperCase().replace(/\s+/g,'');if(!key){msg(sbmT('needKey'));return}busy=true;go.disabled=true;msg(sbmT('checking'));const x=await sbmCall({action:'verify',key,device:sbmDevice()});if(!x.ok&&!x.readOnly){msg(sbmStatusText(x.status));return}finish({...x,key})}catch(e){msg(e.message)}finally{busy=false;if(go.isConnected)go.disabled=false}};
  if(tab==='a'&&go)go.onclick=async()=>{if(busy)return;try{const u=q('#sbm-au').value.trim(),pw=q('#sbm-pin').value;if(!u||!pw)return;busy=true;go.disabled=true;msg(sbmT('checking'));const r=await sbmCall({action:'adminLogin',adminUser:u,adminPass:pw});if(!r.ok||!r.token){msg(r.error||r.status||'Login failed');return}d.remove();sbmAdminUI({token:r.token})}catch(e){msg(e.message)}finally{busy=false;if(go.isConnected)go.disabled=false}};
  d.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){const b=q('#sbm-go');if(b)b.click()}};
  if(tab==='g')initG()};
 draw()})}
-async function sbmLicenseBoot(){if(sessionStorage.sbmAdmin){try{return sbmAdminUI(JSON.parse(sessionStorage.sbmAdmin))}catch(_){sessionStorage.removeItem('sbmAdmin')}}if(location.hash==='#admin')return sbmGateUI();let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(sbmExpOk(c)){if(navigator.onLine)sbmJsonp({action:'verify',key:c.key,device:sbmDevice()}).then(v=>{if(v.ok){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()})}else if(['INVALID','SUSPENDED','EXPIRED','PENDING','DEVICE_LIMIT'].includes(v.status)){localStorage.removeItem('sbmLicense');sbmGateUI(v.status).then(()=>location.reload())}}).catch(()=>{});return c}if(navigator.onLine&&c&&c.key){try{let v=await sbmJsonp({action:'verify',key:c.key,device:sbmDevice()});if(v.ok){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()});localStorage.sbmShopName=v.shopName;return v}localStorage.removeItem('sbmLicense');return sbmGateUI(v.status)}catch(e){}}return sbmGateUI()}
+async function sbmLicenseBoot(){if(sessionStorage.sbmAdmin){try{return sbmAdminUI(JSON.parse(sessionStorage.sbmAdmin))}catch(_){sessionStorage.removeItem('sbmAdmin')}}if(location.hash==='#admin')return sbmGateUI();let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(sbmRO(c))return c;if(sbmExpOk(c)){if(navigator.onLine)sbmJsonp({action:'verify',key:c.key,device:sbmDevice()}).then(v=>{if(v.ok||v.readOnly){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()});if(v.readOnly&&DB)r()}else if(['INVALID','SUSPENDED','EXPIRED','PENDING','DEVICE_LIMIT'].includes(v.status)){localStorage.removeItem('sbmLicense');sbmGateUI(v.status).then(()=>location.reload())}}).catch(()=>{});return c}if(navigator.onLine&&c&&c.key){try{let v=await sbmJsonp({action:'verify',key:c.key,device:sbmDevice()});if(v.ok||v.readOnly){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()});localStorage.sbmShopName=v.shopName;return v}localStorage.removeItem('sbmLicense');return sbmGateUI(v.status)}catch(e){}}return sbmGateUI()}
 function sbmEnsureClientId(){if(SBM_GOOGLE_CLIENT_ID||!navigator.onLine)return Promise.resolve();return sbmCall({action:'ping'}).then(x=>{if(x&&x.clientId){localStorage.sbmClientId=x.clientId;if(x.trialDays)localStorage.sbmTrialDays=x.trialDays;if(GC!==x.clientId){GC=x.clientId;gsi();cl()}}}).catch(()=>{})}
 async function sbmCloudPull(){let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(!c||!c.key||!navigator.onLine||!/^https:\/\//.test(SBM_LICENSE_API))return;try{let x=await sbmJsonp({action:'pull',key:c.key,device:sbmDevice()});if(x.ok&&Array.isArray(x.data)&&x.data.length)merge(x.data)}catch(e){}}
 async function sbmCloudSave(){let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(!c||!c.key||!navigator.onLine||!D.length||!/^https:\/\//.test(SBM_LICENSE_API))return;try{await fetch(SBM_LICENSE_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sync',key:c.key,device:sbmDevice(),data:D})})}catch(e){}}
@@ -518,13 +540,13 @@ const sbmTenantDb=()=>{let id=sbmTenantId();return 'sbmdas_'+(id?id.replace(/[^a
 function sbmPrepareTenant(){let id=sbmTenantId();if(!id)throw new Error('ಈ ಲೈಸೆನ್ಸ್‌ಗೆ Shop ID ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.');let old=localStorage.sbmDriveTenant||'';if(old!==id){['gt','gc','gs','dirty','cl1'].forEach(k=>localStorage.removeItem(k));GT='';GE=0;TOKP=null;FID='';localStorage.sbmDriveTenant=id;}}
 const dbOpen=()=>new Promise((ok,no)=>{let q=indexedDB.open(sbmTenantDb(),1);q.onupgradeneeded=()=>q.result.createObjectStore('d',{keyPath:'id'});q.onsuccess=()=>{DB=q.result;ok()};q.onerror=()=>no(q.error)});
 const load=()=>new Promise(ok=>{DB.transaction('d').objectStore('d').getAll().onsuccess=e=>{D=e.target.result;reindex();ok()}});
-const reindex=()=>{IX=new Map(D.map((x,i)=>[x.id,i]))},byId=id=>D[IX.get(id)];
-function mem(x){let i=IX.get(x.id);if(i==null){IX.set(x.id,D.length);D.push(x)}else D[i]=x}
+const reindex=()=>{LC={};IX=new Map(D.map((x,i)=>[x.id,i]))},byId=id=>D[IX.get(id)];
+function mem(x){LC={};let i=IX.get(x.id);if(i==null){IX.set(x.id,D.length);D.push(x)}else D[i]=x}
 function put(x,keep){if(!keep)x.u=Date.now();mem(x);DB.transaction('d','readwrite').objectStore('d').put(x);
  if(!keep){localStorage.dirty=(+localStorage.dirty||0)+1;cl();if(GC&&localStorage.gc){clearTimeout(ST);ST=setTimeout(()=>sync(),3000)}clearTimeout(window.sbmCloudTimer);window.sbmCloudTimer=setTimeout(sbmCloudSave,2500)}}
 function merge(a){let ch=(a||[]).filter(x=>x&&x.id&&(!byId(x.id)||(+x.u||0)>(+byId(x.id).u||0)));
  if(ch.length){let s=DB.transaction('d','readwrite').objectStore('d');ch.forEach(x=>{mem(x);s.put(x)})}return ch.length}
-const L=k=>D.filter(x=>x.type==k&&!x.del),tx=()=>L('txn').filter(x=>x.shop==cur),py=()=>L('pay').filter(x=>x.shop==cur),PA=()=>L('party').filter(x=>x.shop==cur),ex=()=>L('exp').filter(x=>x.shop==cur);
+let LC={};const L=k=>(LC[k]||(LC[k]=D.filter(x=>x.type==k&&!x.del))).slice(),tx=()=>L('txn').filter(x=>x.shop==cur),py=()=>L('pay').filter(x=>x.shop==cur),PA=()=>L('party').filter(x=>x.shop==cur),ex=()=>L('exp').filter(x=>x.shop==cur);
 const pn=id=>id?(byId(id)||{name:t('direct')}).name:t('direct'),SN=()=>(byId(cur)||{}).name||'';
 const biz=()=>{let c=byId('cfg')||{},l=lic(),em=String(l.owner||l.email||'');return{name:l.shopName||((c.name&&!/DAS/i.test(c.name)&&c.name!=='SBM Services')?c.name:(SN()||localStorage.sbmShopName||'')),phone:l.phone||c.phone||'',email:(em.includes('@')?em:'')||c.email||'',addr:l.address||c.addr||'',gst:l.gst||c.gst||'',tag:c.tag||''}};
 function fillHead(){let b=biz(),e=$('#hn');if(!e)return;e.textContent=b.name;if(b.name)document.title=b.name;$('#hd').innerHTML=[b.phone&&'📞 '+esc(b.phone),b.email&&'✉ '+esc(b.email),b.addr&&'📍 '+esc(b.addr)].filter(Boolean).join(' &nbsp;·&nbsp; ')}
@@ -1113,9 +1135,45 @@ function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localS
  $('#nav').innerHTML=N.map(([k,i,l])=>`<a class="${k==tab||(k=='pay'&&(tab=='stmt'||tab=='psum'))||(k=='entry'&&tab=='bill')?'on':''}" onclick="go('${k}')"><span>${i}</span>${t(l)}</a>`).join('');
  $('#m').innerHTML=!cur&&tab!='bak'?`<div class=card style="text-align:center;padding:30px 16px"><div style="font-size:44px">🏪</div><h3>${t('welcome')}</h3><p class=mu>${t('addShopFirst')}</p><button onclick=addShop()>${t('addShopBtn')}</button><p class=mu style="font-size:13px;margin-top:18px"><a href="#" onclick="go('bak');return false">${t('haveData')}</a></p></div>`:(V[tab]||V.dash)();
  if(tab=='entry'){if(EDIT)fillE();pkAll();wkSh();sumR()}cl()}
-document.documentElement.lang=LANG;
 
-sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen()}).then(load).then(async()=>{await sbmCloudPull();if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}{let ls=L('shop')[0],ln=lic().shopName;if(ls&&ln&&ls.name!==ln){ls.name=ln;put(ls)}}lock();r();sbmCloudSave();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+/* ================= v8: read-only after expiry + simple home ================= */
+const sbmRO=c=>!!(c&&c.key&&(c.readOnly||(c.expiry&&Date.now()>Date.parse(String(c.expiry).slice(0,10)+'T23:59:59+05:30'))));
+const isRO=()=>sbmRO(lic());
+Object.assign(SBT,{ownerN:['Your name','ನಿಮ್ಮ ಹೆಸರು','आपका नाम'],gstO:['GSTIN (optional)','GSTIN (ಐಚ್ಛಿಕ)','GSTIN (वैकल्पिक)']});
+Object.assign(TR,{
+roT:['Subscription ended. You can only see old records.','ಚಂದಾ ಮುಗಿದಿದೆ. ಹಳೆಯ ಲೆಕ್ಕ ನೋಡಬಹುದು ಮಾತ್ರ.','सदस्यता खत्म। केवल पुराना हिसाब देख सकते हैं।'],
+roNo:['🔒 New entry is closed. Please renew.','🔒 ಹೊಸ ಎಂಟ್ರಿ ಬಂದ್. ದಯವಿಟ್ಟು ನವೀಕರಿಸಿ.','🔒 नई एंट्री बंद। कृपया नवीनीकरण करें।'],
+renew:['💬 Renew','💬 ನವೀಕರಿಸಿ','💬 नवीनीकरण'],check:['🔄 I paid, check','🔄 ಹಣ ಕಟ್ಟಿದ್ದೇನೆ, ಪರಿಶೀಲಿಸಿ','🔄 भुगतान किया, जाँचें'],
+opened:['Renewed ✔ New entry is open','ನವೀಕರಣ ಆಗಿದೆ ✔ ಎಂಟ್ರಿ ಹಾಕಬಹುದು','नवीनीकरण हुआ ✔'],
+hHome:['Home','ಮನೆ','होम'],hSell:['Sell','ಮಾರಾಟ','बेचा'],hBuy:['Buy','ಖರೀದಿ','खरीदा'],hDue:['Dues','ಬಾಕಿ ಹಣ','बकाया'],hPpl:['People','ಜನರು','लोग'],hStock:['Stock','ಸರಕು','माल'],hExp:['Expense','ಖರ್ಚು','खर्च'],hOld:['Old records','ಹಳೆಯ ಲೆಕ್ಕ','पुराना हिसाब'],hRep:['Report','ವರದಿ','रिपोर्ट'],hMore:['Charts','ಚಾರ್ಟ್','चार्ट'],hMe:['My profile','ನನ್ನ ವಿವರ','मेरी प्रोफ़ाइल'],
+moreOpt:['➕ More options','➕ ಹೆಚ್ಚು ಆಯ್ಕೆ','➕ और विकल्प'],lessOpt:['➖ Less','➖ ಕಡಿಮೆ','➖ कम'],
+chg:['To change these details, contact the admin.','ಈ ವಿವರ ಬದಲಿಸಲು Admin ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ.','विवरण बदलने के लिए Admin से संपर्क करें।']});
+async function recheck(){const c=lic();if(!c.key)return;if(!navigator.onLine)return toast(t('offlineMsg'));
+ try{const v=await sbmCall({action:'verify',key:c.key,device:sbmDevice()});
+  if(v.ok||v.readOnly){localStorage.sbmLicense=JSON.stringify({...v,key:c.key,verifiedAt:Date.now()});if(v.ok)toast(t('opened'));r()}
+  else if(['INVALID','SUSPENDED','PENDING','DEVICE_LIMIT'].includes(v.status)){localStorage.removeItem('sbmLicense');location.reload()}}catch(e){}}
+/* every function that writes data is blocked when expired */
+const roStop=f=>function(...a){if(isRO()){toast(t('roNo'),3500);return}return f.apply(this,a)};
+addShop=roStop(addShop);renShop=roStop(renShop);delShop=roStop(delShop);saveE=roStop(saveE);addItem=roStop(addItem);saveX=roStop(saveX);delR=roStop(delR);cp=roStop(cp);saveP=roStop(saveP);savePay=roStop(savePay);smAdd=roStop(smAdd);smFix=roStop(smFix);quickParty=roStop(quickParty);mkParty=roStop(mkParty);saveBiz=roStop(saveBiz);restore=roStop(restore);restoreMany=roStop(restoreMany);purge=roStop(purge);imp=roStop(imp);mergeAll=roStop(mergeAll);
+const put0=put;put=function(x,k){if(isRO()&&x.type!='shop')return;put0(x,k)};
+const cloud0=sbmCloudSave;sbmCloudSave=async()=>{if(!isRO())return cloud0()};
+N.splice(0,N.length,['dash','🏠','hHome'],['pay','💰','hDue'],['entry','🛒','hSell'],['parties','👥','hPpl'],['bak','⚙️','nSet']);
+/* short vibration on every tap (phones that support it) */
+addEventListener('pointerup',e=>{if(e.pointerType!='mouse'&&e.target.closest('button,nav a'))navigator.vibrate&&navigator.vibrate(12)},{passive:true});
+V.more=V.dash;
+const tile=(i,k,c,a)=>`<button class=tile style="background:${c}" onclick="${a}"><span>${i}</span>${t(k)}</button>`;
+V.dash=()=>{const ro=isRO(),td=today(),S=tx().filter(x=>x.dir=='S');
+ return `${ro?'':licWarn()}${noticeH()}<div class=today><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=tiles>${ro?tile('📖','hOld','#0f5132',"go('entry')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('👥','hPpl','#a5530b',"go('parties')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}${tile('👤','hMe','#8a2f6b',"go('me')")}</div>`};
+V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-height:2.1"><h3>👤 ${t('hMe')}</h3>${[['🙂',c.person],['🏪',c.shopName],['✉️',c.owner||c.email],['📞',c.phone],['📍',c.address],['🧾',c.gst],['🎫',c.plan],['📅',c.expiry&&fd(c.expiry)]].filter(a=>a[1]).map(a=>`<div>${a[0]} ${esc(a[1])}</div>`).join('')}<p class=mu style="font-size:14px">${t('chg')}</p><button onclick=sbmContact()>${t('renew')}</button></div>`};
+let ADV=0;const r0=r;
+r=function(){r0();const m=$('#m'),ro=isRO();document.body.classList.toggle('ro',ro);
+ if(tab=='entry'&&$('#it')){const hide=ADV||EDIT;['br','un','idv','idt','dsv','dst'].forEach(i=>{const e=$('#'+i);if(e){const w=e.closest('label');(i=='br'||i=='un'?w.parentElement:w).classList.toggle('adv',!hide)}});
+  const cf=$('#cf');if(cf)cf.closest('.card').classList.toggle('adv',!hide);
+  if(!ro&&!EDIT)$('#it').closest('.g').insertAdjacentHTML('afterend',`<button class=o onclick="ADV=!ADV;r()">${t(ADV?'lessOpt':'moreOpt')}</button>`)}
+ if(ro){m.querySelectorAll('.card').forEach(c=>{if(c.querySelector('#pnm,#yp,#qa,#it,#xd,#cf,#bn'))c.remove()});
+  m.insertAdjacentHTML('afterbegin',`<div class=lockbar><b>🔒 ${t('roT')}</b><button onclick=sbmContact()>${t('renew')}</button><button onclick=recheck()>${t('check')}</button></div>`)}};
+document.documentElement.lang=LANG;
+sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen()}).then(load).then(async()=>{if(!D.length)await sbmCloudPull();else sbmCloudPull().then(()=>{if(!document.querySelector('.mod')&&tab=='dash')r()});if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}{let ls=L('shop')[0],ln=lic().shopName;if(ls&&ln&&ls.name!==ln){ls.name=ln;put(ls)}}lock();r();sbmCloudSave();if(sbmRO(lic()))recheck();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{let w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller&&!document.querySelector('.mod'))ask('<h3>'+esc(sbmT('newVer'))+'</h3>',()=>location.reload(),sbmT('refreshNow'),t('cancel'),'g1')})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});
  if(GC&&navigator.onLine)gsi();
  addEventListener('online',()=>{cl('');sync()});addEventListener('offline',()=>cl('off'));
