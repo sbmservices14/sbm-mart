@@ -692,7 +692,7 @@ function smAddC(){let v=+g('qa');if(v)smAdd(v)}
 function smFix(){let o=smRec(QD);inp(t('smallPrompt'),o?o.amt:'0',v=>{let a=+v;if(isNaN(a)||a<0)return;if(o){if(a>0){o.amt=o.paid=o.price=a}else o.del=1;put(o)}else if(a>0)put({id:uid(),type:'txn',shop:cur,date:QD,dir:'S',party:'',item:SMI,brand:'',qty:1,unit:'',price:a,amt:a,paid:a,mode:'Cash',sm:1});toast(t('saved'));r()})}
 const gKey=x=>x.sm?'sm':x.dir+'|'+bk(x),gName=x=>x.sm?t('smallT').split('—')[0]:x.party?pn(x.party):(x.wn||x.wp||t('directCust'));
 const newest=(a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.u||0)-(a.u||0);
-function entRows(){const q=ESQ.trim().toLowerCase(),G=new Map();tx().sort(newest).forEach(x=>{const k=gKey(x);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+function entRows(){const q=ESQ.trim().toLowerCase(),G=new Map();tx().filter(x=>x.dir==MODE).sort(newest).forEach(x=>{const k=gKey(x);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
  const L=[...G].filter(([k,a])=>!q||a.some(x=>[gName(x),x.wp,x.item,x.brand,fd(x.date)].join(' ').toLowerCase().includes(q))).slice(0,q?200:40);
  return L.map(([k,a])=>{const x=a[0],due=r2(sum(a,'amt')-sum(a,'paid'));return `<button class=person data-k="${esc(k)}" onclick="openP(this.dataset.k)"><span><b>${x.dir=='P'?'📦':'👤'} ${esc(gName(x))}</b><small>${fd(x.date)} · ${a.length} ${t('item')}</small></span><span class=n><b>${fmt(sum(a,'amt'))}</b>${!x.party&&due>0?`<small class=red>${t('balance')} ${fmt(due)}</small>`:''}</span></button>`}).join('')||NO()}
 function openP(k){const a=tx().filter(x=>gKey(x)==k).sort(newest);if(!a.length)return;const x=a[0],ro=isRO(),d=document.createElement('div');d.className='mod';
@@ -714,10 +714,21 @@ function bgR(){if(['entry','pay','parties','bak'].includes(tab)||document.queryS
 const pinTop=()=>{const hd=$('header'),v=window.visualViewport;if(!hd)return;document.body.style.paddingTop=hd.offsetHeight+'px';hd.style.transform=v&&v.offsetTop>0?`translateY(${v.offsetTop}px)`:''};
 if(window.visualViewport){visualViewport.addEventListener('resize',pinTop);visualViewport.addEventListener('scroll',pinTop)}
 addEventListener('resize',pinTop);addEventListener('scroll',pinTop,{passive:true});setTimeout(pinTop,300);
+let MODE='S';const CARTS={};
+function setMode(d){if(d!=MODE){if(MODE!='X')CARTS[MODE]=CART;CART=d=='X'?[]:CARTS[d]||[];MODE=d;ESQ=''}}
+function onlyMode(){const m=$('#m'),dir=$('#dir'),card=s=>{const e=$(s);return e&&e.closest('.card')};
+ if(MODE=='X'){[...m.querySelectorAll(':scope>.card,:scope>button')].forEach(c=>{if(!c.querySelector('#xd')&&!c.classList.contains('lockbar'))c.remove()});return}
+ const x=card('#xd');if(x)x.remove();if(MODE=='P'){const s=card('#qa'),c=card('#cf');if(s)s.remove();if(c)c.remove()}
+ const title=MODE=='S'?'🛒 '+t('hSell'):'📦 '+t('hBuy');if(!dir){const b=$('.lockbar');if(b)b.insertAdjacentHTML('afterend',`<h3>${title}</h3>`);return}
+ dir.value=MODE;dir.closest('label').classList.add('adv');dir.closest('.card').querySelector('h4').textContent=EDIT?`${title} · ${t('editEntry')}`:title;
+ [...$('#pt').options].forEach(o=>{const p=o.value&&byId(o.value);if(p&&p.kind==(MODE=='S'?'S':'C')&&!(EDIT&&byId(EDIT).party==p.id))o.remove()});
+ if(MODE=='P'){['#swa','#ssh'].forEach(s=>{const b=$(s);if(b)b.classList.add('adv')});const w=$('#wn');if(w){w.removeAttribute('list');w.closest('label').firstChild.textContent='👤 '+t('supName')}}
+ pkAll();wkSh()}
+Object.assign(TR,{supName:['ವ್ಯಾಪಾರಿ ಹೆಸರು','Supplier name','सप्लायर का नाम'],newS:['🆕 ಹೊಸ ವ್ಯಾಪಾರಿ','🆕 New supplier','🆕 नया सप्लायर']});
 /* tap to open, tap again to close */
 const OPEN={qa:0,xd:0};
 Object.assign(TR,{fQa:['ಚಿಲ್ಲರೆ ಮಾರಾಟ','Small sales','छोटी बिक्री'],fXd:['ಖರ್ಚು','Expenses','खर्च'],okB:['ಸರಿ, ಗೊತ್ತಾಯಿತು','OK','ठीक है'],oldMsg:['ಹಳೆಯ ಪ್ರಕಟಣೆಗಳು','Past messages','पुरानी सूचनाएँ']});
-function folds(){[['qa','💰','fQa'],['xd','🧾','fXd']].forEach(([id,ic,k])=>{const e=$('#'+id),c=e&&e.closest('.card');if(!c)return;const b=document.createElement('button');b.className='o fold';
+function folds(){[['qa','💰','fQa'],...(MODE=='X'?[]:[['xd','🧾','fXd']])].forEach(([id,ic,k])=>{const e=$('#'+id),c=e&&e.closest('.card');if(!c)return;const b=document.createElement('button');b.className='o fold';
  const set=()=>{c.classList.toggle('adv',!OPEN[id]);b.textContent=`${ic} ${t(k)} ${OPEN[id]?'▲':'▼'}`};b.onclick=()=>{OPEN[id]^=1;set()};c.before(b);set()})}
 function okNotice(id){const q=noticeSeen();q.push(id);localStorage.noticeSeen=JSON.stringify(q.slice(-100));r()}
 function newCust(){CART=[];EDIT='';tab='entry';r()}
@@ -1190,7 +1201,9 @@ function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localS
  if(tab=='entry'){if(EDIT)fillE();pkAll();wkSh();sumR()}cl()}
 
 /* ================= v8: read-only after expiry + simple home ================= */
-const sbmRO=c=>!!(c&&c.key&&(c.readOnly||(c.expiry&&Date.now()>Date.parse(String(c.expiry).slice(0,10)+'T23:59:59+05:30'))));
+/* turning the phone date back must not reopen entry; a fresh server check resets this */
+const sbmNow=c=>{const n=Date.now(),v=+localStorage.sbmSeen||0;if(c&&c.verifiedAt&&n-c.verifiedAt>=0&&n-c.verifiedAt<60000){localStorage.sbmSeen=n;return n}if(n>v)localStorage.sbmSeen=n;return Math.max(n,v)};
+const sbmRO=c=>!!(c&&c.key&&(c.readOnly||(c.expiry&&sbmNow(c)>Date.parse(String(c.expiry).slice(0,10)+'T23:59:59+05:30'))));
 const isRO=()=>sbmRO(lic());
 Object.assign(SBT,{ownerN:['Your name','ನಿಮ್ಮ ಹೆಸರು','आपका नाम'],gstO:['GSTIN (optional)','GSTIN (ಐಚ್ಛಿಕ)','GSTIN (वैकल्पिक)']});
 Object.assign(TR,{
@@ -1198,7 +1211,7 @@ roT:['ಚಂದಾ ಮುಗಿದಿದೆ. ಹಳೆಯ ಲೆಕ್ಕ ನೋ
 roNo:['🔒 ಹೊಸ ಎಂಟ್ರಿ ಬಂದ್. ದಯವಿಟ್ಟು ನವೀಕರಿಸಿ.','🔒 New entry is closed. Please renew.','🔒 नई एंट्री बंद। कृपया नवीनीकरण करें।'],
 renew:['💬 ನವೀಕರಿಸಿ','💬 Renew','💬 नवीनीकरण'],check:['🔄 ಹಣ ಕಟ್ಟಿದ್ದೇನೆ, ಪರಿಶೀಲಿಸಿ','🔄 I paid, check','🔄 भुगतान किया, जाँचें'],
 opened:['ನವೀಕರಣ ಆಗಿದೆ ✔ ಎಂಟ್ರಿ ಹಾಕಬಹುದು','Renewed ✔ New entry is open','नवीनीकरण हुआ ✔'],
-hHome:['ಮನೆ','Home','होम'],hSell:['ಮಾರಾಟ','Sell','बेचा'],hBuy:['ಖರೀದಿ','Buy','खरीदा'],hDue:['ಬಾಕಿ ಹಣ','Dues','बकाया'],hPpl:['ಜನರು','People','लोग'],hStock:['ಸರಕು','Stock','माल'],hExp:['ಖರ್ಚು','Expense','खर्च'],hOld:['ಹಳೆಯ ಲೆಕ್ಕ','Old records','पुराना हिसाब'],hRep:['ವರದಿ','Report','रिपोर्ट'],hMore:['ಚಾರ್ಟ್','Charts','चार्ट'],hMe:['ನನ್ನ ವಿವರ','My profile','मेरी प्रोफ़ाइल'],
+hHome:['ಮನೆ','Home','होम'],hSell:['ಮಾರಾಟ','Sell','बेचा'],hBuy:['ಖರೀದಿ','Buy','खरीदा'],hDue:['ಬಾಕಿ ಹಣ','Dues','बकाया'],hPpl:['ಖಾತೆದಾರರು','Accounts','खाताधारक'],hStock:['ಸರಕು','Stock','माल'],hExp:['ಖರ್ಚು','Expense','खर्च'],hOld:['ಹಳೆಯ ಲೆಕ್ಕ','Old records','पुराना हिसाब'],hRep:['ವರದಿ','Report','रिपोर्ट'],hMore:['ಚಾರ್ಟ್','Charts','चार्ट'],hMe:['ನನ್ನ ವಿವರ','My profile','मेरी प्रोफ़ाइल'],
 moreOpt:['➕ ಹೆಚ್ಚು ಆಯ್ಕೆ','➕ More options','➕ और विकल्प'],lessOpt:['➖ ಕಡಿಮೆ','➖ Less','➖ कम'],
 chg:['ಈ ವಿವರ ಬದಲಿಸಲು Admin ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ.','To change these details, contact the admin.','विवरण बदलने के लिए Admin से संपर्क करें।']});
 const asRO=(c,v)=>{if(v&&v.status==='EXPIRED'&&!v.readOnly&&c&&c.key){localStorage.sbmLicense=JSON.stringify({...c,readOnly:true,verifiedAt:Date.now()});return true}return false};
@@ -1217,17 +1230,18 @@ addEventListener('pointerup',e=>{if(e.pointerType!='mouse'&&e.target.closest('bu
 V.more=V.dash;
 const tile=(i,k,c,a)=>`<button class=tile style="background:${c}" onclick="${a}"><span>${i}</span>${t(k)}</button>`;
 V.dash=()=>{const ro=isRO(),td=today(),S=tx().filter(x=>x.dir=='S');
- return `${ro?'':licWarn()}${noticeH()}<div class=today><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=tiles>${ro?tile('📖','hOld','#0f5132',"go('entry')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}${tile('👤','hMe','#8a2f6b',"go('me')")}</div>`};
+ return `${ro?'':licWarn()}${noticeH()}<div class=today><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=tiles>${ro?tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('👥','hPpl','#a5530b',"go('parties')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}</div>`};
 V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-height:2.1"><h3>👤 ${t('hMe')}</h3>${[['🙂',c.person],['🏪',c.shopName],['✉️',c.owner||c.email],['📞',c.phone],['📍',c.address],['🧾',c.gst],['🎫',c.plan],['📅',c.expiry&&fd(c.expiry)]].filter(a=>a[1]).map(a=>`<div>${a[0]} ${esc(a[1])}</div>`).join('')}<p class=mu style="font-size:14px">${t('chg')}</p><button onclick=sbmContact()>${t('renew')}</button></div>`+(NT.length?`<div class=card><h4>📢 ${t('oldMsg')}</h4>${NT.map(z=>`<p style="white-space:pre-wrap"><b>${esc(z.title)}</b><br>${esc(z.message)}</p>`).join('')}</div>`:'')};
-const qa0=qa;qa=function(d){if(d=='X')OPEN.xd=1;if(d!='X'&&CART.length)ask(`<h3>🛒 ${CART.length} ${t('item')}: ${t('unsavedQ')}</h3>`,()=>{CART=[];qa0(d)},t('newC'),t('keepC'),'g1').querySelector('[data-k=n]').addEventListener('click',()=>qa0(d));else qa0(d)};
+qa=function(d){const show=()=>{tab='entry';EDIT='';r();scrollTo(0,0)};setMode(d);
+ if(CART.length&&!isRO())ask(`<h3>🛒 ${CART.length} ${t('item')}: ${t('unsavedQ')}</h3>`,()=>{CART=[];show()},t(d=='P'?'newS':'newC'),t('keepC'),'g1').querySelector('[data-k=n]').addEventListener('click',show);else show()};
 Object.assign(TR,{unsavedQ:['ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ','not saved yet','अभी सेव नहीं'],newC:['🆕 ಹೊಸ ಗ್ರಾಹಕ','🆕 New customer','🆕 नया ग्राहक'],keepC:['ಹಳೆಯ ಬಿಲ್ ಮುಂದುವರಿಸಿ','Continue old bill','पुराना बिल जारी']});
 let ADV=0;const r0=r;
-let lastTab='';r=function(){const y=scrollY,same=lastTab==tab;lastTab=tab;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry')folds();
-  if(tab=='entry'){const a=$('#nav').children,mark=()=>{const p=$('#dir')&&$('#dir').value=='P';a[2].classList.toggle('on',!p);a[3].classList.toggle('on',p)};mark();if($('#dir'))$('#dir').addEventListener('change',mark)}
-  if(tab=='bak')m.insertAdjacentHTML('afterbegin',`<button class=ppl onclick="go('parties')">👥 ${t('hPpl')}</button>`);const c=lic();if(!$('#hd').textContent)$('#hd').textContent=[c.phone,c.address].filter(Boolean).join(' · ');document.body.classList.toggle('ro',ro);
+let lastTab='';r=function(){const y=scrollY,key=tab+(tab=='entry'?MODE:''),same=lastTab==key;if(tab=='entry'&&EDIT&&byId(EDIT))setMode(byId(EDIT).dir);lastTab=key;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry'){onlyMode();folds()}
+  if(tab=='entry'){const a=$('#nav').children;a[2].classList.toggle('on',MODE=='S');a[3].classList.toggle('on',MODE=='P')}
+  const c=lic();if(!$('#hd').textContent)$('#hd').textContent=[c.phone,c.address].filter(Boolean).join(' · ');document.body.classList.toggle('ro',ro);
  if(tab=='entry'&&$('#it')){const hide=ADV||EDIT;['br','un','idv','idt','dsv','dst'].forEach(i=>{const e=$('#'+i);if(e){const w=e.closest('label');(i=='br'||i=='un'?w.parentElement:w).classList.toggle('adv',!hide)}});
   const cf=$('#cf');if(cf)cf.closest('.card').classList.toggle('adv',!hide);
-  if(!ro&&!EDIT){const g0=$('#it').closest('.g');g0.insertAdjacentHTML('beforebegin',`<button class=o onclick=newCust()>${t('newC')}</button>`)}
+  if(!ro&&!EDIT){const g0=$('#it').closest('.g');g0.insertAdjacentHTML('beforebegin',`<button class=o onclick=newCust()>${t(MODE=='P'?'newS':'newC')}</button>`)}
   if(!ro&&!EDIT)$('#it').closest('.g').insertAdjacentHTML('afterend',`<button class=o onclick="ADV=!ADV;r()">${t(ADV?'lessOpt':'moreOpt')}</button>`)}
  if(ro){m.querySelectorAll('.card').forEach(c=>{if(c.querySelector('#pnm,#yp,#qa,#it,#xd,#cf,#bn'))c.remove()});
   m.insertAdjacentHTML('afterbegin',`<div class=lockbar><b>🔒 ${t('roT')}</b><button onclick=sbmContact()>${t('renew')}</button><button onclick=recheck()>${t('check')}</button></div>`)}pinTop();if(same)scrollTo(0,y)};
