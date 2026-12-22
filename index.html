@@ -119,10 +119,13 @@ header{background:linear-gradient(120deg,#0b3d27,#157347);border-bottom:3px soli
 header{position:sticky;top:0;z-index:30;flex-wrap:nowrap}
 #hb{background:#fff;font-size:24px;padding:4px 12px;margin:0;border:2px solid var(--gold);width:auto}
 header .lg{flex:1;min-width:0}#hn{font-size:20px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body:not([data-tab=bak]) header>#lng,body:not([data-tab=bak]) header>#cl,body:not([data-tab=bak]) header>button:not(#hb){display:none}
+body:not([data-tab=bak]) header>#cl{display:none}
+header{gap:6px;padding-left:8px;padding-right:8px}header>button,header>#lng{min-height:38px;height:38px;margin:0;flex:none}
+#hb{font-size:18px;padding:0 9px;min-height:38px}#lng{width:auto;font-size:14px;padding:0 4px}header .lg{cursor:pointer}
+#hn{font-size:17px}#hd{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fold{width:100%;margin:8px 0;font-size:18px;text-align:left}.ann{border:2px solid var(--gold);background:var(--c3)}.ann button{width:100%}
 </style></head><body>
-<header><button id=hb onclick="go('dash')" aria-label="Home">🏠</button><div class=lg><div><b id=hn></b><small id=hd></small></div></div>
+<header><button id=hb onclick="go('dash')" aria-label="Home">🏠</button><div class=lg onclick="go('me')"><div style="min-width:0"><b id=hn></b><small id=hd></small></div></div>
 <button onclick="sbmShareApp()" title="Share app" aria-label="Share app" style="background:#fff;color:#0f5132;border:0;border-radius:8px;padding:7px 11px;font-weight:700">📤</button>
 <select id=lng onchange="setLang(this.value)"><option value=kn>ಕನ್ನಡ</option><option value=en>English</option><option value=hi>हिंदी</option></select>
 <button id=cl onclick="GC?sync(true):go('bak')"></button>
@@ -252,7 +255,7 @@ function showNotices(){let seen=noticeSeen(),n=NT.find(z=>!seen.includes(z.id));
 async function pullNotices(){let c;try{c=JSON.parse(localStorage.sbmLicense||'null')}catch(e){}if(!c||!c.key||!navigator.onLine||!/^https:\/\//.test(SBM_LICENSE_API))return;
  try{let x=await sbmCall({action:'notices',key:c.key});if(!(x&&x.ok))return;NT=x.notices||[];let ch=0;
   if(x.shop){let c2={...c,...x.shop};if(!sbmRO({key:c.key,expiry:x.shop.expiry}))delete c2.readOnly;if(JSON.stringify(c2)!==JSON.stringify(c)){localStorage.sbmLicense=JSON.stringify(c2);ch=1;let ls=L('shop')[0];if(ls&&x.shop.shopName&&ls.name!==x.shop.shopName){ls.name=x.shop.shopName;put(ls)}}}
-  if((ch||NT.length)&&tab=='dash'&&!document.querySelector('.mod'))r();else if(ch)fillHead()}catch(e){}}
+  if((ch||NT.length)&&tab=='dash'&&!document.querySelector('.mod'))bgR();else if(ch)fillHead()}catch(e){}}
 const noticeH=()=>{const z=NT.find(n=>!noticeSeen().includes(n.id));return z?`<div class="card ann"><b>📢 ${esc(z.title)}</b><p style="white-space:pre-wrap">${esc(z.message)}</p><button data-id="${esc(z.id)}" onclick="okNotice(NT.find(n=>String(n.id)==this.dataset.id).id)">👍 ${t('okB')}</button></div>`:''};
 function sbmAdminUI(cred){sessionStorage.sbmAdmin=JSON.stringify(cred);return new Promise(()=>{const d=document.getElementById('sbm-admin')||document.createElement('div');d.id='sbm-admin';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f2f5f3;color:#17211c;overflow:auto;padding:12px;font:14px system-ui';document.body.append(d);let S=[],P=[],F='',O={},N='',FL='';
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),T=sbmT;
@@ -702,6 +705,7 @@ async function billAct(act,id){const x=id&&byId(id);if(x){BP=bk(x);BD=x.date}if(
    document.body.classList.add('printing');addEventListener('afterprint',()=>{document.body.classList.remove('printing');a.remove()},{once:true});window.print();return}
   if(act=='sh'&&navigator.canShare&&navigator.canShare({files:[F]})){try{await navigator.share({files:[F],title:name,text:o.msg});return}catch(e){if(e.name=='AbortError')return}}
   dl(F,name);toast(t('dlDone'))}catch(e){toast('⚠ '+(e.message||e),4000)}}
+function bgR(){if(['entry','pay','parties','bak'].includes(tab)||document.querySelector('.mod'))fillHead();else r()}
 /* tap to open, tap again to close */
 const OPEN={qa:0,xd:0};
 Object.assign(TR,{fQa:['ಚಿಲ್ಲರೆ ಮಾರಾಟ','Small sales','छोटी बिक्री'],fXd:['ಖರ್ಚು','Expenses','खर्च'],okB:['ಸರಿ, ಗೊತ್ತಾಯಿತು','OK','ठीक है'],oldMsg:['ಹಳೆಯ ಪ್ರಕಟಣೆಗಳು','Past messages','पुरानी सूचनाएँ']});
@@ -785,7 +789,7 @@ function curItem(){let it=cn(g('it')),q=+g('q')||0,pr=+g('pr')||0,a0=+g('am')||0
  return{idisc,item:it,brand:br,qty:q,unit:q?un:'',price:rate,amt:am}}
 const cartH=()=>{if(!CART.length)return'';let tot=r2(CART.reduce((a,x)=>a+netOf(x),0));return `<div class=card style="margin:10px 0;background:var(--c3)"><h4>🛒 ${t('cartT')} (${CART.length})</h4><div class=w><table><tbody>${CART.map((x,i)=>`<tr><td>${i+1}<td><b>${esc(x.item)}</b> <small class=mu>${esc(x.brand)}</small><td class=n>${qd(x)}<td class=n>${rd(x)}<td class=n>${fmt(netOf(x))}${x.idisc?'<br><small class=mu>🏷 −'+fmt(x.idisc)+'</small>':''}<td class=act><button class="s r" onclick="delItem(${i})">✕</button></tr>`).join('')}</tbody><tfoot><tr><td colspan=4>${t('total')}<td class=n>${fmt(tot)}<td></tr></tfoot></table></div></div>`};
 function cartR(){let e=$('#cart');if(e)e.innerHTML=cartH();let b=$('#svb');if(b&&!EDIT)b.textContent='💾 '+(CART.length?t('saveAll'):t('save'));sumR()}
-function addItem(){let o=curItem();if(o===0)return toast(t('needItem'));if(!o)return;CART.push(o);['it','br','q','un','pr','am','idv'].forEach(i=>$('#'+i).value='');AMAN=0;pkAll();cartR();$('#it').focus()}
+function addItem(){let o=curItem();if(o===0)return toast(t('needItem'));if(!o)return;CART.push(o);['it','br','q','un','pr','am','idv'].forEach(i=>$('#'+i).value='');AMAN=0;pkAll();cartR();if(!mob)$('#it').focus({preventScroll:true})}
 function delItem(i){CART.splice(i,1);cartR()}
 function saveE(go){if(go&&g('dir')=='S'&&!g('pt')){let w=g('wp').trim();if(w&&!waNum(w))return toast('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ತಪ್ಪಾಗಿದೆ — 10 ಅಂಕೆ ನಮೂದಿಸಿ ಅಥವಾ ಖಾಲಿ ಬಿಡಿ',4000);if(!w&&!cn(g('wn')))return toast('ಕಳುಹಿಸಲು ಹೆಸರು ಅಥವಾ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ',4000)}let cu=curItem();if(cu===null)return;let items=EDIT?[]:[...CART];if(cu)items.push(cu);if(!items.length)return toast(t('needItem'));
  let md=g('md'),sub=r2(items.reduce((a,x)=>a+netOf(x),0)),D=discOf(sub);if(D>sub+.001)return toast(t('badDisc'));
@@ -1134,7 +1138,7 @@ async function sync(mode){let manual=mode===true,user=mode===true||mode=='auto';
  if(!GC){if(manual)go('bak');return}if(!user&&!localStorage.gc)return;
  if(!navigator.onLine){cl('off');if(manual)toast(t('offlineMsg'));return}
  if(SYNCING){AGAIN=1;return}
- if(!tokOk()){if(!user){if(CLS!='tap'){cl('tap');if(tab=='dash')r()}return}try{await gtoken()}catch(e){cl(mode=='auto'?'tap':'err');if(manual)alert(t('loginFail')+': '+e+'\n\n'+t('loginHelp',{o:location.origin}));return}}
+ if(!tokOk()){if(!user){if(CLS!='tap'){cl('tap');if(tab=='dash')bgR()}return}try{await gtoken()}catch(e){cl(mode=='auto'?'tap':'err');if(manual)alert(t('loginFail')+': '+e+'\n\n'+t('loginHelp',{o:location.origin}));return}}
  SYNCING=1;let wasTap=CLS=='tap';cl('busy');let d0=+localStorage.dirty||0;
  try{let fid=await folder(),bn=driveBackupName(),f=(await gq("name='"+bn+"' and trashed=false"))[0],n=0,rm=new Map();
   if(f){let j=await(await gf(API+'files/'+f.id+'?alt=media')).json();if(j.shopId!==sbmTenantId())throw new Error('ಈ Google Drive Backup ಬೇರೆ Shop ID ಗೆ ಸೇರಿದೆ. ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.');(j.data||[]).forEach(x=>x&&rm.set(x.id,+x.u||0));n=merge(j.data)}
@@ -1142,7 +1146,7 @@ async function sync(mode){let manual=mode===true,user=mode===true||mode=='auto';
   if(need){if(f)await gf(UPL+'files/'+f.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});else await up(bn,body,fid)}
   localStorage.gc=1;localStorage.gs=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});localStorage.dirty=Math.max(0,(+localStorage.dirty||0)-d0);cl('');try{await dailySnap()}catch(_){}
   if(n)toast(t('newRec',{n}));else if(manual)toast(t('syncOk'));
-  if((n||manual||wasTap)&&!(document.activeElement&&document.activeElement.matches('input,select,textarea'))&&!document.querySelector('.mod'))r()}
+  if((n||manual||wasTap)&&!(document.activeElement&&document.activeElement.matches('input,select,textarea'))&&!document.querySelector('.mod'))bgR()}
  catch(e){if(e==401||e==403){GT='';localStorage.removeItem('gt');cl('tap')}else if(e==404){FID='';cl('err')}else cl('err');
   if(manual&&e!=401)alert(t('syncFail')+': '+e+'\n\n'+t('apiHelp'))}
  finally{SYNCING=0;if(AGAIN){AGAIN=0;setTimeout(()=>sync(),500)}}}
@@ -1210,13 +1214,13 @@ V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-heigh
 const qa0=qa;qa=function(d){if(d=='X')OPEN.xd=1;if(d!='X'&&CART.length)ask(`<h3>🛒 ${CART.length} ${t('item')}: ${t('unsavedQ')}</h3>`,()=>{CART=[];qa0(d)},t('newC'),t('keepC'),'g1').querySelector('[data-k=n]').addEventListener('click',()=>qa0(d));else qa0(d)};
 Object.assign(TR,{unsavedQ:['ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ','not saved yet','अभी सेव नहीं'],newC:['🆕 ಹೊಸ ಗ್ರಾಹಕ','🆕 New customer','🆕 नया ग्राहक'],keepC:['ಹಳೆಯ ಬಿಲ್ ಮುಂದುವರಿಸಿ','Continue old bill','पुराना बिल जारी']});
 let ADV=0;const r0=r;
-r=function(){r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry')folds();document.body.classList.toggle('ro',ro);
+let lastTab='';r=function(){const y=scrollY,same=lastTab==tab;lastTab=tab;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry')folds();const c=lic();if(!$('#hd').textContent)$('#hd').textContent=[c.phone,c.address].filter(Boolean).join(' · ');document.body.classList.toggle('ro',ro);
  if(tab=='entry'&&$('#it')){const hide=ADV||EDIT;['br','un','idv','idt','dsv','dst'].forEach(i=>{const e=$('#'+i);if(e){const w=e.closest('label');(i=='br'||i=='un'?w.parentElement:w).classList.toggle('adv',!hide)}});
   const cf=$('#cf');if(cf)cf.closest('.card').classList.toggle('adv',!hide);
   if(!ro&&!EDIT){const g0=$('#it').closest('.g');g0.insertAdjacentHTML('beforebegin',`<button class=o onclick=newCust()>${t('newC')}</button>`)}
   if(!ro&&!EDIT)$('#it').closest('.g').insertAdjacentHTML('afterend',`<button class=o onclick="ADV=!ADV;r()">${t(ADV?'lessOpt':'moreOpt')}</button>`)}
  if(ro){m.querySelectorAll('.card').forEach(c=>{if(c.querySelector('#pnm,#yp,#qa,#it,#xd,#cf,#bn'))c.remove()});
-  m.insertAdjacentHTML('afterbegin',`<div class=lockbar><b>🔒 ${t('roT')}</b><button onclick=sbmContact()>${t('renew')}</button><button onclick=recheck()>${t('check')}</button></div>`)}};
+  m.insertAdjacentHTML('afterbegin',`<div class=lockbar><b>🔒 ${t('roT')}</b><button onclick=sbmContact()>${t('renew')}</button><button onclick=recheck()>${t('check')}</button></div>`)}if(same)scrollTo(0,y)};
 document.documentElement.lang=LANG;
 sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen()}).then(load).then(async()=>{if(!D.length)await sbmCloudPull();else sbmCloudPull().then(()=>{if(!document.querySelector('.mod')&&tab=='dash')r()});if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}{let ls=L('shop')[0],ln=lic().shopName;if(ls&&ln&&ls.name!==ln){ls.name=ln;put(ls)}}lock();r();sbmCloudSave();if(sbmRO(lic()))recheck();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{let w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller&&!document.querySelector('.mod'))ask('<h3>'+esc(sbmT('newVer'))+'</h3>',()=>location.reload(),sbmT('refreshNow'),t('cancel'),'g1')})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});
