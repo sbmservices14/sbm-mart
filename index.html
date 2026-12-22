@@ -1262,7 +1262,23 @@ V.more=V.dash;
 const tile=(i,k,c,a)=>`<button class=tile style="background:${c}" onclick="${a}"><span>${i}</span>${t(k)}</button>`;
 V.dash=()=>{const ro=isRO(),td=today(),S=tx().filter(x=>x.dir=='S');
  return `${ro?'':licWarn()}${noticeH()}<p class="mu now">📅 ${fd(td)} · 🕒 ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</p>${wrongDate()?`<div class=lockbar><b>${t('badDate')}</b></div>`:''}<div class=two><div class=today onclick="qa('S')"><small>${t('tdS')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=today onclick="qa('P')"><small>${t('tdP')}</small><b>${fmt(sum(tx().filter(x=>x.dir=='P'&&x.date==td),'amt'))}</b></div></div><button class=tdall onclick="go('today')">📋 ${t('tdAll')}</button><div class=tiles>${ro?tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('👥','hPpl','#a5530b',"go('parties')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}</div>`};
-V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-height:2.1"><h3>👤 ${t('hMe')}</h3>${[['🙂',c.person],['🏪',c.shopName],['✉️',c.owner||c.email],['📞',c.phone],['📍',c.address],['🧾',c.gst],['🎫',c.plan],['📅',c.expiry&&fd(c.expiry)]].filter(a=>a[1]).map(a=>`<div>${a[0]} ${esc(a[1])}</div>`).join('')}<p class=mu style="font-size:14px">${t('chg')}</p><button onclick=sbmContact()>${t('renew')}</button></div>`+(NT.length?`<div class=card><h4>📢 ${t('oldMsg')}</h4>${NT.map(z=>`<p style="white-space:pre-wrap"><b>${esc(z.title)}</b><br>${esc(z.message)}</p>`).join('')}</div>`:'')};
+V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-height:2.1"><h3>👤 ${t('hMe')}</h3>${[['🙂',c.person],['🏪',c.shopName],['✉️',c.owner||c.email],['📞',c.phone],['📍',c.address],['🧾',c.gst],['🎫',c.plan],['📅',c.expiry&&fd(c.expiry)]].filter(a=>a[1]).map(a=>`<div>${a[0]} ${esc(a[1])}</div>`).join('')}${c.key?`<button onclick=editMe()>✏ ${t('edit')}</button> `:''}<button onclick=sbmContact()>${t('renew')}</button></div>`+(NT.length?`<div class=card><h4>📢 ${t('oldMsg')}</h4>${NT.map(z=>`<p style="white-space:pre-wrap"><b>${esc(z.title)}</b><br>${esc(z.message)}</p>`).join('')}</div>`:'')};
+function editMe(){const c=lic(),F=[['person','name'],['shopName','bizName'],['phone','phone'],['address','address'],['gst','gst']],d=document.createElement('dialog');
+ d.style.cssText='width:min(420px,92vw);border:1px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--t)';
+ d.innerHTML=`<h3>✏ ${t('hMe')}</h3>${F.map(([k,l])=>`<label style="display:block;margin:8px 0">${t(l)}<input name=${k} value="${esc(c[k]||'')}"></label>`).join('')}<label style="display:block">Email 🔒<input value="${esc(c.owner||c.email||'')}" disabled></label><p data-m></p><button data-s>💾 ${t('save')}</button> <button data-x>${t('cancel')}</button>`;
+ document.body.appendChild(d);d.showModal();d.onclose=()=>d.remove();d.querySelector('[data-x]').onclick=()=>d.close();
+ const b=d.querySelector('[data-s]'),m=d.querySelector('[data-m]');
+ b.onclick=async()=>{const p={action:'updateProfile',key:c.key,device:sbmDevice()};F.forEach(([k])=>p[k]=d.querySelector(`[name=${k}]`).value.trim());
+  b.disabled=true;m.textContent='…';
+  try{const x=await sbmCall(p);if(!x.ok)throw new Error(x.error||x.message||x.status);
+   const {ok,...n}=x;localStorage.sbmLicense=JSON.stringify({...c,...n});const s=byId(cur);if(s){s.name=n.shopName;put(s)}d.close();toast(t('saved'));r()}
+  catch(e){m.textContent='⚠ '+e.message;b.disabled=false}}}
+/* PC keyboard shortcuts */
+document.addEventListener('keydown',ev=>{if(!ev.altKey||ev.ctrlKey||ev.metaKey)return;
+ if(sessionStorage.sbmAdmin||document.querySelector('#sbm-go,dialog[open]')||!document.querySelector('#nav button, #nav a'))return;
+ const K={KeyH:()=>go('dash'),KeyS:()=>qa('S'),KeyB:()=>qa('P'),KeyX:()=>{if(!isRO())qa('X')},KeyU:()=>go('pay'),KeyP:()=>go('parties'),KeyK:()=>go('stock'),KeyR:()=>go('rep'),KeyM:()=>go('me'),
+  Slash:()=>alert('Alt+H ಮುಖಪುಟ\nAlt+S ಮಾರಾಟ\nAlt+B ಖರೀದಿ\nAlt+X ಖರ್ಚು\nAlt+U ಬಾಕಿ\nAlt+P ಪಾರ್ಟಿ\nAlt+K ಸ್ಟಾಕ್\nAlt+R ವರದಿ\nAlt+M ನನ್ನ ವಿವರ\nAlt+/ ಸಹಾಯ')};
+ if(K[ev.code]){ev.preventDefault();K[ev.code]()}});
 qa=function(d){const show=()=>{tab='entry';EDIT='';r();scrollTo(0,0)};setMode(d);
  if(CART.length&&!isRO())ask(`<h3>🛒 ${CART.length} ${t('item')}: ${t('unsavedQ')}</h3>`,()=>{CART=[];show()},t(d=='P'?'newS':'newC'),t('keepC'),'g1').querySelector('[data-k=n]').addEventListener('click',show);else show()};
 Object.assign(TR,{unsavedQ:['ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ','not saved yet','अभी सेव नहीं'],newC:['🆕 ಹೊಸ ಗ್ರಾಹಕ','🆕 New customer','🆕 नया ग्राहक'],keepC:['ಹಳೆಯ ಬಿಲ್ ಮುಂದುವರಿಸಿ','Continue old bill','पुराना बिल जारी']});

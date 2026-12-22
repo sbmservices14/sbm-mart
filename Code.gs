@@ -27,6 +27,7 @@ function route_(a,p,body){
   if(a==='googleLogin')return googleLogin_(p);
   if(a==='adminShopData')return adminShopData_(p);
   if(a==='register')return register_(p);
+  if(a==='updateProfile')return updateProfile_(p);
   if(a==='renewalQuote')return renewalQuote_(p);
   if(a==='requestManualPayment')return requestManualPayment_(p);
   if(a==='verify')return verify_(p);
@@ -104,6 +105,20 @@ function adminExtend_(p){admin_(p);const s=sheet_(),row=Number(p.row);if(row<2||
 function adminResetDevices_(p){admin_(p);const s=sheet_(),row=Number(p.row);if(row<2||row>s.getLastRow())throw new Error('Invalid row');const c=s.getRange(row,11);let list=String(c.getValue()||'').split(',').filter(Boolean);list=p.device?list.filter(x=>x!==String(p.device)):[];c.setValue(list.join(','));return {ok:true,devices:list}}
 function adminList_(p){admin_(p);return {ok:true,shops:rows_().map(x=>({row:x.row,...x.data}))}}
 function adminCreateKey_(p){admin_(p);let s=sheet_(),row=Number(p.row);if(row<2||row>s.getLastRow())throw new Error('Invalid row');let name=String(p.plan||'OFFLINE'),limitRaw=Number(p.limit||1),daysRaw=Number(p.days||(String(p.plan||'').toUpperCase()==='LIFETIME'?365:30));if(!Number.isInteger(limitRaw)||limitRaw<1||limitRaw>50)throw new Error('Device limit must be between 1 and 50');if(!Number.isInteger(daysRaw)||daysRaw<1||daysRaw>3650)throw new Error('Validity must be between 1 and 3650 days');let limit=limitRaw,days=daysRaw,key='SBM-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase(),start=new Date(),end=new Date(start.getTime()+days*86400000);s.getRange(row,5,1,9).setValues([[key,name,'ACTIVE',start,end,limit,'','',String(p.notes||'')]]);return {ok:true,key,expiry:ymd_(end)}}
+// Shop owner edits own details. Email (login identity) is never changed here.
+function updateProfile_(p){
+  const lk=LockService.getScriptLock();lk.waitLock(20000);
+  try{
+    const v=verify_({key:p.key,device:p.device},true);if(!v.ok)throw new Error('License '+v.status);
+    const f=find_(p.key),s=sheet_(),clean=(x,n)=>String(x||'').trim().replace(/^[=+@-]+/,'').slice(0,n);
+    const shopName=clean(p.shopName,100),person=clean(p.person,100),address=clean(p.address,200),gst=clean(p.gst,20).toUpperCase(),phone=String(p.phone||'').replace(/\D/g,'').slice(-10);
+    if(!person||!shopName||address.length<5)throw new Error('ಹೆಸರು, ಅಂಗಡಿ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ ಕಡ್ಡಾಯ');
+    if(!/^[6-9]\d{9}$/.test(phone))throw new Error('ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ');
+    if(rows_().some(x=>x.row!==f.row&&String(x.data.phone||'').replace(/\D/g,'').slice(-10)===phone))throw new Error('ಈ ಮೊಬೈಲ್ ಬೇರೆ ಖಾತೆಯಲ್ಲಿದೆ');
+    s.getRange(f.row,2).setValue(shopName);s.getRange(f.row,4).setValue(phone);s.getRange(f.row,14,1,3).setValues([[address,gst,person]]);
+    return {ok:true,shopName:shopName,person:person,phone:phone,address:address,gst:gst};
+  }finally{lk.releaseLock()}
+}
 function adminUpdate_(p){
   admin_(p);const s=sheet_(),row=Number(p.row);if(!Number.isInteger(row)||row<2||row>s.getLastRow())throw new Error('Invalid row');
   if(p.status!==undefined){const st=String(p.status);if(!['ACTIVE','SUSPENDED','PENDING'].includes(st))throw new Error('Invalid status');s.getRange(row,7).setValue(st);}
@@ -111,8 +126,8 @@ function adminUpdate_(p){
   if(p.limit!==undefined){const lim=Number(p.limit);if(!Number.isInteger(lim)||lim<1||lim>50)throw new Error('Device limit must be between 1 and 50');s.getRange(row,10).setValue(lim);}
   if(p.shopName!==undefined){const v=String(p.shopName).trim().slice(0,100);if(!v)throw new Error('Shop name required');s.getRange(row,2).setValue(v);}
   const old=rowObj_(s.getRange(row,1,1,16).getValues()[0]),digits=x=>String(x||'').replace(/\D/g,'').slice(-10);
-  if(p.owner!==undefined){const v=String(p.owner).trim().toLowerCase();if(v&&v!==String(old.owner||'').toLowerCase()){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))throw new Error('Invalid email');if(rows_().some(x=>x.row!==row&&String(x.data.owner||'').toLowerCase()===v))throw new Error('Email already used by another shop');}s.getRange(row,3).setValue(v);}
-  if(p.phone!==undefined){const v=digits(p.phone);if(v&&v!==digits(old.phone)){if(v.length!==10)throw new Error('Mobile must be 10 digits');if(rows_().some(x=>x.row!==row&&digits(x.data.phone)===v))throw new Error('Mobile already used by another shop');}s.getRange(row,4).setValue(v);}
+  if(p.owner!==undefined){const v=String(p.owner).trim().toLowerCase();if(!v&&old.owner)throw new Error('Email required');if(v&&v!==String(old.owner||'').toLowerCase()){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))throw new Error('Invalid email');if(rows_().some(x=>x.row!==row&&String(x.data.owner||'').toLowerCase()===v))throw new Error('Email already used by another shop');}s.getRange(row,3).setValue(v);}
+  if(p.phone!==undefined){const v=digits(p.phone);if(!v&&old.phone)throw new Error('Mobile required');if(v&&v!==digits(old.phone)){if(!/^[6-9]\d{9}$/.test(v))throw new Error('Mobile must be 10 digits');if(rows_().some(x=>x.row!==row&&digits(x.data.phone)===v))throw new Error('Mobile already used by another shop');}s.getRange(row,4).setValue(v);}
   if(p.address!==undefined)s.getRange(row,14).setValue(String(p.address).trim().slice(0,200));
   if(p.person!==undefined)s.getRange(row,16).setValue(String(p.person).trim().slice(0,100));
   if(p.gst!==undefined){s.getRange(row,15).setValue(String(p.gst).trim().toUpperCase().slice(0,20));}
