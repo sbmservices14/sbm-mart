@@ -131,6 +131,7 @@ main{overflow-x:clip}input,textarea{scroll-margin:90px 0 120px}
 .tiles .tile:nth-child(-n+2) span{width:84px;height:84px;line-height:84px;font-size:48px}.ppl{width:100%;font-size:19px;margin:8px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .today{margin:0;padding:14px 6px;cursor:pointer}.two .today b{font-size:28px}
 .tdall{width:100%;margin:10px 0;font-size:19px}.now{text-align:center;margin:8px 0}
+.chips input[type=date]{width:auto;flex:1}.txn .person{margin:6px 0;flex-direction:row}
 </style></head><body>
 <header><button id=hb onclick="go('dash')" aria-label="Home">🏠</button><div class=lg onclick="go('me')"><div style="min-width:0"><b id=hn></b><small id=hd></small></div></div>
 <button onclick="sbmShareApp()" title="Share app" aria-label="Share app" style="background:#fff;color:#0f5132;border:0;border-radius:8px;padding:7px 11px;font-weight:700">📤</button>
@@ -306,9 +307,13 @@ function annDlg(x){const opts=`<option value="ALL">${T('annAll')}</option>`+S.ma
 async function nlsDlg(){try{note('…');const o=await A('adminNoticeList');note('');
  const m=mdl(`<h3>📋 ${T('nList')}</h3>${(o.notices||[]).map(n=>`<div class=li style="display:block"><b>${e(n.title)}</b> <small class=mu>→ ${n.target==='ALL'?T('annAll'):e(n.targetName)} · ${e(String(n.created).slice(0,10))}${n.expired?' · ⛔':''}</small><br><span style="white-space:pre-wrap;font-size:13px">${e(n.message)}</span><br><button class="s r" data-d="${e(n.id)}">${T('nDel')}</button></div>`).join('')||`<p class=mu>${T('nNone')}</p>`}<div class=bt style="margin-top:10px"><button class=o data-k=x>${T('close')}</button></div>`);
  m.querySelector('[data-k=x]').onclick=()=>m.remove();m.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{try{await A('adminNoticeDelete',{id:b.dataset.d});m.remove();nlsDlg()}catch(er){note(er.message)}})}catch(er){note(er.message)}}
-function edtDlg(x){const m=mdl(`<h3>✏ ${T('edtDet')}</h3><label>${T('shop')}<input id=ex1 value="${e(x.shopName)}"></label><label style="margin-top:8px">${T('owner')}<input id=ex2 type=email value="${e(x.owner)}"></label><label style="margin-top:8px">${T('phone')}<input id=ex3 type=tel value="${e(x.phone)}"></label><label style="margin-top:8px">${T('addrL')}<textarea id=ex4 style="padding:9px;height:72px;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--t);font:inherit">${e(x.address||'')}</textarea></label><label style="margin-top:8px">GSTIN<input id=ex5 value="${e(x.gst||'')}" maxlength=20></label><p class=mu style="font-size:12px">${T('edtNote')}</p><button data-k=s style="width:100%">${T('apply')}</button><div class=bt style="margin-top:10px"><button class=o data-k=x>${T('close')}</button></div>`),q=z=>m.querySelector(z);
+function edtDlg(x){const m=mdl(`<h3>✏ ${T('edtDet')}</h3><label>${T('shop')}<input id=ex1 value="${e(x.shopName)}"></label><label style="margin-top:8px">👤 ${T('ownerN')}<input id=ex6 value="${e(x.person||'')}"></label><label style="margin-top:8px">${T('owner')}<input id=ex2 type=email value="${e(x.owner)}"></label><label style="margin-top:8px">${T('phone')}<input id=ex3 type=tel value="${e(x.phone)}"></label><label style="margin-top:8px">${T('addrL')}<textarea id=ex4 style="padding:9px;height:72px;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--t);font:inherit">${e(x.address||'')}</textarea></label><label style="margin-top:8px">GSTIN<input id=ex5 value="${e(x.gst||'')}" maxlength=20></label><p class=mu style="font-size:12px">${T('edtNote')}</p><button data-k=s style="width:100%">${T('apply')}</button><div class=bt style="margin-top:10px"><button class=o data-k=x>${T('close')}</button></div>`),q=z=>m.querySelector(z);
  q('[data-k=x]').onclick=()=>m.remove();
- q('[data-k=s]').onclick=()=>{const v={shopName:q('#ex1').value.trim(),owner:q('#ex2').value.trim(),phone:q('#ex3').value.trim(),address:q('#ex4').value.trim(),gst:q('#ex5').value.trim()};if(!v.shopName||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.owner)||v.phone.replace(/\D/g,'').length<10||v.address.length<5){alert(T('needAll'));return}m.remove();run(()=>A('adminUpdate',{row:x.row,...v}))}}
+ q('[data-k=s]').onclick=()=>{const all={shopName:q('#ex1').value.trim(),person:q('#ex6').value.trim(),owner:q('#ex2').value.trim(),phone:q('#ex3').value.trim(),address:q('#ex4').value.trim(),gst:q('#ex5').value.trim()},v={};
+ for(const k in all)if(all[k]!==String(x[k]==null?'':x[k]).trim())v[k]=all[k];
+ const bad=!all.shopName?'Shop name':v.owner&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.owner)?'Email':v.phone&&v.phone.replace(/\D/g,'').length<10?'Mobile (10)':'';
+ if(bad){alert('⚠ '+bad);return}m.remove();if(Object.keys(v).length)run(()=>A('adminUpdate',{row:x.row,...v}))}}
+
 function valDlg(x){const td=ld(new Date()),m=mdl(`<h3>📅 ${T('valTitle')}</h3><p style="margin:0 0 8px"><b>${e(x.shopName)}</b><br>${T('valCur')}: <b>${e(x.expiry||'—')}</b> (${adLeftTxt(x)})</p>
  <div class=chips>${[-30,-7,7,30,90,365].map(n=>`<button data-n="${n}">${n>0?'+':''}${n}</button>`).join('')}</div>
  <label>${T('valAdd')}<input id=vx type=number step=1 placeholder="30 / -30"></label><button data-k=a style="width:100%">${T('apply')}</button>
@@ -733,10 +738,24 @@ document.addEventListener('change',e=>{const i=e.target;if(i.type=='date'&&i.clo
 const putD=put;put=function(x,k){if(!x.del&&['txn','exp','pay'].includes(x.type)){if(wrongDate()){toast(t('badDate'),5000);return}if(x.date>today()){toast(t('noFuture'),3500);return}}putD(x,k)};
 const dateOk=f=>function(...a){if(wrongDate()){toast(t('badDate'),5000);return}return f.apply(this,a)};
 saveE=dateOk(saveE);saveX=dateOk(saveX);savePay=dateOk(savePay);smAdd=dateOk(smAdd);smFix=dateOk(smFix);
-V.today=()=>{const td=today(),A=tx().filter(x=>x.date==td).sort(newest),X=ex().filter(x=>x.date==td);
- const sec=(d,title)=>{const L=A.filter(x=>x.dir==d);return `<div class=card><div class=hd><h4>${title}</h4><b>${fmt(sum(L,'amt'))}</b></div>${L.map(x=>`<button class=person data-k="${esc(gKey(x))}" onclick="openP(this.dataset.k)"><span><b>${esc(gName(x))}</b><small>${esc(x.item)} ${x.sm?'':qd(x)}</small></span><span class=n><b>${fmt(x.amt)}</b><small>${t('paid')} ${fmt(x.paid)}${x.amt-x.paid>0?` · <span class=red>${t('balance')} ${fmt(r2(x.amt-x.paid))}</span>`:''}</small></span></button>`).join('')||NO()}</div>`};
- return `<h3>📋 ${t('tdAll')} · ${fd(td)}</h3>${sec('S','🛒 '+t('hSell'))}${sec('P','📦 '+t('hBuy'))}<div class=card><div class=hd><h4>🧾 ${t('hExp')}</h4><b>${fmt(sum(X,'amt'))}</b></div>${X.map(x=>`<div class=li><span>${esc(x.cat)} <small class=mu>${esc(x.note||'')}</small></span><b>${fmt(x.amt)}</b></div>`).join('')||NO()}</div>`};
-Object.assign(TR,{tdS:['ಇಂದಿನ ಮಾರಾಟ',"Today's sales",'आज की बिक्री'],tdP:['ಇಂದಿನ ಖರೀದಿ',"Today's purchase",'आज की खरीद'],tdAll:['ಇಂದಿನ ವ್ಯವಹಾರ',"Today's transactions",'आज का लेन-देन'],noFuture:['ಮುಂದಿನ ದಿನಾಂಕ ಹಾಕುವಂತಿಲ್ಲ','Future date is not allowed','आगे की तारीख नहीं डाल सकते'],badDate:['⚠ ಫೋನ್ / PC ದಿನಾಂಕ ತಪ್ಪಾಗಿದೆ. ಸರಿಪಡಿಸಿ.','⚠ Phone / PC date is wrong. Please correct it.','⚠ फ़ोन / PC की तारीख गलत है। ठीक करें।']});
+let TF={d:'today',k:'',n:50};
+function tfSet(k,v){TF[k]=v;if(k!='n')TF.n=50;r()}
+V.today=()=>{const day=TF.d=='today'?today():TF.d,ok=x=>(!day||x.date==day),G=new Map();
+ tx().filter(x=>ok(x)&&(!TF.k||x.dir==TF.k)).sort(newest).forEach(x=>{const k=x.date+x.dir+(x.sm?'sm':x.bid||x.id);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ const all=[...G.values()],X=TF.k?[]:ex().filter(ok),tot=d=>fmt(sum(all.flat().filter(x=>x.dir==d),'amt'));
+ const btn=(k,v,n)=>`<button class="${TF[k]===v?'':'o'}" onclick="tfSet('${k}','${v}')">${n}</button>`;
+ const card=L=>{const x=L[0],amt=r2(sum(L,'amt')),paid=r2(sum(L,'paid')),due=r2(amt-paid),disc=r2(sum(L,'disc')),ph=(byId(x.party)||{}).phone||x.wp||'';
+  return `<div class="card txn"><div class=hd><b>${x.dir=='S'?'🛒 '+t('hSell'):'📦 '+t('hBuy')}</b><small>${fd(x.date)}${x.at?' · '+new Date(x.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''}</small></div>
+  <button class=person data-k="${esc(gKey(x))}" onclick="openP(this.dataset.k)"><span><b>👤 ${esc(gName(x))}</b><small>${esc(ph)}</small></span><span>›</span></button>
+  ${L.map(z=>`<div class=li><span>${esc(z.item)} <small class=mu>${esc(z.brand||'')} ${z.sm?'':qd(z)}${z.price&&!z.sm?' × '+fmt(z.price):''}</small></span><b>${fmt(z.amt)}</b></div>`).join('')}
+  ${disc>0?`<div class=li><span>🏷 ${t('discS')}</span><span>− ${fmt(disc)}</span></div>`:''}<div class=li><b>${t('amount')}</b><b>${fmt(amt)}</b></div><div class=li><span>${t('paid')} (${esc(x.mode||'')})</span><span>${fmt(paid)}</span></div>
+  <div class=li><b class="${due>0?'red':'ok'}">${due>0?t('balance')+' '+fmt(due):'✔ '+t('fullPaid')}</b></div>${x.dir=='S'&&!x.sm?billBtns(x.id):''}</div>`};
+ return `<h3>📋 ${t('tdAll')}</h3><div class=chips>${btn('d','today',t('cToday'))}${btn('d','',t('cAll'))}<input type=date value="${day}" max="${today()}" onchange="tfSet('d',this.value)"></div><div class=chips>${btn('k','',t('cAll'))}${btn('k','S','🛒 '+t('hSell'))}${btn('k','P','📦 '+t('hBuy'))}</div>
+ <div class=note><div class=li><span>🛒 ${t('hSell')}</span><b>${tot('S')}</b></div><div class=li><span>📦 ${t('hBuy')}</span><b>${tot('P')}</b></div>${X.length?`<div class=li><span>🧾 ${t('hExp')}</span><b>${fmt(sum(X,'amt'))}</b></div>`:''}</div>
+ <div onclick="const b=event.target.closest('[data-a]');if(b)billAct(b.dataset.a,b.dataset.id)">${all.slice(0,TF.n).map(card).join('')||NO()}</div>${all.length>TF.n?`<button class=o onclick="tfSet('n',TF.n+50)">⬇ +50</button>`:''}
+ ${X.length?`<div class=card><h4>🧾 ${t('hExp')}</h4>${X.map(z=>`<div class=li><span>${esc(z.cat)} <small class=mu>${fd(z.date)} ${esc(z.note||'')}</small></span><b>${fmt(z.amt)}</b></div>`).join('')}</div>`:''}`};
+Object.assign(TR,{cToday:['ಇಂದು','Today','आज'],cAll:['ಎಲ್ಲಾ','All','सभी'],fullPaid:['ಪೂರ್ತಿ ಪಾವತಿ','Fully paid','पूरा भुगतान']});
+Object.assign(TR,{tdS:['ಇಂದಿನ ಮಾರಾಟ',"Today's sales",'आज की बिक्री'],tdP:['ಇಂದಿನ ಖರೀದಿ',"Today's purchase",'आज की खरीद'],tdAll:['ವ್ಯವಹಾರಗಳು','Transactions','लेन-देन'],noFuture:['ಮುಂದಿನ ದಿನಾಂಕ ಹಾಕುವಂತಿಲ್ಲ','Future date is not allowed','आगे की तारीख नहीं डाल सकते'],badDate:['⚠ ಫೋನ್ / PC ದಿನಾಂಕ ತಪ್ಪಾಗಿದೆ. ಸರಿಪಡಿಸಿ.','⚠ Phone / PC date is wrong. Please correct it.','⚠ फ़ोन / PC की तारीख गलत है। ठीक करें।']});
 /* tap to open, tap again to close */
 const OPEN={qa:0,xd:0};
 Object.assign(TR,{fQa:['ಚಿಲ್ಲರೆ ಮಾರಾಟ','Small sales','छोटी बिक्री'],fXd:['ಖರ್ಚು','Expenses','खर्च'],okB:['ಸರಿ, ಗೊತ್ತಾಯಿತು','OK','ठीक है'],oldMsg:['ಹಳೆಯ ಪ್ರಕಟಣೆಗಳು','Past messages','पुरानी सूचनाएँ']});
@@ -827,10 +846,10 @@ function saveE(go){if(go&&g('dir')=='S'&&!g('pt')){let w=g('wp').trim();if(w&&!w
  let net=r2(sub-D),pv=g('pd');if(md=='Partial'&&pv==='')return toast(t('needPaid'));
  let pd=pv===''?(md=='Pending'?0:net):r2(+pv);
  if(pd<0)return toast(t('badPaid'));if(pd<net-.009&&!g('pt'))return toast(t('needParty'));
- let bid=uid();if(EDIT){let o=byId(EDIT);if(o){bid=o.bid||o.id;o.del=2;put(o)}EDIT=''}
+ let bid=uid(),at=Date.now();if(EDIT){let o=byId(EDIT);if(o){bid=o.bid||o.id;at=o.at;o.del=2;put(o)}EDIT=''}
  let k=[g('dir'),g('pt')],wn=k[1]?'':cn(g('wn')),wp=k[1]?'':g('wp').trim(),dt=g('dt')||today(),rem=pd,dr=D;
  items.forEach((x,i)=>{let last=i==items.length-1,b=netOf(x),d=Math.min(b,last?dr:r2(sub?D*b/sub:0)),n=r2(b-d);dr=r2(dr-d);let p=last?rem:Math.min(n,rem);rem=r2(rem-p);
-  put({id:uid(),bid,type:'txn',shop:cur,date:dt,dir:k[0],party:k[1],item:x.item,brand:x.brand,qty:x.qty,unit:x.unit,price:x.price,amt:n,gross:x.amt,disc:r2(d+(x.idisc||0)),idisc:x.idisc||0,paid:p,mode:md,wn,wp})});
+  put({id:uid(),bid,at,type:'txn',shop:cur,date:dt,dir:k[0],party:k[1],item:x.item,brand:x.brand,qty:x.qty,unit:x.unit,price:x.price,amt:n,gross:x.amt,disc:r2(d+(x.idisc||0)),idisc:x.idisc||0,paid:p,mode:md,wn,wp})});
  CART=[];AMAN=0;toast(t('saved'));r();$('#dir').value=k[0];$('#pt').value='';wkSh();
  if(k[0]=='S'&&(k[1]||wn||wp)){let x0={party:k[1],wn,wp,date:dt};if(go=='wa')waBillNow(x0);else if(go=='sh'){BP=x0.party||'w:'+wk(x0);BD=x0.date;shareDoc('bill')}}}
 Object.assign(TR,{iDiscL:['ವಸ್ತು ರಿಯಾಯಿತಿ','Item discount','सामान पर छूट']});

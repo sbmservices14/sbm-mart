@@ -110,9 +110,11 @@ function adminUpdate_(p){
   if(p.expiry!==undefined){const d=String(p.expiry);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!isFinite(new Date(d+'T12:00:00+05:30').getTime()))throw new Error('Expiry must be YYYY-MM-DD');s.getRange(row,9).setValue(new Date(d+'T12:00:00+05:30'));}
   if(p.limit!==undefined){const lim=Number(p.limit);if(!Number.isInteger(lim)||lim<1||lim>50)throw new Error('Device limit must be between 1 and 50');s.getRange(row,10).setValue(lim);}
   if(p.shopName!==undefined){const v=String(p.shopName).trim().slice(0,100);if(!v)throw new Error('Shop name required');s.getRange(row,2).setValue(v);}
-  if(p.owner!==undefined){const v=String(p.owner).trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))throw new Error('Invalid email');if(rows_().some(x=>x.row!==row&&String(x.data.owner||'').toLowerCase()===v))throw new Error('Email already used by another shop');s.getRange(row,3).setValue(v);}
-  if(p.phone!==undefined){const v=String(p.phone).replace(/\D/g,'').slice(-10);if(v.length!==10)throw new Error('Mobile must be 10 digits');if(rows_().some(x=>x.row!==row&&String(x.data.phone||'').replace(/\D/g,'').slice(-10)===v))throw new Error('Mobile already used by another shop');s.getRange(row,4).setValue(v);}
-  if(p.address!==undefined){const v=String(p.address).trim().slice(0,200);if(v.length<5)throw new Error('Address required');s.getRange(row,14).setValue(v);}
+  const old=rowObj_(s.getRange(row,1,1,16).getValues()[0]),digits=x=>String(x||'').replace(/\D/g,'').slice(-10);
+  if(p.owner!==undefined){const v=String(p.owner).trim().toLowerCase();if(v&&v!==String(old.owner||'').toLowerCase()){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))throw new Error('Invalid email');if(rows_().some(x=>x.row!==row&&String(x.data.owner||'').toLowerCase()===v))throw new Error('Email already used by another shop');}s.getRange(row,3).setValue(v);}
+  if(p.phone!==undefined){const v=digits(p.phone);if(v&&v!==digits(old.phone)){if(v.length!==10)throw new Error('Mobile must be 10 digits');if(rows_().some(x=>x.row!==row&&digits(x.data.phone)===v))throw new Error('Mobile already used by another shop');}s.getRange(row,4).setValue(v);}
+  if(p.address!==undefined)s.getRange(row,14).setValue(String(p.address).trim().slice(0,200));
+  if(p.person!==undefined)s.getRange(row,16).setValue(String(p.person).trim().slice(0,100));
   if(p.gst!==undefined){s.getRange(row,15).setValue(String(p.gst).trim().toUpperCase().slice(0,20));}
   if(p.notes!=null)s.getRange(row,13).setValue(String(p.notes).slice(0,1000));return {ok:true};
 }
