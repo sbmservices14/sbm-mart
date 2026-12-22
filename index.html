@@ -124,6 +124,11 @@ header{gap:6px;padding-left:8px;padding-right:8px}header>button,header>#lng{min-
 #hb{font-size:18px;padding:0 9px;min-height:38px}#lng{width:auto;font-size:14px;padding:0 4px}header .lg{cursor:pointer}
 #hn{font-size:17px}#hd{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fold{width:100%;margin:8px 0;font-size:18px;text-align:left}.ann{border:2px solid var(--gold);background:var(--c3)}.ann button{width:100%}
+header{position:fixed;top:0;left:0;right:0}
+main{overflow-x:clip}input,textarea{scroll-margin:90px 0 120px}
+.tiles{grid-template-columns:repeat(6,1fr)}.tiles .tile{grid-column:span 2}
+.tiles .tile:nth-child(-n+2){grid-column:span 3;min-height:150px;font-size:22px;border-width:3px}
+.tiles .tile:nth-child(-n+2) span{width:84px;height:84px;line-height:84px;font-size:48px}.ppl{width:100%;font-size:19px;margin:8px 0}
 </style></head><body>
 <header><button id=hb onclick="go('dash')" aria-label="Home">🏠</button><div class=lg onclick="go('me')"><div style="min-width:0"><b id=hn></b><small id=hd></small></div></div>
 <button onclick="sbmShareApp()" title="Share app" aria-label="Share app" style="background:#fff;color:#0f5132;border:0;border-radius:8px;padding:7px 11px;font-weight:700">📤</button>
@@ -706,6 +711,9 @@ async function billAct(act,id){const x=id&&byId(id);if(x){BP=bk(x);BD=x.date}if(
   if(act=='sh'&&navigator.canShare&&navigator.canShare({files:[F]})){try{await navigator.share({files:[F],title:name,text:o.msg});return}catch(e){if(e.name=='AbortError')return}}
   dl(F,name);toast(t('dlDone'))}catch(e){toast('⚠ '+(e.message||e),4000)}}
 function bgR(){if(['entry','pay','parties','bak'].includes(tab)||document.querySelector('.mod'))fillHead();else r()}
+const pinTop=()=>{const hd=$('header'),v=window.visualViewport;if(!hd)return;document.body.style.paddingTop=hd.offsetHeight+'px';hd.style.transform=v&&v.offsetTop>0?`translateY(${v.offsetTop}px)`:''};
+if(window.visualViewport){visualViewport.addEventListener('resize',pinTop);visualViewport.addEventListener('scroll',pinTop)}
+addEventListener('resize',pinTop);addEventListener('scroll',pinTop,{passive:true});setTimeout(pinTop,300);
 /* tap to open, tap again to close */
 const OPEN={qa:0,xd:0};
 Object.assign(TR,{fQa:['ಚಿಲ್ಲರೆ ಮಾರಾಟ','Small sales','छोटी बिक्री'],fXd:['ಖರ್ಚು','Expenses','खर्च'],okB:['ಸರಿ, ಗೊತ್ತಾಯಿತು','OK','ठीक है'],oldMsg:['ಹಳೆಯ ಪ್ರಕಟಣೆಗಳು','Past messages','पुरानी सूचनाएँ']});
@@ -1177,7 +1185,7 @@ function forgot(lk){let d=document.createElement('div');d.className='mod';
 function lock(){localStorage.removeItem("pin");localStorage.removeItem("pinrec");}
 function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localStorage.cur=cur;fillHead();$('#lng').value=LANG;
  $('#shop').innerHTML=S.length?S.map(s=>`<option value=${s.id} ${s.id==cur?'selected':''}>🏪 ${esc(s.name)}</option>`).join(''):`<option>${t('noShop')}</option>`;
- $('#nav').innerHTML=N.map(([k,i,l])=>`<a class="${k==tab||(k=='pay'&&(tab=='stmt'||tab=='psum'))||(k=='entry'&&tab=='bill')?'on':''}" onclick="go('${k}')"><span>${i}</span>${t(l)}</a>`).join('');
+ $('#nav').innerHTML=N.map(([k,i,l])=>`<a class="${k==tab||(k=='pay'&&(tab=='stmt'||tab=='psum'))||(k=='entry'&&tab=='bill')?'on':''}" onclick="${k=='buy'?"qa('P')":k=='entry'?"qa('S')":`go('${k}')`}"><span>${i}</span>${t(l)}</a>`).join('');
  $('#m').innerHTML=!cur&&tab!='bak'?`<div class=card style="text-align:center;padding:30px 16px"><div style="font-size:44px">🏪</div><h3>${t('welcome')}</h3><p class=mu>${t('addShopFirst')}</p><button onclick=addShop()>${t('addShopBtn')}</button><p class=mu style="font-size:13px;margin-top:18px"><a href="#" onclick="go('bak');return false">${t('haveData')}</a></p></div>`:(V[tab]||V.dash)();
  if(tab=='entry'){if(EDIT)fillE();pkAll();wkSh();sumR()}cl()}
 
@@ -1203,24 +1211,26 @@ const roStop=f=>function(...a){if(isRO()){toast(t('roNo'),3500);return}return f.
 addShop=roStop(addShop);renShop=roStop(renShop);delShop=roStop(delShop);saveE=roStop(saveE);addItem=roStop(addItem);saveX=roStop(saveX);delR=roStop(delR);cp=roStop(cp);saveP=roStop(saveP);savePay=roStop(savePay);smAdd=roStop(smAdd);smFix=roStop(smFix);quickParty=roStop(quickParty);mkParty=roStop(mkParty);saveBiz=roStop(saveBiz);restore=roStop(restore);restoreMany=roStop(restoreMany);purge=roStop(purge);imp=roStop(imp);mergeAll=roStop(mergeAll);
 const put0=put;put=function(x,k){if(isRO()&&x.type!='shop')return;put0(x,k)};
 const cloud0=sbmCloudSave;sbmCloudSave=async()=>{if(!isRO())return cloud0()};
-N.splice(0,N.length,['dash','🏠','hHome'],['pay','💰','hDue'],['entry','🛒','hSell'],['parties','👥','hPpl'],['bak','⚙️','nSet']);
+N.splice(0,N.length,['dash','🏠','hHome'],['pay','💰','hDue'],['entry','🛒','hSell'],['buy','📦','hBuy'],['bak','⚙️','nSet']);
 /* short vibration on every tap (phones that support it) */
 addEventListener('pointerup',e=>{if(e.pointerType!='mouse'&&e.target.closest('button,nav a'))navigator.vibrate&&navigator.vibrate(12)},{passive:true});
 V.more=V.dash;
 const tile=(i,k,c,a)=>`<button class=tile style="background:${c}" onclick="${a}"><span>${i}</span>${t(k)}</button>`;
 V.dash=()=>{const ro=isRO(),td=today(),S=tx().filter(x=>x.dir=='S');
- return `${ro?'':licWarn()}${noticeH()}<div class=today><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=tiles>${ro?tile('📖','hOld','#0f5132',"go('entry')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('👥','hPpl','#a5530b',"go('parties')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}${tile('👤','hMe','#8a2f6b',"go('me')")}</div>`};
+ return `${ro?'':licWarn()}${noticeH()}<div class=today><small>${t('todaySale')}</small><b>${fmt(sum(S.filter(x=>x.date==td),'amt'))}</b></div><div class=tiles>${ro?tile('📖','hOld','#0f5132',"go('entry')"):tile('🛒','hSell','#157347',"qa('S')")+tile('📦','hBuy','#0b5ed7',"qa('P')")+tile('🧾','hExp','#6f42c1',"qa('X')")}${tile('💰','hDue','#b02a37',"go('pay')")}${tile('🏬','hStock','#0c6e7a',"go('stock')")}${tile('📈','hRep','#495057',"go('rep')")}${tile('📊','hMore','#7a5c00',"go('more')")}${tile('👤','hMe','#8a2f6b',"go('me')")}</div>`};
 V.me=()=>{const c=lic();return `<div class=card style="font-size:18px;line-height:2.1"><h3>👤 ${t('hMe')}</h3>${[['🙂',c.person],['🏪',c.shopName],['✉️',c.owner||c.email],['📞',c.phone],['📍',c.address],['🧾',c.gst],['🎫',c.plan],['📅',c.expiry&&fd(c.expiry)]].filter(a=>a[1]).map(a=>`<div>${a[0]} ${esc(a[1])}</div>`).join('')}<p class=mu style="font-size:14px">${t('chg')}</p><button onclick=sbmContact()>${t('renew')}</button></div>`+(NT.length?`<div class=card><h4>📢 ${t('oldMsg')}</h4>${NT.map(z=>`<p style="white-space:pre-wrap"><b>${esc(z.title)}</b><br>${esc(z.message)}</p>`).join('')}</div>`:'')};
 const qa0=qa;qa=function(d){if(d=='X')OPEN.xd=1;if(d!='X'&&CART.length)ask(`<h3>🛒 ${CART.length} ${t('item')}: ${t('unsavedQ')}</h3>`,()=>{CART=[];qa0(d)},t('newC'),t('keepC'),'g1').querySelector('[data-k=n]').addEventListener('click',()=>qa0(d));else qa0(d)};
 Object.assign(TR,{unsavedQ:['ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ','not saved yet','अभी सेव नहीं'],newC:['🆕 ಹೊಸ ಗ್ರಾಹಕ','🆕 New customer','🆕 नया ग्राहक'],keepC:['ಹಳೆಯ ಬಿಲ್ ಮುಂದುವರಿಸಿ','Continue old bill','पुराना बिल जारी']});
 let ADV=0;const r0=r;
-let lastTab='';r=function(){const y=scrollY,same=lastTab==tab;lastTab=tab;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry')folds();const c=lic();if(!$('#hd').textContent)$('#hd').textContent=[c.phone,c.address].filter(Boolean).join(' · ');document.body.classList.toggle('ro',ro);
+let lastTab='';r=function(){const y=scrollY,same=lastTab==tab;lastTab=tab;r0();const m=$('#m'),ro=isRO();document.body.dataset.tab=tab;const sn=lic().shopName||(L('shop')[0]||{}).name;if(sn)$('#hn').textContent=sn;if(tab=='entry')folds();
+  if(tab=='entry'){const a=$('#nav').children,mark=()=>{const p=$('#dir')&&$('#dir').value=='P';a[2].classList.toggle('on',!p);a[3].classList.toggle('on',p)};mark();if($('#dir'))$('#dir').addEventListener('change',mark)}
+  if(tab=='bak')m.insertAdjacentHTML('afterbegin',`<button class=ppl onclick="go('parties')">👥 ${t('hPpl')}</button>`);const c=lic();if(!$('#hd').textContent)$('#hd').textContent=[c.phone,c.address].filter(Boolean).join(' · ');document.body.classList.toggle('ro',ro);
  if(tab=='entry'&&$('#it')){const hide=ADV||EDIT;['br','un','idv','idt','dsv','dst'].forEach(i=>{const e=$('#'+i);if(e){const w=e.closest('label');(i=='br'||i=='un'?w.parentElement:w).classList.toggle('adv',!hide)}});
   const cf=$('#cf');if(cf)cf.closest('.card').classList.toggle('adv',!hide);
   if(!ro&&!EDIT){const g0=$('#it').closest('.g');g0.insertAdjacentHTML('beforebegin',`<button class=o onclick=newCust()>${t('newC')}</button>`)}
   if(!ro&&!EDIT)$('#it').closest('.g').insertAdjacentHTML('afterend',`<button class=o onclick="ADV=!ADV;r()">${t(ADV?'lessOpt':'moreOpt')}</button>`)}
  if(ro){m.querySelectorAll('.card').forEach(c=>{if(c.querySelector('#pnm,#yp,#qa,#it,#xd,#cf,#bn'))c.remove()});
-  m.insertAdjacentHTML('afterbegin',`<div class=lockbar><b>🔒 ${t('roT')}</b><button onclick=sbmContact()>${t('renew')}</button><button onclick=recheck()>${t('check')}</button></div>`)}if(same)scrollTo(0,y)};
+  m.insertAdjacentHTML('afterbegin',`<div class=lockbar><b>🔒 ${t('roT')}</b><button onclick=sbmContact()>${t('renew')}</button><button onclick=recheck()>${t('check')}</button></div>`)}pinTop();if(same)scrollTo(0,y)};
 document.documentElement.lang=LANG;
 sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen()}).then(load).then(async()=>{if(!D.length)await sbmCloudPull();else sbmCloudPull().then(()=>{if(!document.querySelector('.mod')&&tab=='dash')r()});if(!L('shop').length&&localStorage.sbmShopName){let s={id:uid(),type:'shop',name:localStorage.sbmShopName};put(s);cur=s.id}{let ls=L('shop')[0],ln=lic().shopName;if(ls&&ln&&ls.name!==ln){ls.name=ln;put(ls)}}lock();r();sbmCloudSave();if(sbmRO(lic()))recheck();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{let w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller&&!document.querySelector('.mod'))ask('<h3>'+esc(sbmT('newVer'))+'</h3>',()=>location.reload(),sbmT('refreshNow'),t('cancel'),'g1')})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});
