@@ -35,6 +35,7 @@ function route_(a,p,body){
   if(a==='sync'){const lk=LockService.getScriptLock();lk.waitLock(20000);try{return sync_(p)}finally{lk.releaseLock()}}
   if(a==='pull')return pull_(p);
   if(a==='adminLogin')return adminLogin_(p);
+  if(a==='adminGoogle')return adminGoogle_(p);
   if(a==='adminLogout')return adminLogout_(p);
   if(a==='adminList')return adminList_(p);
   if(a==='adminCreateKey')return adminCreateKey_(p);
@@ -85,13 +86,21 @@ function pull_(p){let v=verify_({key:p.key,device:p.device});if(!v.ok&&!v.readOn
 function adminLogin_(p){
   const pr=PropertiesService.getScriptProperties(),u=pr.getProperty('ADMIN_USER'),pw=pr.getProperty('ADMIN_PASS')||pr.getProperty('ADMIN_PIN');
   if(!u||!pw)throw new Error('Admin not configured: set ADMIN_USER and ADMIN_PASS in Script Properties');
-  const c=CacheService.getScriptCache(),n=Number(c.get('adm_fail')||0),userOk=String(p.adminUser||'')===u;
+  const c=CacheService.getScriptCache(),n=Number(c.get('adm_fail')||0),typed=String(p.adminUser||'').trim(),userOk=typed===u||typed.toLowerCase()===adminEmail_();
   if(userOk&&n>=5)throw new Error('Admin locked for 15 minutes (too many wrong passwords).');
   if(!(userOk&&String(p.adminPass||'')===pw)){Utilities.sleep(1200);if(userOk)c.put('adm_fail',String(n+1),900);throw new Error('Admin authentication failed');}
   if(n)c.remove('adm_fail');
+  return adminSession_();
+}
+function adminEmail_(){return String(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL')||'sbmservices14@gmail.com').trim().toLowerCase()}
+function adminSession_(){
   const token=Utilities.getUuid().replace(/-/g,'')+Utilities.getUuid().replace(/-/g,'');
-  c.put('adm_session_'+token,'1',3600);
+  CacheService.getScriptCache().put('adm_session_'+token,'1',3600);
   return {ok:true,token:token,expiresIn:3600};
+}
+function adminGoogle_(p){
+  if(googleVerify_(p.idToken).email!==adminEmail_())throw new Error('ಈ Google ಖಾತೆಗೆ Admin ಅನುಮತಿ ಇಲ್ಲ');
+  return adminSession_();
 }
 function adminLogout_(p){const token=String(p.adminToken||'');if(token)CacheService.getScriptCache().remove('adm_session_'+token);return {ok:true};}
 function admin_(p){
@@ -131,7 +140,7 @@ function adminUpdate_(p){
   if(p.address!==undefined)s.getRange(row,14).setValue(String(p.address).trim().slice(0,200));
   if(p.person!==undefined)s.getRange(row,16).setValue(String(p.person).trim().slice(0,100));
   if(p.gst!==undefined){s.getRange(row,15).setValue(String(p.gst).trim().toUpperCase().slice(0,20));}
-  if(p.notes!=null)s.getRange(row,13).setValue(String(p.notes).slice(0,1000));return {ok:true};
+  if(p.notes!=null)s.getRange(row,13).setValue(String(p.notes).slice(0,1000));SpreadsheetApp.flush();return {ok:true,saved:rowObj_(s.getRange(row,1,1,16).getValues()[0])};
 }
 function adminCreateForSelected(){_ADMIN_OK=true;try{return adminCreateForSelected_impl()}finally{_ADMIN_OK=false}}
 function adminCreateForSelected_impl(){let ui=SpreadsheetApp.getUi(),s=sheet_(),r=s.getActiveRange().getRow();if(r<2){ui.alert('Select a shop row first');return}let plan=ui.prompt('Plan','OFFLINE / DRIVE / PHONE_PC / FIVE_DEVICE',ui.ButtonSet.OK_CANCEL);if(plan.getSelectedButton()!==ui.Button.OK)return;let lim=ui.prompt('Device limit','1 to 50',ui.ButtonSet.OK_CANCEL);if(lim.getSelectedButton()!==ui.Button.OK)return;let days=ui.prompt('Validity in days','30',ui.ButtonSet.OK_CANCEL);if(days.getSelectedButton()!==ui.Button.OK)return;let out=adminCreateKey_({row:r,plan:plan.getResponseText(),limit:lim.getResponseText(),days:days.getResponseText()});ui.alert('License Key: '+out.key+'\nExpiry: '+out.expiry+'\nಈ Key ಅನ್ನು ಅಂಗಡಿಗೆ ಖಾಸಗಿಯಾಗಿ ಕಳುಹಿಸಿ.')}
