@@ -2,7 +2,7 @@
  * Deploy as Web app: Execute as Me; access Anyone. Keep the spreadsheet/Drive private.
  * Set Script Properties ADMIN_USER and ADMIN_PASS before deployment. Never commit credentials.
  */
-const CFG={SHEET:'SBM_Licenses',DATA_FOLDER:'SBM_Tenant_Data',VERSION:'3.2',TZ:'Asia/Kolkata'};
+const CFG={SHEET:'SBM_Licenses',DATA_FOLDER:'SBM_Tenant_Data',VERSION:'3.3',TZ:'Asia/Kolkata'};
 let _book=null,_ADMIN_OK=false;
 function ymd_(d){if(!d)return '';if(Object.prototype.toString.call(d)==='[object Date]')return isNaN(d.getTime())?'':Utilities.formatDate(d,CFG.TZ,'yyyy-MM-dd');return String(d).slice(0,10)}
 function expEnd_(x){return new Date(ymd_(x)+'T23:59:59+05:30')}
@@ -26,6 +26,8 @@ function route_(a,p,body){
   if(a===''||a==='ping'){const st=settings_();return {ok:true,service:'SBM License Server',version:CFG.VERSION,time:new Date().toISOString(),clientId:googleClientId_(),googleReady:!!googleClientId_(),trialDays:trialDays_(st)}}
   if(a==='googleLogin')return googleLogin_(p);
   if(a==='adminShopData')return adminShopData_(p);
+  if(a==='requestPayment')return requestPayment_(p);
+  if(a==='adminMarkPaid')return adminMarkPaid_(p);
   if(a==='updateProfile')return updateProfile_(p);
   if(a==='verify')return verify_(p);
   if(a==='sync'){const lk=LockService.getScriptLock();lk.waitLock(20000);try{return sync_(p)}finally{lk.releaseLock()}}
@@ -135,7 +137,7 @@ function adminUpdate_(p){
   if(p.address!==undefined)s.getRange(row,14).setValue(String(p.address).trim().slice(0,200));
   if(p.person!==undefined)s.getRange(row,16).setValue(String(p.person).trim().slice(0,100));
   if(p.gst!==undefined){s.getRange(row,15).setValue(String(p.gst).trim().toUpperCase().slice(0,20));}
-  if(p.notes!=null)s.getRange(row,13).setValue(String(p.notes).slice(0,1000));SpreadsheetApp.flush();return {ok:true,saved:rowObj_(s.getRange(row,1,1,16).getValues()[0])};
+  if(p.plan!==undefined){if(!['TRIAL','PAID','RENEWED'].includes(p.plan))throw new Error('Invalid plan');s.getRange(row,6).setValue(p.plan)}if(p.notes!=null)s.getRange(row,13).setValue(String(p.notes).slice(0,1000));SpreadsheetApp.flush();return {ok:true,saved:rowObj_(s.getRange(row,1,1,16).getValues()[0])};
 }
 function adminCreateForSelected(){_ADMIN_OK=true;try{return adminCreateForSelected_impl()}finally{_ADMIN_OK=false}}
 function adminCreateForSelected_impl(){let ui=SpreadsheetApp.getUi(),s=sheet_(),r=s.getActiveRange().getRow();if(r<2){ui.alert('Select a shop row first');return}let plan=ui.prompt('Plan','OFFLINE / DRIVE / PHONE_PC / FIVE_DEVICE',ui.ButtonSet.OK_CANCEL);if(plan.getSelectedButton()!==ui.Button.OK)return;let lim=ui.prompt('Device limit','1 to 50',ui.ButtonSet.OK_CANCEL);if(lim.getSelectedButton()!==ui.Button.OK)return;let days=ui.prompt('Validity in days','30',ui.ButtonSet.OK_CANCEL);if(days.getSelectedButton()!==ui.Button.OK)return;let out=adminCreateKey_({row:r,plan:plan.getResponseText(),limit:lim.getResponseText(),days:days.getResponseText()});ui.alert('License Key: '+out.key+'\nExpiry: '+out.expiry+'\nಈ Key ಅನ್ನು ಅಂಗಡಿಗೆ ಖಾಸಗಿಯಾಗಿ ಕಳುಹಿಸಿ.')}
@@ -167,7 +169,53 @@ function adminSaveSettings_(p){
   return {ok:true,settings:settings_()};
 }
 function adminPayments_(p){admin_(p);let s=paymentSheet_(),v=s.getDataRange().getValues();return {ok:true,payments:v.slice(1).map((r,i)=>({row:i+2,id:r[0],shopId:r[1],shopName:r[2],plan:r[3],days:r[4],amount:r[5],method:r[6],reference:r[7],proofUrl:r[8],status:r[9],createdAt:r[10],reviewedAt:r[11],note:r[12]}))}}
-function adminApprovePayment_(p){admin_(p);const lk=LockService.getScriptLock();lk.waitLock(20000);try{let s=paymentSheet_(),row=Number(p.row);if(row<2||row>s.getLastRow())throw new Error('Invalid payment row');let r=s.getRange(row,1,1,16).getValues()[0];if(String(r[9])!=='PENDING')throw new Error('Payment is already reviewed');let f=rows_().find(x=>String(x.data.shopId)===String(r[1]));if(!f)throw new Error('Shop license not found');let base=f.data.expiry?expEnd_(f.data.expiry):new Date(),now=new Date();if(isNaN(base.getTime())||base<now)base=now;let end=new Date(base.getTime()+Number(r[4])*86400000);let sh=sheet_();sh.getRange(f.row,7).setValue('ACTIVE');sh.getRange(f.row,6).setValue('PAID');sh.getRange(f.row,9).setValue(end);s.getRange(row,10,1,4).setValues([['APPROVED',new Date(),String(p.note||''),'']]);return {ok:true,shopId:r[1],expiry:ymd_(end)}}finally{lk.releaseLock()}}
+// One place that turns money into licence days (admin login, request approval and Sheet menu).
+function applyPayment_(f,days){
+  days=Number(days);if(!Number.isInteger(days)||days<1||days>3650)throw new Error('Days must be 1 to 3650');
+  if(!f.data.key)throw new Error('ಮೊದಲು ಅಂಗಡಿಯನ್ನು Approve ಮಾಡಿ (license key ಇಲ್ಲ)');
+  let base=f.data.expiry?expEnd_(f.data.expiry):new Date();const now=new Date();if(isNaN(base.getTime())||base<now)base=now;
+  const end=new Date(base.getTime()+days*86400000),plan=['PAID','RENEWED'].includes(f.data.plan)?'RENEWED':'PAID',sh=sheet_();
+  sh.getRange(f.row,6).setValue(plan);sh.getRange(f.row,9).setValue(end);
+  if(f.data.status!=='SUSPENDED')sh.getRange(f.row,7).setValue('ACTIVE');
+  return {plan:plan,expiry:ymd_(end),suspended:f.data.status==='SUSPENDED'};
+}
+function payText_(x,n){return String(x||'').trim().replace(/^[=+@-]+/,'').slice(0,n)}
+function payAmount_(x){const n=Number(x);if(!(n>0&&n<=1000000))throw new Error('ಸರಿಯಾದ ಮೊತ್ತ ಹಾಕಿ');return n}
+function adminMarkPaid_(p){admin_(p);const lk=LockService.getScriptLock();lk.waitLock(20000);try{
+  const f=rows_().find(x=>x.row===Number(p.row));if(!f)throw new Error('Invalid row');
+  const amount=payAmount_(p.amount),out=applyPayment_(f,p.days),now=new Date();
+  paymentSheet_().appendRow([Utilities.getUuid(),f.data.shopId,f.data.shopName,out.plan,Number(p.days),amount,payText_(p.method,10),payText_(p.reference,60),'','APPROVED',now,now,'Added by admin']);
+  return {ok:true,plan:out.plan,expiry:out.expiry,suspended:out.suspended};
+}finally{lk.releaseLock()}}
+// Shop owner sends payment details from inside the app; nothing changes until admin approves.
+function requestPayment_(p){const lk=LockService.getScriptLock();lk.waitLock(20000);try{
+  const v=verify_({key:p.key,device:p.device},true);if(!v.ok&&!v.readOnly)throw new Error('License '+v.status);
+  const plan=String(p.plan),method=String(p.method),reference=payText_(p.reference,60);
+  if(!['MONTHLY','YEARLY'].includes(plan)||!['UPI','CASH','BANK'].includes(method))throw new Error('Invalid plan or method');
+  if(method!=='CASH'&&reference.length<6)throw new Error('UPI / Bank Reference (UTR) ಸಂಖ್ಯೆ ಹಾಕಿ');
+  const amount=payAmount_(p.amount),s=paymentSheet_();
+  if(s.getDataRange().getValues().some(r=>String(r[1])===String(v.shopId)&&r[9]==='PENDING'))throw new Error('ನಿಮ್ಮ ಹಿಂದಿನ request ಇನ್ನೂ Pending ಇದೆ');
+  const st=settings_(),days=plan==='MONTHLY'?Number(st.monthlyDays||30):Number(st.yearlyDays||365);
+  s.appendRow([Utilities.getUuid(),v.shopId,v.shopName,plan,days,amount,method,reference,'','PENDING',new Date(),'','']);
+  return {ok:true};
+}finally{lk.releaseLock()}}
+function adminApprovePayment_(p){admin_(p);const lk=LockService.getScriptLock();lk.waitLock(20000);try{
+  const s=paymentSheet_(),row=Number(p.row);if(row<2||row>s.getLastRow())throw new Error('Invalid payment row');
+  const r=s.getRange(row,1,1,13).getValues()[0];if(String(r[9])!=='PENDING')throw new Error('Payment is already reviewed');
+  const f=rows_().find(x=>String(x.data.shopId)===String(r[1]));if(!f)throw new Error('Shop license not found');
+  const out=applyPayment_(f,r[4]);s.getRange(row,10,1,4).setValues([['APPROVED',new Date(),String(p.note||''),'']]);
+  return {ok:true,shopId:r[1],plan:out.plan,expiry:out.expiry};
+}finally{lk.releaseLock()}}
+function adminMarkPaidSelected(){_ADMIN_OK=true;try{
+  const ui=SpreadsheetApp.getUi(),r=sheet_().getActiveRange().getRow();if(SpreadsheetApp.getActiveSheet().getName()!==CFG.SHEET||r<2){ui.alert(CFG.SHEET+' sheet ನಲ್ಲಿ ಅಂಗಡಿ row ಆಯ್ಕೆ ಮಾಡಿ');return}
+  const ask=(t,d)=>{const x=ui.prompt(t,d,ui.ButtonSet.OK_CANCEL);return x.getSelectedButton()===ui.Button.OK?x.getResponseText():null};
+  const amount=ask('ಹಣ ಎಷ್ಟು (₹)?','');if(amount===null)return;const days=ask('ಎಷ್ಟು ದಿನ?','30 / 365');if(days===null)return;const ref=ask('UPI Reference / CASH','');if(ref===null)return;
+  const o=adminMarkPaid_({row:r,amount:amount,days:days,method:/^cash$/i.test(ref)?'CASH':'UPI',reference:ref});ui.alert(o.plan+' · Expiry: '+o.expiry+(o.suspended?' · ಅಂಗಡಿ ಇನ್ನೂ SUSPENDED ಇದೆ':''));
+}finally{_ADMIN_OK=false}}
+function adminRejectSelectedPayment(){_ADMIN_OK=true;try{
+  const ui=SpreadsheetApp.getUi(),r=paymentSheet_().getActiveRange().getRow();if(SpreadsheetApp.getActiveSheet().getName()!==SBM_BILLING.PAYMENTS||r<2){ui.alert('Payment row ಆಯ್ಕೆ ಮಾಡಿ');return}
+  adminRejectPayment_({row:r});ui.alert('Rejected');
+}finally{_ADMIN_OK=false}}
 function adminRejectPayment_(p){admin_(p);const lk=LockService.getScriptLock();lk.waitLock(20000);try{let s=paymentSheet_(),row=Number(p.row);if(row<2||row>s.getLastRow())throw new Error('Invalid payment row');if(String(s.getRange(row,10).getValue())!=='PENDING')throw new Error('Payment is already reviewed');s.getRange(row,10,1,4).setValues([['REJECTED',new Date(),String(p.note||''),'']]);return {ok:true}}finally{lk.releaseLock()}}
 function adminBillingMenu(){_ADMIN_OK=true;try{return adminBillingMenu_impl()}finally{_ADMIN_OK=false}}
 function adminBillingMenu_impl(){let ui=SpreadsheetApp.getUi(),st=settings_(),rate=ui.prompt('Maintenance rate per shop per day (₹)',String(st.dailyRate||2),ui.ButtonSet.OK_CANCEL);if(rate.getSelectedButton()!==ui.Button.OK)return;adminSaveSettings_({settings:{dailyRate:Number(rate.getResponseText())}});ui.alert('Saved. Monthly = daily rate × 30; Yearly = daily rate × 365 per shop.')}
@@ -175,7 +223,7 @@ function adminApproveSelectedPayment(){_ADMIN_OK=true;try{return adminApproveSel
 function adminApproveSelectedPayment_impl(){let ui=SpreadsheetApp.getUi(),s=paymentSheet_(),r=s.getActiveRange().getRow();if(r<2){ui.alert('Select a payment row first');return}let out=adminApprovePayment_({row:r});ui.alert('Approved. Shop '+out.shopId+' expiry: '+out.expiry)}
 function adminApproveShop(){_ADMIN_OK=true;try{return adminApproveShop_impl()}finally{_ADMIN_OK=false}}
 function adminApproveShop_impl(){const ui=SpreadsheetApp.getUi(),s=sheet_(),r=s.getActiveRange().getRow();if(r<2){ui.alert('Select a shop row first (click any cell in that shop row).');return}const st=String(s.getRange(r,7).getValue());if(st==='ACTIVE'&&ui.alert('This shop is already ACTIVE. Create a NEW key?',ui.ButtonSet.YES_NO)!==ui.Button.YES){return}const lim=ui.prompt('Device limit (how many phones/PCs for this shop)','1',ui.ButtonSet.OK_CANCEL);if(lim.getSelectedButton()!==ui.Button.OK)return;const days=ui.prompt('Free access days (365 = first year)','365',ui.ButtonSet.OK_CANCEL);if(days.getSelectedButton()!==ui.Button.OK)return;const out=adminCreateKey_({row:r,plan:'LIFETIME',limit:lim.getResponseText()||'1',days:days.getResponseText()||'365',notes:'Approved '+ymd_(new Date())});ui.alert('✅ APPROVED\nLicense Key: '+out.key+'\nExpiry: '+out.expiry+'\n\nSend this key privately to the shop owner (WhatsApp).')}
-function onOpen(){SpreadsheetApp.getUi().createMenu('SBM Admin').addItem('✅ Approve selected shop (create key)','adminApproveShop').addSeparator().addItem('Initialize admin sheet','setup').addSeparator().addItem('Create license for selected shop','adminCreateForSelected').addItem('Extend expiry for selected shop','adminExtendSelected').addItem('Suspend selected license','adminSuspendSelected').addItem('Reactivate selected license','adminReactivateSelected').addSeparator().addItem('Set shop renewal daily rate','adminBillingMenu').addItem('Approve selected payment request','adminApproveSelectedPayment').addToUi()}
+function onOpen(){SpreadsheetApp.getUi().createMenu('SBM Admin').addItem('✅ Approve selected shop (create key)','adminApproveShop').addSeparator().addItem('Initialize admin sheet','setup').addSeparator().addItem('Create license for selected shop','adminCreateForSelected').addItem('Extend expiry for selected shop','adminExtendSelected').addItem('Suspend selected license','adminSuspendSelected').addItem('Reactivate selected license','adminReactivateSelected').addSeparator().addItem('Set shop renewal daily rate','adminBillingMenu').addItem('Approve selected payment request','adminApproveSelectedPayment').addItem('Reject selected payment request','adminRejectSelectedPayment').addItem('💰 Payment received (selected shop)','adminMarkPaidSelected').addToUi()}
 
 
 /* ===== v3.0: Google login (verified server-side), automatic free trial, admin data viewer ===== */
