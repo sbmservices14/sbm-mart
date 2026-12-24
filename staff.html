@@ -1,45 +1,107 @@
 <!doctype html><html lang=kn><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#0b3d27"><title>SBM Mart — Staff</title>
-<style>:root{--bg:#fbfcfa;--cd:#fff;--t:#17211c;--bd:#dde3d8}@media(prefers-color-scheme:dark){:root{--bg:#0e1310;--cd:#17201a;--t:#e3eae5;--bd:#2c382f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui}header{background:#0b3d27;color:#f0d272;padding:14px;display:flex;justify-content:space-between;align-items:center}
-main{max-width:480px;margin:auto;padding:12px}section{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
-input,select,button{width:100%;padding:12px;margin-top:8px;border-radius:9px;border:1px solid var(--bd);background:var(--cd);color:var(--t);font:inherit}button{background:#157347;color:#fff;border:0;font-weight:700}header button{width:auto;margin:0}
-.row{display:flex;gap:8px}.li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.li button{width:auto;margin:0;padding:4px 10px}</style>
-<header><b id=hd>SBM Mart</b><button id=out hidden></button></header><main id=m></main>
+<style>:root{--bg:#f4f6f3;--cd:#fff;--t:#17211c;--m:#66736b;--bd:#dde3d8}@media(prefers-color-scheme:dark){:root{--bg:#0e1310;--cd:#17201a;--t:#e3eae5;--m:#93a298;--bd:#2c382f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui}header{background:#0b3d27;color:#f0d272;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+main,nav{max-width:520px;margin:auto}main{padding:12px 12px 40px}nav{display:flex;gap:6px;padding:10px 12px 0}section{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+input,select,button{width:100%;min-width:0;padding:11px;margin-top:8px;border-radius:9px;border:1px solid var(--bd);background:var(--cd);color:var(--t);font:inherit}button{background:#157347;border-color:#157347;color:#fff;font-weight:700;cursor:pointer}
+button.o{background:var(--cd);color:var(--t);border-color:var(--bd)}header button{width:auto;margin:0;padding:8px 12px}nav button{margin:0;font-size:14px;padding:11px 4px}
+.row{display:flex;gap:8px}.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.li button,.mini{width:auto;margin:0 0 0 4px;padding:5px 11px}
+label{display:block;font-size:13px;color:var(--m);margin-top:8px}label>input,label>select{margin-top:3px;color:var(--t)}small{color:var(--m)}.big{font-size:24px;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 2px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right}
+@media print{body{display:none}}</style>
+<header><b id=hd>SBM Mart</b><button id=out class=o hidden></button></header><nav id=nv></nav><main id=m></main>
 <script src=config.js></script><script>
 const q=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const L={kn:'ಹೆಸರು|ಲಾಗಿನ್|ಸಾಮಾನು|ಪ್ರಮಾಣ|ದರ|ಮೊತ್ತ|ಸೇರಿಸಿ|ಬಿಲ್ ಸೇವ್|ಗ್ರಾಹಕ ಹೆಸರು|ಮೊಬೈಲ್|ನನ್ನ ಇಂದಿನ ಮಾರಾಟ|ಕಳುಹಿಸಲು ಬಾಕಿ|ಲಾಗೌಟ್|ಈ ಕಳುಹಿಸದ ಬಿಲ್ ಅಳಿಸಬೇಕೇ? (ಮಾಲೀಕರ ಆ್ಯಪ್‌ನಲ್ಲೂ ಪರಿಶೀಲಿಸಿ)',en:'Name|Login|Item|Qty|Rate|Amount|Add|Save bill|Customer name|Mobile|My sales today|Waiting to send|Logout|Delete this unsent bill? (also check the owner app)',hi:'नाम|लॉगिन|सामान|मात्रा|दर|राशि|जोड़ें|बिल सेव|ग्राहक नाम|मोबाइल|आज की बिक्री|भेजना बाकी|लॉगआउट|यह बिना भेजा बिल हटाएँ? (मालिक के ऐप में भी जाँचें)'};
-let lang=localStorage.lang in L?localStorage.lang:'kn',cart=[],S=null,busy=false;try{S=JSON.parse(localStorage.sbmStaff||'null')}catch(e){}
+const L={
+kn:'ಹೆಸರು|ಲಾಗಿನ್|ಸಾಮಾನು|ಪ್ರಮಾಣ|ದರ|ಮೊತ್ತ|ಸಾಮಾನು ಸೇರಿಸಿ|ಸೇವ್|ಗ್ರಾಹಕ ಹೆಸರು|ಮೊಬೈಲ್|ಬ್ರ್ಯಾಂಡ್|ಕಳುಹಿಸಲು ಬಾಕಿ|ಲಾಗೌಟ್|ಈ ಡ್ರಾಫ್ಟ್ ಅಳಿಸಬೇಕೇ?|ಹೊಸ ಎಂಟ್ರಿ|ಡ್ರಾಫ್ಟ್|ವರದಿ|ಕ್ಲಿಯರ್|ಸಾಮಾನಿನ ರಿಯಾಯಿತಿ ₹|ಬಿಲ್ ರಿಯಾಯಿತಿ ₹|ಒಟ್ಟು|ಸಬ್ಮಿಟ್|ಎಲ್ಲಾ ಸಬ್ಮಿಟ್|ಸಬ್ಮಿಟ್ ಮಾಡಿದ ನಂತರ ಎಡಿಟ್ ಮಾಡಲು ಆಗುವುದಿಲ್ಲ. ಸಬ್ಮಿಟ್ ಮಾಡಲೇ?|ಡ್ರಾಫ್ಟ್ ಸೇವ್ ಆಗಿದೆ|ಡ್ರಾಫ್ಟ್ ಇಲ್ಲ|ದಿನ|ತಿಂಗಳು|ವರ್ಷ|ಬಿಲ್|ಮಾರಾಟ ಇಲ್ಲ|ರಿಯಾಯಿತಿ|ನೇರ ಗ್ರಾಹಕ|ಫಾರ್ಮ್ ಖಾಲಿ ಮಾಡಬೇಕೇ?|ಸಾಮಾನು ಮತ್ತು ಸರಿಯಾದ ಮೊತ್ತ ಹಾಕಿ|ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ತಪ್ಪು|ರಿಯಾಯಿತಿ ತಪ್ಪು|ಮೊದಲು ಡ್ರಾಫ್ಟ್ ಮತ್ತು ಕಳುಹಿಸದ ಬಿಲ್ ಮುಗಿಸಿ|ಮಾಲೀಕರು ಸರ್ವರ್ (Code.gs) ಅಪ್‌ಡೇಟ್ ಮಾಡಬೇಕು|ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ / ವರದಿ ಸಿಗಲಿಲ್ಲ|ಡ್ರಾಫ್ಟ್‌ಗೆ ವಾಪಸ್|ಸಬ್ಮಿಟ್ ಆಗಿದೆ',
+en:'Name|Login|Item|Qty|Rate|Amount|Add item|Save|Customer name|Mobile|Brand|Waiting to send|Logout|Delete this draft?|New entry|Drafts|Report|Clear|Item discount ₹|Bill discount ₹|Total|Submit|Submit all|You cannot edit after submitting. Submit?|Saved to drafts|No drafts|Day|Month|Year|Bills|No sales|Discount|Walk-in|Clear the form?|Enter item and a valid amount|Wrong mobile number|Wrong discount|Finish drafts and unsent bills first|Owner must update the server (Code.gs)|Offline / report not available|Back to draft|Submitted',
+hi:'नाम|लॉगिन|सामान|मात्रा|दर|राशि|सामान जोड़ें|सेव|ग्राहक नाम|मोबाइल|ब्रांड|भेजना बाकी|लॉगआउट|यह ड्राफ्ट हटाएँ?|नई एंट्री|ड्राफ्ट|रिपोर्ट|साफ़ करें|सामान पर छूट ₹|बिल छूट ₹|कुल|सबमिट|सभी सबमिट|सबमिट के बाद एडिट नहीं होगा। सबमिट करें?|ड्राफ्ट में सेव हुआ|कोई ड्राफ्ट नहीं|दिन|महीना|साल|बिल|कोई बिक्री नहीं|छूट|सीधा ग्राहक|फ़ॉर्म साफ़ करें?|सामान और सही राशि डालें|गलत मोबाइल नंबर|गलत छूट|पहले ड्राफ्ट और बाकी बिल पूरे करें|मालिक को सर्वर (Code.gs) अपडेट करना होगा|ऑफ़लाइन / रिपोर्ट नहीं मिली|ड्राफ्ट में वापस|सबमिट हुआ'};
+const blank=()=>({shop:'',mode:'Cash',wn:'',wp:'',disc:'',it:'',br:'',qt:'',un:'',pr:'',am:'',idc:'',rows:[],edit:'',date:''});
+let lang=localStorage.lang in L?localStorage.lang:'kn',S=null,F=blank(),tab='new',busy=false,RP={k:'d',v:''},REP=null,msg='';
+try{S=JSON.parse(localStorage.sbmStaff||'null')}catch(e){}
 const T=i=>L[lang].split('|')[i],keep=()=>localStorage.sbmStaff=JSON.stringify(S),today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-const call=async b=>{const x=await(await fetch(SBM_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)})).json();if(!x.ok)throw new Error(x.error||x.status);return x};
+const r2=n=>Math.round((+n||0)*100)/100,rs=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2}),fd=d=>String(d).split('-').reverse().join('-');
+const net=r=>r2(r.amt-(r.idisc||0)),total=b=>r2(b.rows.reduce((a,r)=>a+net(r),0)-(+b.disc||0));
+const drafts=()=>S.bills.filter(b=>b.draft),queued=()=>S.bills.filter(b=>!b.draft&&!b.sent);
+const call=async b=>{const x=await(await fetch(SBM_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)})).json();if(!x.ok){const e=new Error(x.error||x.status);e.server=1;throw e}return x};
 const who=()=>({shopId:S.shopId,name:S.name,h:S.h});
+const info=x=>({v:x.v||1,shopName:x.shopName,shops:x.shops,items:x.items});
+function toast(s){const d=document.createElement('div');d.textContent=s;d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0b3d27;color:#fff;padding:10px 16px;border-radius:9px;z-index:9;max-width:90%';document.body.append(d);setTimeout(()=>d.remove(),2500)}
 async function login(){const shopId=new URLSearchParams(location.search).get('s')||'',name=q('#n').value.trim(),pin=q('#p').value;
  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(shopId+'|'+name.toLowerCase()+'|'+pin)),h=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
- try{const x=await call({action:'staffLogin',shopId,name,h});S={shopId,name,h,shopName:x.shopName,shops:x.shops,items:x.items,bills:[]};keep();draw()}catch(e){alert(e.message)}}
-async function send(){if(busy||!S||!navigator.onLine)return;busy=true;
- for(const b of S.bills.filter(b=>!b.sent)){try{await call({action:'staffBill',...who(),...b});b.sent=1;b.err='';keep()}catch(e){b.err=e.message;keep()}}
- busy=false;list()}
-function pick(){const i=S.items.find(i=>i.item==q('#it').value);if(i){q('#un').value=i.unit;q('#pr').value=i.price||'';calc()}}
-function calc(){const a=q('#qt').value*q('#pr').value;if(a)q('#am').value=+a.toFixed(2)}
-function add(){const item=q('#it').value.trim(),amt=+q('#am').value;if(!item||!(amt>0))return alert(T(2)+' + '+T(5));
- cart.push({item,qty:+q('#qt').value||0,unit:q('#un').value,price:+q('#pr').value||0,amt});['#it','#qt','#un','#pr','#am'].forEach(s=>q(s).value='');list()}
-function save(){if(q('#it').value.trim())add();if(!cart.length)return;
- S.bills.push({id:'s_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),date:today(),shop:q('#sh').value,mode:q('#md').value,wn:q('#wn').value,wp:q('#wp').value,rows:cart});
- cart=[];q('#wn').value=q('#wp').value='';keep();list();send()}
-function list(){if(!S||!q('#cart'))return;
- q('#cart').innerHTML=cart.map((c,i)=>`<div class=li><span>${esc(c.item)} ${c.qty||''} ${esc(c.unit)}</span><span>₹${c.amt} <button onclick="cart.splice(${i},1);list()">✕</button></span></div>`).join('')+(cart.length?`<h3>₹${cart.reduce((a,c)=>a+c.amt,0).toFixed(2)}</h3>`:'');
- const B=S.bills.filter(b=>b.date==today()||!b.sent),sum=b=>b.rows.reduce((a,c)=>a+c.amt,0);
- q('#mine').innerHTML=`<b>${T(10)}: ₹${B.filter(b=>b.date==today()).reduce((a,b)=>a+sum(b),0).toFixed(2)}</b>`+B.slice().reverse().map(b=>`<div class=li><span>${esc(b.rows.map(c=>c.item).join(', '))}${b.sent?'':`<br><small>⏳ ${T(11)} ${esc(b.err||'')}</small> <button onclick="drop('${b.id}')">🗑</button>`}</span><b>₹${sum(b).toFixed(2)}</b></div>`).join('')}
-function drop(id){if(busy||!confirm(T(13)))return;S.bills=S.bills.filter(b=>b.id!=id);keep();list()}
-function logout(){if(S.bills.some(b=>!b.sent))return alert(T(11));localStorage.removeItem('sbmStaff');location.reload()}
-function draw(){const sel=`<select onchange="lang=this.value;localStorage.lang=lang;draw()">${[['kn','ಕನ್ನಡ'],['en','English'],['hi','हिन्दी']].map(([v,n])=>`<option value=${v} ${v==lang?'selected':''}>${n}</option>`).join('')}</select>`;
- q('#out').hidden=!S;q('#out').textContent=T(12);
+ try{const x=await call({action:'staffLogin',shopId,name,h});S={shopId,name,h,bills:[],...info(x)};keep();tab='new';F=blank();draw()}catch(e){alert(e.message)}}
+async function send(){if(busy||!S||S.v<2||!navigator.onLine||!queued().length)return;busy=true;
+ for(const b of queued()){try{await call({action:'staffBill',...who(),id:b.id,date:b.date,shop:b.shop,mode:b.mode,wn:b.wn,wp:b.wp,disc:+b.disc||0,rows:b.rows});b.sent=1;b.err='';REP=null}catch(e){b.err=e.message;b.bad=e.server&&/^(item|rows|shop|mode|date|disc|id)$/.test(e.message)?1:0}keep()}
+ busy=false;if(tab!='new')draw();else nav()}
+async function refresh(){if(!S||!navigator.onLine)return;try{Object.assign(S,info(await call({action:'staffLogin',...who()})));keep();if(tab=='new'&&!document.activeElement.matches('input,select'))draw();send()}catch(e){}}
+
+/* new entry */
+function set(k,v){F[k]=v;const e=q('#f_'+k);if(e)e.value=v;tot()}
+// on-screen total also counts the item still being typed
+const live=()=>Math.max(0,r2(total({rows:F.rows,disc:0})+(F.it.trim()&&+F.am>0?net({amt:r2(F.am),idisc:r2(F.idc)}):0)-(+F.disc||0)));
+function tot(){const e=q('#tot');if(e)e.textContent=rs(live())}
+function calc(){if(+F.pr)set('am',r2(F.pr*(+F.qt||1)))}
+function pick(){const i=S.items.find(i=>i.item==F.it&&(!F.br||i.brand==F.br))||S.items.find(i=>i.item==F.it);if(!i)return;set('br',i.brand||'');set('un',i.unit||'');set('pr',i.price||'');calc()}
+function add(){const item=F.it.trim(),amt=r2(F.am),d=r2(F.idc);if(!item||!(amt>0)||+F.qt<0||+F.pr<0){alert(T(34));return false}if(d<0||d>amt){alert(T(36));return false}if(F.rows.length>=60)return false;
+ F.rows.push({item,brand:F.br.trim(),qty:+F.qt||'',unit:+F.qt?F.un.trim():'',price:+F.pr||0,amt,idisc:d});Object.assign(F,{it:'',br:'',qt:'',un:'',pr:'',am:'',idc:''});draw();return true}
+function editRow(i){const r=F.rows.splice(i,1)[0];Object.assign(F,{it:r.item,br:r.brand||'',qt:r.qty,un:r.unit,pr:r.price||'',am:r.amt,idc:r.idisc||''});draw()}
+function save(){if(F.it.trim()&&!add())return;if(!F.rows.length)return alert(T(34));
+ const wp=F.wp.replace(/\s/g,'');if(wp&&!/^\d{10}$/.test(wp))return alert(T(35));
+ const sub=r2(F.rows.reduce((a,r)=>a+net(r),0)),disc=r2(F.disc);if(disc<0||disc>sub)return alert(T(36));
+ const b={id:F.edit||'s_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),date:F.date||today(),shop:F.shop||S.shops[0].id,mode:F.mode,wn:F.wn.trim(),wp,disc,rows:F.rows,draft:1};
+ const i=S.bills.findIndex(x=>x.id==b.id);i<0?S.bills.push(b):S.bills[i]=b;keep();F=blank();draw();toast(T(24))}
+function clearForm(){if((F.rows.length||F.it||F.wn||F.wp||F.edit)&&!confirm(T(33)))return;F=blank();draw()}
+
+/* drafts */
+function editDraft(id){const b=drafts().find(b=>b.id==id);if(!b)return;F={...blank(),shop:b.shop,mode:b.mode,wn:b.wn,wp:b.wp,disc:b.disc||'',rows:b.rows.map(r=>({...r})),edit:b.id,date:b.date};tab='new';draw()}
+function drop(id){if(!confirm(T(13)))return;S.bills=S.bills.filter(b=>!(b.id==id&&b.draft));if(F.edit==id)F=blank();keep();draw()}
+function submit(id){if(S.v<2)return alert(T(38));if(!confirm(T(23)))return;
+ drafts().filter(b=>!id||b.id==id).forEach(b=>{delete b.draft;if(F.edit==b.id)F=blank()});
+ S.bills=S.bills.filter(b=>b.draft||!b.sent||b.date==today());keep();draw();toast(T(41));send()}
+function back(id){const b=queued().find(b=>b.id==id&&b.bad);if(!b||busy)return;b.draft=1;b.err='';b.bad=0;keep();draw()}
+
+/* report: view only */
+async function loadRep(){const v=RP.v||(RP.k=='d'?today():RP.k=='m'?today().slice(0,7):today().slice(0,4)),from=RP.k=='d'?v:RP.k=='m'?v+'-01':v+'-01-01',to=RP.k=='d'?v:RP.k=='m'?v+'-31':v+'-12-31',key=from+to;
+ REP={key,loading:1};draw();
+ try{const x=await call({action:'staffReport',...who(),from,to});if(REP&&REP.key!=key)return;REP={key,rows:x.rows}}catch(e){if(REP&&REP.key!=key)return;REP={key,rows:[],err:T(39)+' · '+e.message}}
+ if(tab=='rep')draw()}
+function period(k){RP={k,v:''};loadRep()}
+function repHtml(){const k=RP.k,v=RP.v||(k=='d'?today():k=='m'?today().slice(0,7):today().slice(0,4));
+ const head=`<section><div class=row>${[['d',26],['m',27],['y',28]].map(([x,n])=>`<button class="${k==x?'':'o'}" onclick="period('${x}')">${T(n)}</button>`).join('')}</div>
+ <input type=${k=='d'?'date':k=='m'?'month':'number'} value="${v}" onchange="if(this.value){RP.v=this.value;loadRep()}"></section>`;
+ if(!REP||REP.loading)return head+'<section>…</section>';
+ const G=new Map();REP.rows.forEach(r=>{let g=G.get(r.bid);if(!g)G.set(r.bid,g={date:r.date,at:r.at,cust:r.wn||r.wp||T(32),mode:r.mode,rows:[],amt:0,disc:0});g.rows.push(r);g.amt=r2(g.amt+r.amt);g.disc=r2(g.disc+r.disc)});
+ const B=[...G.values()].sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at),sum=(a,f)=>r2(a.reduce((s,x)=>s+x[f],0));
+ const by=f=>{const m={};B.forEach(b=>{const x=f(b);m[x]=r2((m[x]||0)+b.amt)});return Object.entries(m)};
+ const periods=k=='d'?'':`<section><table>${by(b=>k=='m'?b.date:b.date.slice(0,7)).map(([d,a])=>`<tr><td>${fd(d)}<td class=n><b>${rs(a)}</b></tr>`).join('')}</table></section>`;
+ return head+(REP.err?`<section>⚠ ${esc(REP.err)}</section>`:'')+`<section><small>${T(20)}</small><div class=big>${rs(sum(B,'amt'))}</div><small>${T(29)}: ${B.length} · ${T(31)}: ${rs(sum(B,'disc'))}<br>${by(b=>b.mode).map(([m,a])=>esc(m)+' '+rs(a)).join(' · ')}</small></section>`+periods+
+ `<section>${B.map(b=>`<div class=li><span><b>${esc(b.cust)}</b><br><small>${fd(b.date)} · ${b.rows.map(r=>esc([r.item,r.brand,r.qty,r.unit].filter(Boolean).join(' '))).join(', ')}</small></span><b>${rs(b.amt)}</b></div>`).join('')||T(30)}</section>`}
+
+/* screens */
+function nav(){q('#nv').innerHTML=S?[['new',14],['dr',15],['rep',16]].map(([k,n])=>`<button class="${tab==k?'':'o'}" onclick="go('${k}')">${T(n)}${k=='dr'&&drafts().length+queued().length?' ('+(drafts().length+queued().length)+')':''}</button>`).join(''):''}
+function go(k){tab=k;if(k=='rep'){REP=null;loadRep()}else draw()}
+const inp=(k,ph,extra='',more='')=>`<input id=f_${k} placeholder="${ph}" aria-label="${ph}" value="${esc(F[k])}" oninput="F.${k}=this.value;${more}" ${extra}>`;
+function billHtml(b,actions){return `<div class=li><span><b>${esc(b.wn||b.wp||T(32))}</b><br><small>${fd(b.date)} · ${esc(b.rows.map(r=>[r.item,r.brand].filter(Boolean).join(' ')).join(', '))}</small>${actions}</span><b>${rs(total(b))}</b></div>`}
+function draw(){const sel=`<select aria-label=Language onchange="lang=this.value;localStorage.lang=lang;draw()">${[['kn','ಕನ್ನಡ'],['en','English'],['hi','हिन्दी']].map(([v,n])=>`<option value=${v} ${v==lang?'selected':''}>${n}</option>`).join('')}</select>`;
+ q('#out').hidden=!S;q('#out').textContent=T(12);nav();
  if(!S){q('#m').innerHTML=`<section><input id=n placeholder="${T(0)}" autocomplete=username><input id=p type=password inputmode=numeric maxlength=8 placeholder=PIN><button onclick=login()>${T(1)}</button>${sel}</section>`;return}
  q('#hd').textContent=S.shopName+' · '+S.name;
- q('#m').innerHTML=`<section><select id=sh>${S.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><input id=it list=dl placeholder="${T(2)}" onchange=pick()><datalist id=dl>${S.items.map(i=>`<option value="${esc(i.item)}">`).join('')}</datalist>
- <div class=row><input id=qt type=number inputmode=decimal placeholder="${T(3)}" oninput=calc()><input id=un placeholder="kg / pc"><input id=pr type=number inputmode=decimal placeholder="${T(4)}" oninput=calc()></div><input id=am type=number inputmode=decimal placeholder="${T(5)} ₹"><button onclick=add()>➕ ${T(6)}</button><div id=cart></div></section>
- <section><input id=wn placeholder="${T(8)}"><input id=wp inputmode=tel maxlength=10 placeholder="${T(9)}"><select id=md><option>Cash<option>QR<option>Bank</select><button onclick=save()>💾 ${T(7)}</button></section><section id=mine></section>${sel}`;list()}
-draw();send();addEventListener('online',send);setInterval(send,60000);
-// refresh rates and check that this staff login is still allowed
-if(S&&navigator.onLine)call({action:'staffLogin',...who()}).then(x=>{Object.assign(S,{shops:x.shops,items:x.items});keep();if(!cart.length)draw()}).catch(()=>{});
+ if(tab=='rep'){q('#m').innerHTML=repHtml()+sel;return}
+ if(tab=='dr'){const D=drafts(),W=queued();
+  q('#m').innerHTML=`<section>${D.slice().reverse().map(b=>billHtml(b,`<br><button class="o mini" onclick="editDraft('${b.id}')">✏️</button><button class="o mini" onclick="drop('${b.id}')">🗑</button><button class=mini onclick="submit('${b.id}')">✔ ${T(21)}</button>`)).join('')||T(25)}${D.length>1?`<button onclick="submit()">✔ ${T(22)} (${D.length})</button>`:''}</section>
+  ${W.length?`<section><b>⏳ ${T(11)}</b>${W.map(b=>billHtml(b,`${b.err?`<br><small>⚠ ${esc(b.err)}</small>`:''}${b.bad?`<br><button class="o mini" onclick="back('${b.id}')">↩ ${T(40)}</button>`:''}`)).join('')}</section>`:''}${sel}`;return}
+ q('#m').innerHTML=`<section>${S.shops.length>1?`<select onchange="F.shop=this.value">${S.shops.map(s=>`<option value="${esc(s.id)}" ${s.id==F.shop?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:''}
+ ${inp('wn',T(8))}${inp('wp',T(9),'inputmode=tel maxlength=10')}</section>
+ <section>${inp('it',T(2),'list=dl onchange=pick()')}<datalist id=dl>${[...new Set(S.items.map(i=>i.item))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+ ${inp('br',T(10),'list=bl onchange=pick()')}<datalist id=bl>${[...new Set(S.items.map(i=>i.brand).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+ <div class=row>${inp('qt',T(3),'type=number inputmode=decimal','calc()')}${inp('un','kg / pc')}${inp('pr',T(4),'type=number inputmode=decimal','calc()')}</div>
+ <div class=row>${inp('am',T(5)+' ₹','type=number inputmode=decimal','tot()')}${inp('idc',T(18),'type=number inputmode=decimal','tot()')}</div>
+ <button class=o onclick=add()>➕ ${T(6)}</button>
+ ${F.rows.map((r,i)=>`<div class=li><span>${esc([r.item,r.brand,r.qty,r.unit].filter(Boolean).join(' '))}${r.idisc?`<br><small>${T(31)} − ${rs(r.idisc)}</small>`:''}</span><span>${rs(net(r))}<button class=o onclick="editRow(${i})">✏️</button><button class=o onclick="F.rows.splice(${i},1);draw()">✕</button></span></div>`).join('')}</section>
+ <section>${inp('disc',T(19),'type=number inputmode=decimal','tot()')}<div class=big>${T(20)}: <span id=tot>${rs(live())}</span></div>
+ <select onchange="F.mode=this.value">${['Cash','QR','Bank'].map(m=>`<option ${m==F.mode?'selected':''}>${m}</option>`).join('')}</select>
+ <div class=row><button onclick=save()>💾 ${T(7)}</button><button class=o onclick=clearForm()>${T(17)}</button></div></section>${sel}`}
+q('#out').onclick=()=>{if(drafts().length||queued().length)return alert(T(37));localStorage.removeItem('sbmStaff');location.reload()};
+if(S){S.bills=S.bills||[];S.items=S.items||[];S.v=S.v||1}
+draw();send();refresh();addEventListener('online',send);setInterval(send,60000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></html>

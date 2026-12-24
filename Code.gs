@@ -42,7 +42,7 @@ function route_(a,p,body){
   if(a==='adminExtend')return adminExtend_(p);
   if(a==='adminResetDevices')return adminResetDevices_(p);
   if(a==='logout')return logout_(p);
-  if(a==='staffLogin'||a==='staffBill')return staff_(a,p);
+  if(a==='staffLogin'||a==='staffBill'||a==='staffReport')return staff_(a,p);
   if(a==='adminSettings')return adminSettings_(p);
   if(a==='adminSaveSettings')return adminSaveSettings_(p);
   if(a==='adminPayments')return adminPayments_(p);
@@ -356,7 +356,7 @@ function logout_(p){
   }finally{lk.releaseLock()}
 }
 
-/* Staff: can only add sales. No Google account or Drive needed. */
+/* Staff: can add sales and view only their own report. No Google account or Drive needed. */
 function staff_(a,p){
   const id=String(p.shopId||'').trim().toLowerCase(),name=String(p.name||'').trim().toLowerCase(),cache=CacheService.getScriptCache(),fk='st_'+id+'_'+name;
   if(Number(cache.get(fk)||0)>=5)throw new Error('ಹೆಚ್ಚು ತಪ್ಪು ಪ್ರಯತ್ನ. 15 ನಿಮಿಷ ಬಿಟ್ಟು ಪ್ರಯತ್ನಿಸಿ');
@@ -373,8 +373,14 @@ function staff_(a,p){
     const shops=D.filter(s=>s.type==='shop'&&!s.del).map(s=>({id:s.id,name:s.name}));
     if(a==='staffLogin'){
       const items={};D.filter(d=>d.type==='txn'&&d.dir==='S'&&!d.del&&!d.sm&&d.item).sort((m,n)=>(m.u||0)-(n.u||0))
-        .forEach(d=>items[d.item+'|'+(d.unit||'')]={item:d.item,unit:d.unit||'',price:d.price||0});
-      return {ok:true,shopName:x.shopName,shops:shops,items:Object.values(items).slice(0,1000)};
+        .forEach(d=>items[d.item+'|'+(d.brand||'')+'|'+(d.unit||'')]={item:d.item,brand:d.brand||'',unit:d.unit||'',price:d.price||0});
+      return {ok:true,v:2,shopName:x.shopName,shops:shops,items:Object.values(items).slice(0,1000)};
+    }
+    if(a==='staffReport'){
+      const from=String(p.from||''),to=String(p.to||''),party={};D.forEach(d=>{if(d.type==='party')party[d.id]=d});
+      const out=D.filter(d=>d.type==='txn'&&d.dir==='S'&&!d.del&&d.staffId===me.id&&d.date>=from&&d.date<=to).map(d=>{const c=d.party?party[d.party]:null;
+        return {bid:d.bid||d.id,date:d.date,at:d.at||0,item:d.item,brand:d.brand||'',qty:d.qty,unit:d.unit||'',amt:Number(d.amt)||0,disc:Number(d.disc)||0,mode:d.mode,wn:c?c.name:(d.wn||''),wp:c?(c.phone||''):(d.wp||'')}});
+      return {ok:true,rows:out};
     }
     const bid=String(p.id||''),rows=p.rows;
     if(!/^s_[\w-]{6,60}$/.test(bid))throw new Error('id');
@@ -385,10 +391,18 @@ function staff_(a,p){
     const today=Utilities.formatDate(new Date(),CFG.TZ,'yyyy-MM-dd'),date=String(p.date||'');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today)throw new Error('date');
     const txt=v=>String(v||'').replace(/[<>"`]/g,'').trim().slice(0,80),now=Date.now();
-    rows.forEach((e,i)=>{
-      const q=Number(e.qty)||0,price=Number(e.price)||0,amt=Number(e.amt);
-      if(!txt(e.item)||!(amt>0&&amt<1e9)||q<0||price<0)throw new Error('item');
-      D.push({id:bid+'_'+i,bid:bid,at:now,u:now,type:'txn',shop:p.shop,date:date,dir:'S',party:'',item:txt(e.item),brand:'',qty:q||'',unit:q?txt(e.unit):'',price:price,amt:amt,gross:amt,disc:0,idisc:0,paid:amt,mode:p.mode,wn:txt(p.wn),wp:String(p.wp||'').replace(/\D/g,'').slice(-10),by:me.name,staffId:me.id});
+    const r2=n=>Math.round(n*100)/100;
+    const list=rows.map(e=>{
+      const q=Number(e.qty)||0,price=Number(e.price)||0,amt=r2(Number(e.amt)),idisc=r2(Number(e.idisc)||0);
+      if(!txt(e.item)||!(amt>0&&amt<1e9)||!(q>=0)||!(price>=0)||!(idisc>=0&&idisc<=amt))throw new Error('item');
+      return {e:e,q:q,price:price,amt:amt,idisc:idisc,net:r2(amt-idisc)};
+    });
+    const sub=r2(list.reduce((t,x)=>t+x.net,0)),disc=r2(Number(p.disc)||0);
+    if(!(disc>=0&&disc<=sub))throw new Error('disc');
+    let left=disc; // bill discount is shared between items, same as the owner app
+    list.forEach((x,i)=>{
+      const d=Math.min(x.net,i===list.length-1?left:r2(sub?disc*x.net/sub:0)),n=r2(x.net-d);left=r2(left-d);
+      D.push({id:bid+'_'+i,bid:bid,at:now,u:now,type:'txn',shop:p.shop,date:date,dir:'S',party:'',item:txt(x.e.item),brand:txt(x.e.brand),qty:x.q||'',unit:x.q?txt(x.e.unit):'',price:x.price,amt:n,gross:x.amt,disc:r2(d+x.idisc),idisc:x.idisc,paid:n,mode:p.mode,wn:txt(p.wn),wp:String(p.wp||'').replace(/\D/g,'').slice(-10),by:me.name,staffId:me.id});
     });
     j.data=D;j.updated=new Date().toISOString();file.setContent(JSON.stringify(j));
     return {ok:true};

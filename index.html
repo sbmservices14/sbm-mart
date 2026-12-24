@@ -705,7 +705,7 @@ V.today=()=>{const day=TF.d=='today'?today():TF.d,ok=x=>(!day||x.date==day),G=ne
  const all=[...G.values()],X=TF.k?[]:ex().filter(ok),tot=d=>fmt(sum(all.flat().filter(x=>x.dir==d),'amt'));
  const btn=(k,v,n)=>`<button class="${TF[k]===v?'':'o'}" onclick="tfSet('${k}','${v}')">${n}</button>`;
  const card=L=>{const x=L[0],amt=r2(sum(L,'amt')),paid=r2(sum(L,'paid')),due=r2(amt-paid),disc=r2(sum(L,'disc')),ph=(byId(x.party)||{}).phone||x.wp||'';
-  return `<div class="card txn"><div class=hd><b>${x.dir=='S'?'🛒 '+t('hSell'):'📦 '+t('hBuy')}${x.ret?' ↩':''}</b><small>${fd(x.date)}${x.at?' · '+new Date(x.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''}</small></div>
+  return `<div class="card txn"><div class=hd><b>${x.dir=='S'?'🛒 '+t('hSell'):'📦 '+t('hBuy')}${x.ret?' ↩':''}</b><small>${x.by?'🧑‍💼 '+esc(x.by)+' · ':''}${fd(x.date)}${x.at?' · '+new Date(x.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''}</small></div>
   <button class=person data-k="${esc(gKey(x))}" onclick="openP(this.dataset.k)"><span><b>👤 ${esc(gName(x))}</b><small>${esc(ph)}</small></span><span>›</span></button>
   ${L.map(z=>`<div class=li><span>${esc(z.item)} <small class=mu>${esc(z.brand||'')} ${z.sm?'':qd(z)}${z.price&&!z.sm?' × '+fmt(z.price):''}</small></span><b>${fmt(z.amt)}</b></div>`).join('')}
   ${disc>0?`<div class=li><span>🏷 ${t('discS')}</span><span>− ${fmt(disc)}</span></div>`:''}<div class=li><b>${t('amount')}</b><b>${fmt(amt)}</b></div><div class=li><span>${t('paid')} (${esc(x.mode||'')})</span><span>${fmt(paid)}</span></div>

@@ -1,5 +1,5 @@
 // SBM Mart service worker — works offline, always tries the newest version first
-const C='sbm-mart-v38';
+const C='sbm-mart-v39';
 const FILES=['./','index.html','manifest.json','config.js','mart.js','simple.js','stock.js','staff.html','icon-192.png','icon-512.png'];
 // Cloudflare redirects staff.html -> /staff. The browser refuses a redirected response for a page
 // (ERR_FAILED), so make a clean copy before saving or showing it
