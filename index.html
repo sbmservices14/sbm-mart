@@ -1321,7 +1321,7 @@ sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen(
  addEventListener('online',()=>{cl('');sync()});addEventListener('offline',()=>cl('off'));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
  setInterval(()=>{if(!document.hidden)sync()},30000);sync();pullNotices();setInterval(pullNotices,900000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullNotices()})}).catch(e=>{$('#m').innerHTML=`<div class=card>${t('dbFail')}: ${esc(e)}</div>`});
-</script><script src="mart.js"></script>
+</script><script src="mart.js"></script><script src="simple.js"></script>
 <script>
 function sbmShareApp(){
  const U='https://sbmservices14.github.io/sbm-services-kirana/',L=(typeof LANG=='string'&&LANG)||'kn';
