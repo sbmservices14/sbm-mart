@@ -8,8 +8,11 @@ let F_s=blank(),ORD={},RECQ='';
 const inpF=(o,k,label,extra='',more='')=>`<label>${label}<input id=f_${k} value="${esc(o[k]||'')}" oninput="${o===F_s?'F_s':'ORD'}.${k}=this.value;${more}" ${extra}></label>`;
 const bills=a=>{const g=new Map();[...a].sort((x,y)=>byDate(y,x)||(y.at||y.u||0)-(x.at||x.u||0)).forEach(x=>{const k=x.bid||x.id;if(!g.has(k))g.set(k,[]);g.get(k).push(x)});return[...g]};
 const who=x=>x.party?pn(x.party):(x.wn||x.wp||t('directCust'));
-function startBill(d){if(F_s.dir!=d||F_s.edit)F_s=blank(d);MODE=d;go('bil')}
-const items_s=()=>{const m={};[...tx()].sort((a,b)=>(a.u||0)-(b.u||0)).forEach(x=>{if(x.item&&!x.sm&&x.dir==F_s.dir)m[x.item.toLowerCase()]={item:x.item,brand:x.brand,unit:x.unit,price:x.price}});return Object.values(m)};
+function startBill(d){if(F_s.dir!=d||F_s.edit)F_s=blank(d);go('bil')}
+const fits=(p,k)=>p.kind==k||p.kind=='B';
+function partyOpts(k){const o=a=>a.sort((x,y)=>x.name.localeCompare(y.name)).map(p=>`<option value="${p.id}" ${p.id==F_s.pid?'selected':''}>${esc(p.name)}</option>`).join(''),other=PA().filter(p=>!fits(p,k));
+ return o(PA().filter(p=>fits(p,k)))+(other.length?`<optgroup label="${S3('ಇತರೆ ಪಾರ್ಟಿಗಳು','Other parties','अन्य पार्टी')}">${o(other)}</optgroup>`:'')}
+const items_s=()=>{const m={};[...tx()].sort((a,b)=>(a.u||0)-(b.u||0)).forEach(x=>{if(x.item&&!x.sm&&!x.ret&&x.dir==F_s.dir)m[x.item.toLowerCase()]={item:x.item,brand:x.brand,unit:x.unit,price:x.price}});return Object.values(m)};
 function setF(k,v){F_s[k]=v;const e=$('#f_'+k);if(e)e.value=v}
 function calcI(){const p=+F_s.pr;setF('am',p?r2(p*(+F_s.q||1)):'')}
 function calcR(){const a=+F_s.am;setF('pr',a?r2(a/(+F_s.q||1)):'')}
@@ -18,15 +21,15 @@ function pickI(){const i=items_s().find(i=>i.item==F_s.it);if(!i)return;Object.a
 const rowNet=x=>r2(x.amt-(x.idisc||0));
 const billNet=()=>r2(F_s.rows.reduce((a,x)=>a+rowNet(x),0)-(+F_s.disc||0));
 function showTot(){const e=$('#stot');if(e)e.textContent=rs(billNet())}
-function addRow(){const am=r2(+F_s.am),d=r2(+F_s.idc||0);if(!F_s.it.trim()||!(am>0))return toast(S3('ಸಾಮಾನು ಮತ್ತು ಮೊತ್ತ ಹಾಕಿ','Enter item and amount','सामान और राशि डालें'));if(d<0||d>am)return toast(t('badDisc'));
+function addRow(){const am=r2(+F_s.am),d=r2(+F_s.idc||0);if(!F_s.it.trim()||!(am>0))return toast(S3('ಸಾಮಾನು ಮತ್ತು ಮೊತ್ತ ಹಾಕಿ','Enter item and amount','सामान और राशि डालें'));if(d<0||d>am)return toast(t('badDisc'));if(+F_s.q<0||+F_s.pr<0)return toast(t('needAmt'));
  F_s.rows.push({item:F_s.it.trim(),brand:F_s.br.trim(),qty:+F_s.q||'',unit:+F_s.q?F_s.un:'',price:+F_s.pr||0,amt:am,idisc:d});Object.assign(F_s,{br:'',it:'',q:'',un:'',pr:'',idc:'',am:''});r();return true}
 function editRow(i){const x=F_s.rows.splice(i,1)[0];Object.assign(F_s,{it:x.item,br:x.brand||'',q:x.qty,un:x.unit,pr:x.price||'',idc:x.idisc||'',am:x.amt||''});r();scrollTo(0,0)}
 function toggleMore(){localStorage.sbmMore=localStorage.sbmMore=='1'?'':'1';r()}
 function recent(){const q=RECQ.trim().toLowerCase();return bills(tx().filter(x=>x.dir==F_s.dir&&!x.sm)).filter(([k,a])=>!q||a.some(x=>[who(x),x.item,x.brand,x.wp,fd(x.date)].join(' ').toLowerCase().includes(q))).slice(0,30).map(([k,a])=>{const due=r2(tot_s(a)-sum(a,'paid')),b=(f,i)=>`<button class=o onclick="${f}('${esc(k)}'${f=='billView'?'':''})">${i}</button>`;
  return `<div style="border-bottom:1px solid var(--bd);padding:10px 0"><div class=li style="border:0;padding:0"><span><b>${esc(who(a[0]))}</b><br><small class=mu>${fd(a[0].date)} · ${esc(a.map(x=>x.item).join(', '))}</small></span><span style="text-align:right"><b>${rs(tot_s(a))}</b>${due>0?`<br><small class=red>${S3('ಬಾಕಿ','Due','बाकी')} ${rs(due)}</small>`:''}</span></div>
- <div class=chips>${b('billView','👁 '+S3('ನೋಡಿ','View','देखें'))}${b('billPrint','🖨️ '+S3('ಪ್ರಿಂಟ್','Print','प्रिंट'))}${b('billShare','📤 '+S3('ಶೇರ್','Share','शेयर'))}${b('billEdit','✏️')}${isRO()?'':b('billDel','🗑')}</div></div>`}).join('')||`<p class=mu>${S3('ಇನ್ನೂ ಬಿಲ್ ಇಲ್ಲ','No bills yet','अभी कोई बिल नहीं')}</p>`}
+ <div class=chips>${b('billView','👁 '+S3('ನೋಡಿ','View','देखें'))}${b('billPrint','🖨️ '+S3('ಪ್ರಿಂಟ್','Print','प्रिंट'))}${b('billShare','📤 '+S3('ಶೇರ್','Share','शेयर'))}${a[0].ret?'↩':b('billEdit','✏️')}${isRO()?'':b('billDel','🗑')}</div></div>`}).join('')||`<p class=mu>${S3('ಇನ್ನೂ ಬಿಲ್ ಇಲ್ಲ','No bills yet','अभी कोई बिल नहीं')}</p>`}
 V.bil=()=>{const s=F_s.dir=='S',more=localStorage.sbmMore=='1';return `<div class=card><h3>${s?'🧾 '+S3('ಮಾರಾಟ','Sell','बिक्री'):'📦 '+S3('ಖರೀದಿ','Buy','खरीद')}${F_s.edit?' ✏️':''}</h3>
-<div class=g>${inpF(F_s,'date',S3('ದಿನಾಂಕ','Date','तारीख'),'type=date').replace('value=""',`value="${today()}"`)}<label>${S3('ಪಾರ್ಟಿ','Party','पार्टी')}<select onchange="F_s.pid=this.value;r()"><option value="">${S3('ನೇರ ಗ್ರಾಹಕ / Walk-in','Walk-in','सीधा ग्राहक')}</option>${PA().filter(p=>p.kind==(s?'C':'S')).map(p=>`<option value="${p.id}" ${p.id==F_s.pid?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>
+<div class=g>${inpF(F_s,'date',S3('ದಿನಾಂಕ','Date','तारीख'),'type=date').replace('value=""',`value="${today()}"`)}<label>${S3('ಪಾರ್ಟಿ','Party','पार्टी')}<select onchange="F_s.pid=this.value;r()"><option value="">${S3('ನೇರ ಗ್ರಾಹಕ / Walk-in','Walk-in','सीधा ग्राहक')}</option>${partyOpts(s?'C':'S')}</select></label></div>
 ${F_s.pid?`<p class=mu>📱 ${esc((byId(F_s.pid)||{}).phone||'—')}</p>`:`<div class=g>${inpF(F_s,'wn',s?S3('ಗ್ರಾಹಕ ಹೆಸರು','Customer name','ग्राहक का नाम'):S3('ಸರಬರಾಜುದಾರ','Supplier','सप्लायर'))}${inpF(F_s,'wp',S3('ಮೊಬೈಲ್ (ಬಿಲ್ ಕಳುಹಿಸಲು)','Mobile (to send bill)','मोबाइल'),'type=tel inputmode=tel maxlength=10')}</div><button class=o onclick=newContact()>👤➕ ${S3('ಹೊಸ ಸಂಪರ್ಕ ಸೇವ್','Save new contact','नया संपर्क सेव')}</button>`}
 ${inpF(F_s,'it',S3('ಸಾಮಾನು','Item','सामान'),'list=sil onchange=pickI()')}<datalist id=sil>${items_s().map(i=>`<option value="${esc(i.item)}">`).join('')}</datalist>
 <div class=g>${inpF(F_s,'q',S3('ಪ್ರಮಾಣ','Qty','मात्रा'),'type=number inputmode=decimal','calcQ()')}${inpF(F_s,'un','kg / pc / L')}${inpF(F_s,'pr',S3('ದರ','Rate','दर'),'type=number inputmode=decimal','calcI()')}${inpF(F_s,'am',S3('ಮೊತ್ತ ₹','Amount ₹','राशि ₹'),'type=number inputmode=decimal','calcR()')}${inpF(F_s,'idc',S3('ಈ ಸಾಮಾನಿನ ರಿಯಾಯಿತಿ ₹','Item discount ₹','सामान पर छूट ₹'),'type=number inputmode=decimal')}${more?inpF(F_s,'br',S3('ಬ್ರ್ಯಾಂಡ್','Brand','ब्रांड')):''}</div>
@@ -41,21 +44,22 @@ ${F_s.edit?`<button class=o onclick="F_s=blank(F_s.dir);r()">✕</button>`:''}</
 ${s&&more&&!F_s.edit?smCard():''}
 <div class=card><h4>🕘 ${s?S3('ಇತ್ತೀಚಿನ ಮಾರಾಟ','Recent sales','हाल की बिक्री'):S3('ಇತ್ತೀಚಿನ ಖರೀದಿ','Recent purchases','हाल की खरीद')}</h4><input placeholder="🔍" value="${esc(RECQ)}" oninput="RECQ=this.value;$('#rec').innerHTML=recent()"><div id=rec>${recent()}</div></div><div style="height:90px"></div><div id=bar><button onclick=saveBill()>💾 ${S3('ಬಿಲ್ ಸೇವ್','Save bill','बिल सेव')}</button><button onclick=viewBillBtn() style="background:#8a5a00">👁 ${S3('ನೋಡಿ / ಪ್ರಿಂಟ್ / ಶೇರ್','View / Print / Share','देखें / प्रिंट / शेयर')}</button></div>`};
 function viewBillBtn(){if(F_s.rows.length||F_s.it.trim()){const k=saveBill();if(k)billView(k);return}const b=bills(tx().filter(x=>x.dir==F_s.dir&&!x.sm))[0];b?billView(b[0]):toast(S3('ಬಿಲ್ ಇಲ್ಲ','No bill yet','कोई बिल नहीं'))}
-function newContact(){const n=F_s.wn.trim(),p=F_s.wp.trim();if(!n)return toast(t('needName'));if(p&&!waNum(p))return toast(S3('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ತಪ್ಪು','Wrong mobile number','गलत नंबर'));const kind=F_s.dir=='P'?'S':'C';let c=PA().find(x=>x.kind==kind&&x.name.toLowerCase()==n.toLowerCase());if(!c){c={id:uid(),type:'party',shop:cur,name:n,phone:p,addr:'',kind};put(c)}F_s.pid=c.id;toast(t('saved'));r()}
+function newContact(){const n=F_s.wn.trim(),p=F_s.wp.trim();if(!n)return toast(t('needName'));if(p&&!waNum(p))return toast(S3('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ತಪ್ಪು','Wrong mobile number','गलत नंबर'));const kind=F_s.dir=='P'?'S':'C';let c=PA().find(x=>fits(x,kind)&&x.name.toLowerCase()==n.toLowerCase());if(!c){c={id:uid(),type:'party',shop:cur,name:n,phone:p,addr:'',kind};put(c)}F_s.pid=c.id;toast(t('saved'));r()}
 function saveBill(){if(isRO())return toast(t('roNo'));
  /* check the date BEFORE old rows are removed, or an edited bill can be lost */
  if(wrongDate())return toast(t('badDate'),5000);if((F_s.date||today())>today())return toast(t('noFuture'),3500);
 if(F_s.it.trim()&&!addRow())return;if(!F_s.rows.length)return toast(S3('ಸಾಮಾನು ಸೇರಿಸಿ','Add an item','सामान जोड़ें'));
  const sub=r2(F_s.rows.reduce((a,x)=>a+rowNet(x),0)),disc=r2(+F_s.disc||0),net=r2(sub-disc);if(disc<0||disc>sub)return toast(t('badDisc'));
  const credit=F_s.mode=='Pending',wn=F_s.wn.trim(),wp=F_s.wp.trim();if(wp&&!waNum(wp))return toast(S3('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ತಪ್ಪು','Wrong mobile number','गलत मोबाइल नंबर'));
- const paidNow=credit?0:(F_s.paid===''?net:r2(+F_s.paid));if(paidNow<0||paidNow>net)return toast(t('badPaid'));
- let party=F_s.pid;if(!party&&paidNow<net-.009){if(!wn)return toast(S3('ಬಾಕಿಗೆ ಹೆಸರು ಬೇಕು','Name is needed for credit','उधार के लिए नाम चाहिए'));const kind=F_s.dir=='P'?'S':'C';let p=PA().find(p=>p.kind==kind&&p.name.toLowerCase()==wn.toLowerCase());if(!p){p={id:uid(),type:'party',shop:cur,name:wn,phone:wp,addr:'',kind};put(p)}party=p.id}
- let bid=uid(),at=Date.now(),st={};if(F_s.edit){const o=tx().filter(x=>(x.bid||x.id)==F_s.edit);if(o.length){bid=F_s.edit;at=o[0].at||at;if(o[0].staffId)st={staffId:o[0].staffId,by:o[0].by}}o.forEach(x=>{x.del=2;put(x)})}
+ const paidNow=F_s.paid===''?(credit?0:net):r2(+F_s.paid),mode=credit&&paidNow>0?'Cash':F_s.mode;if(paidNow<0||paidNow>net)return toast(t('badPaid'));
+ let party=F_s.pid;if(!party&&paidNow<net-.009){if(!wn)return toast(S3('ಬಾಕಿಗೆ ಹೆಸರು ಬೇಕು','Name is needed for credit','उधार के लिए नाम चाहिए'));const kind=F_s.dir=='P'?'S':'C';let p=PA().find(p=>fits(p,kind)&&p.name.toLowerCase()==wn.toLowerCase());if(!p){p={id:uid(),type:'party',shop:cur,name:wn,phone:wp,addr:'',kind};put(p)}party=p.id}
+ const pt=party&&byId(party);if(pt&&!fits(pt,F_s.dir=='P'?'S':'C')){pt.kind='B';put(pt)}
+  let bid=uid(),at=Date.now(),st={};if(F_s.edit){const o=tx().filter(x=>(x.bid||x.id)==F_s.edit);if(o.length){bid=F_s.edit;at=o[0].at||at;if(o[0].staffId)st={staffId:o[0].staffId,by:o[0].by}}o.forEach(x=>{x.del=2;put(x)})}
  let dr=disc,rem=paidNow;F_s.rows.forEach((x,i)=>{const last=i==F_s.rows.length-1,b=rowNet(x),d=Math.min(b,last?dr:r2(sub?disc*b/sub:0)),n=r2(b-d);dr=r2(dr-d);const pd=last?rem:Math.min(n,rem);rem=r2(rem-pd);
-  put({id:uid(),bid,at,type:'txn',shop:cur,date:F_s.date||today(),dir:F_s.dir,party,...x,gross:x.amt,amt:n,disc:r2(d+x.idisc),paid:pd,mode:F_s.mode,wn:party?'':wn,wp:party?'':wp,...st,...(F_s.order?{oid:F_s.order}:{})})});
+  put({id:uid(),bid,at,type:'txn',shop:cur,date:F_s.date||today(),dir:F_s.dir,party,...x,gross:x.amt,amt:n,disc:r2(d+x.idisc),paid:pd,mode,wn:party?'':wn,wp:party?'':wp,...st,...(F_s.order?{oid:F_s.order}:{})})});
  const o=F_s.order&&byId(F_s.order);if(o){o.st=2;put(o)}F_s=blank(F_s.dir);toast(t('saved'));r();return bid}
 function qa(d){if(d=='S'||d=='P')return startBill(d);go('entry')}
-function billEdit(k){if(isRO())return toast(t('roNo'));const a=tx().filter(x=>(x.bid||x.id)==k);if(!a.length)return;const x=a[0],p=byId(x.party)||{},net=tot_s(a),paid=r2(sum(a,'paid')),bd=r2(a.reduce((s,y)=>s+(+y.disc||0)-(+y.idisc||0),0));
+function billEdit(k){if(isRO())return toast(t('roNo'));const a=tx().filter(x=>(x.bid||x.id)==k);if(!a.length||a[0].ret)return;const x=a[0],p=byId(x.party)||{},net=tot_s(a),paid=r2(sum(a,'paid')),bd=r2(a.reduce((s,y)=>s+(+y.disc||0)-(+y.idisc||0),0));
  F_s=Object.assign(blank(x.dir),{edit:k,pid:x.party||'',wn:x.party?p.name:x.wn||'',wp:x.party?p.phone||'':x.wp||'',mode:x.mode,date:x.date,disc:bd>0?bd:'',paid:x.mode!='Pending'&&paid<net?paid:'',order:x.oid||'',rows:a.map(y=>({item:y.item,brand:y.brand||'',qty:y.qty,unit:y.unit,price:y.price,amt:+y.gross||+y.amt,idisc:+y.idisc||0}))});go('bil')}
 
 /* view, share, print, PDF: one preview for bills and orders */

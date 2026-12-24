@@ -539,7 +539,7 @@ badPaid:['⚠ ಪಾವತಿ ಮೊತ್ತ ಋಣ ಆಗಿರಬಾರದು
 lastRate:['ಕೊನೆಯ ದರ','last rate','पिछली दर'],pickBelow:['ಕೆಳಗಿನ ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಹೊಸದನ್ನು ಬರೆಯಿರಿ','Tap one below or type a new one','नीचे से चुनें या नया लिखें'],
 rBalNote:['ಅಂತ್ಯದ ಬಾಕಿ = ಆರಂಭ + ಬಿಲ್ − ಬಂದ/ಕೊಟ್ಟ ಹಣ (ಪಾರ್ಟಿ ಲೆಡ್ಜರ್ ಪ್ರಕಾರ). ಪಾರ್ಟಿ ಇಲ್ಲದ ನೇರ ಮಾರಾಟ ಬಾಕಿ ಇದರಲ್ಲಿಲ್ಲ.','Closing dues = opening + billed − received/paid (party ledger). Walk-in sales with no party are not tracked here.','अंतिम बकाया = शुरुआत + बिल − मिला/दिया (पार्टी लेजर)। बिना पार्टी की सीधी बिक्री यहाँ शामिल नहीं।']
 };
-let LANG=localStorage.lang||'en',LI={kn:0,en:1,hi:2}[LANG]??0;
+let LANG=localStorage.lang||'kn',LI={kn:0,en:1,hi:2}[LANG]??0;
 const t=(k,o)=>{let a=TR[k],s=a?a[LI]:k;if(o)for(let p in o)s=s.split('{'+p+'}').join(o[p]);return s};
 function setLang(l){LANG=localStorage.lang=l;LI={kn:0,en:1,hi:2}[l]??0;document.documentElement.lang=l;r()}
 
@@ -606,9 +606,10 @@ const bal=p=>bals()[p]||{r:0,p:0};
 const grp=(a,f,k='amt')=>{let o={};a.forEach(x=>{let q=f(x);o[q]=(o[q]||0)+(+x[k]||0)});for(let q in o)o[q]=r2(o[q]);return o};
 const topN=(o,n=6)=>{let e=Object.entries(o).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]),r=Object.fromEntries(e.slice(0,n)),x=e.slice(n).reduce((s,a)=>s+a[1],0);if(x)r[t('others')]=x;return r};
 const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
-function stock(){let m={};tx().filter(x=>!x.sm).sort((a,b)=>byDate(a,b)||((a.dir=='P'?0:1)-(b.dir=='P'?0:1))||((a.u||0)-(b.u||0))).forEach(x=>{let k=[x.item,x.brand,x.unit].join('|'),s=m[k]=m[k]||{lots:[],bi:0,so:0,neg:0,sup:''},q=+x.qty||0;
- if(x.dir=='P'){s.lots.push({d:x.date,q});s.bi+=q;s.sup=pn(x.party)}else{s.so+=q;for(let l of s.lots){let u=Math.min(l.q,q);l.q-=u;q-=u;if(!q)break}s.neg+=q}});
- return Object.entries(m).map(([k,s])=>{let l=s.lots.filter(l=>l.q>0),[i,b,u]=k.split('|');return{i,b,u,bi:s.bi,so:s.so,sup:s.sup,q:+(l.reduce((a,b)=>a+b.q,0)-s.neg).toFixed(3),age:l.length?Math.floor((Date.now()-new Date(l[0].d))/864e5):0}})}
+function stock(){let m={};[...tx().filter(x=>!x.sm),...L('dmg').filter(x=>x.shop==cur)].sort((a,b)=>byDate(a,b)||((a.dir=='P'?0:1)-(b.dir=='P'?0:1))||((a.u||0)-(b.u||0))).forEach(x=>{let n=[x.item,x.brand,x.unit].map(v=>String(v||'').trim()),k=n.join('|').toLowerCase(),s=m[k]=m[k]||{k,n,lots:[],bi:0,so:0,dm:0,neg:0,sup:''},q=+x.qty||0;
+  const take=q=>{for(let l of s.lots){let u=Math.min(l.q,q);l.q-=u;q-=u;if(!q)break}s.neg+=q};
+  if(x.type=='dmg'){s.dm+=q;take(q)}else if(x.ret){if(x.dir=='S'){s.so+=q;s.lots.push({d:x.date,q:-q})}else{s.bi+=q;take(-q)}}else if(x.dir=='P'){s.lots.push({d:x.date,q});s.bi+=q;s.sup=pn(x.party)}else{s.so+=q;take(q)}});
+  return Object.values(m).map(s=>{let l=s.lots.filter(l=>l.q>0),[i,b,u]=s.n;return{k:s.k,i,b,u,bi:s.bi,so:s.so,dm:s.dm,sup:s.sup,q:+(l.reduce((a,b)=>a+b.q,0)-s.neg).toFixed(3),age:l.length?Math.floor((Date.now()-new Date(l[0].d))/864e5):0}})}
 function days(f,e){let a=[],d=new Date(f+'T00:00'),z=new Date(e+'T00:00');while(d<=z&&a.length<400){a.push(ld(d));d.setDate(d.getDate()+1)}return a}
 function months(f,e){let a=[],[y,m]=f.split('-').map(Number),z=e.slice(0,7);while(a.length<120){let k=y+'-'+String(m).padStart(2,'0');if(k>z)break;a.push(k);if(++m>12){m=1;y++}}return a}
 const lastDays=n=>{let d=new Date();d.setDate(d.getDate()-n+1);return days(ld(d),today())};
@@ -620,7 +621,7 @@ const legend=S=>S.length<2?'':`<div class=lgd>${S.map(s=>`<i style="background:$
 const has=(S,K)=>S.some(s=>K.some(k=>s.o[k]));
 function col(S,K,lf,h=150){if(!has(S,K))return NO();let W=420,m=Math.max(1,...S.flatMap(s=>K.map(k=>s.o[k]||0))),bw=W/K.length,sw=bw*.74/S.length,Y=v=>14+h-v/m*h,sk=Math.ceil(K.length/10);
  return `<svg viewBox="0 0 ${W} ${h+34}" class=cv>${[0,.5,1].map(f=>`<line x1=0 x2=${W} y1=${Y(m*f)} y2=${Y(m*f)} class=gl />`).join('')}
- ${K.map((k,i)=>S.map((s,j)=>{let v=s.o[k]||0,x=i*bw+bw*.13+j*sw;return v?`<rect x=${x.toFixed(1)} y=${Y(v).toFixed(1)} width=${Math.max(1,sw-2).toFixed(1)} height=${(v/m*h).toFixed(1)} rx=2.5 fill="${PAL[s.c]}"><title>${s.n} ${lf(k)}: ${fmt(v)}</title></rect>${K.length<=12?`<text x=${(x+sw/2-1).toFixed(1)} y=${(Y(v)-3).toFixed(1)} class=vl text-anchor=middle>${short(v)}</text>`:''}`:''}).join('')+(i%sk==0?`<text x=${(i*bw+bw/2).toFixed(1)} y=${h+30} text-anchor=middle>${lf(k)}</text>`:'')).join('')}</svg>`+legend(S)}
+ ${K.map((k,i)=>S.map((s,j)=>{let v=s.o[k]||0,x=i*bw+bw*.13+j*sw;return v>0?`<rect x=${x.toFixed(1)} y=${Y(v).toFixed(1)} width=${Math.max(1,sw-2).toFixed(1)} height=${(v/m*h).toFixed(1)} rx=2.5 fill="${PAL[s.c]}"><title>${s.n} ${lf(k)}: ${fmt(v)}</title></rect>${K.length<=12?`<text x=${(x+sw/2-1).toFixed(1)} y=${(Y(v)-3).toFixed(1)} class=vl text-anchor=middle>${short(v)}</text>`:''}`:''}).join('')+(i%sk==0?`<text x=${(i*bw+bw/2).toFixed(1)} y=${h+30} text-anchor=middle>${lf(k)}</text>`:'')).join('')}</svg>`+legend(S)}
 function line(S,K,lf,h=140){if(!has(S,K))return NO();let W=420,m=Math.max(1,...S.flatMap(s=>K.map(k=>s.o[k]||0))),st=(W-12)/Math.max(1,K.length-1),X=i=>6+i*st,Y=v=>14+h-v/m*h,sk=Math.ceil(K.length/7);
  return `<svg viewBox="0 0 ${W} ${h+34}" class=cv>${[0,.5,1].map(f=>`<line x1=0 x2=${W} y1=${Y(m*f)} y2=${Y(m*f)} class=gl /><text x=2 y=${Y(m*f)-3}>${short(m*f)}</text>`).join('')}
  ${S.map(s=>{let d=K.map((k,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(s.o[k]||0).toFixed(1)).join(' ');return `<path d="${d} L${X(K.length-1).toFixed(1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="${PAL[s.c]}" opacity=.12 /><path d="${d}" fill=none stroke="${PAL[s.c]}" stroke-width=2.2 stroke-linejoin=round stroke-linecap=round />`+K.map((k,i)=>s.o[k]?`<circle cx=${X(i).toFixed(1)} cy=${Y(s.o[k]).toFixed(1)} r=${K.length>40?1.5:2.6} fill="${PAL[s.c]}"><title>${lf(k)}: ${fmt(s.o[k])}</title></circle>`:'').join('')}).join('')}
@@ -633,9 +634,6 @@ function bars(o){let e=Object.entries(o),m=Math.max(1,...e.map(x=>x[1]));return 
 /* ================= shops ================= */
 const cnt=id=>({t:D.filter(x=>x.type=='txn'&&!x.del&&x.shop==id).length,p:D.filter(x=>x.type=='party'&&!x.del&&x.shop==id).length,y:D.filter(x=>x.type=='pay'&&!x.del&&x.shop==id).length});
 function addShop(){if(L('shop').length){toast('ಒಂದು License ಗೆ ಒಂದು ಅಂಗಡಿ ಮಾತ್ರ');return}inp(t('newShop'),localStorage.sbmShopName||'',n=>{let s={id:uid(),type:'shop',name:n};put(s);cur=s.id;toast(t('shopAdded'));r()})}
-function renShop(id){let s=byId(id);if(s)inp(t('renShop'),s.name,n=>{s.name=n;put(s);toast(t('saved'));r()})}
-function delShop(){toast('ಅಂಗಡಿ delete ಮಾಡಲು ಆಗುವುದಿಲ್ಲ. ತಿದ್ದಬಹುದು ಮಾತ್ರ.')}
-
 /* ================= views ================= */
 const V={};
 const typeTag=d=>`<span class="tag ${d}">${d=='S'?t('sale'):d=='P'?t('purchase'):t('expense')}</span>`;
@@ -669,7 +667,7 @@ function smCard(){let d=QD,o=smRec(d),tot=o?+o.amt:0;
  <div class=g style="margin-bottom:8px"><label>${t('date')}<input type=date id=qd value="${d}" onchange="QD=this.value||today();r()"></label><label>${t('smallAdd')}<input id=qa type=number inputmode=decimal step=any onkeydown="if(event.key=='Enter')smAddC()"></label></div>
  <div class=chips>${[5,10,20,50,100,200].map(n=>`<button onclick="smAdd(${n})">+₹${n}</button>`).join('')}</div>
  <button onclick=smAddC()>${t('add')}</button><button class=o onclick=smFix()>${t('smallSet')}</button><p class=mu style="font-size:12px;margin:8px 0 0">${t('smallNote')}</p></div>`}
-function smAdd(n){n=+n;if(!n)return;let d=QD,o=smRec(d);if(o){o.amt=+(+o.amt+n).toFixed(2);o.paid=o.amt;o.price=o.amt;put(o)}else put({id:uid(),type:'txn',shop:cur,date:d,dir:'S',party:'',item:SMI,brand:'',qty:1,unit:'',price:n,amt:n,paid:n,mode:'Cash',sm:1});
+function smAdd(n){n=+n;if(!(n>0))return;let d=QD,o=smRec(d);if(o){o.amt=+(+o.amt+n).toFixed(2);o.paid=o.amt;o.price=o.amt;put(o)}else put({id:uid(),type:'txn',shop:cur,date:d,dir:'S',party:'',item:SMI,brand:'',qty:1,unit:'',price:n,amt:n,paid:n,mode:'Cash',sm:1});
  toast(t('smallAdded',{a:fmt(n),tot:fmt(smRec(d).amt)}));r()}
 function smAddC(){let v=+g('qa');if(v)smAdd(v)}
 function smFix(){let o=smRec(QD);inp(t('smallPrompt'),o?o.amt:'0',v=>{let a=+v;if(isNaN(a)||a<0)return;if(o){if(a>0){o.amt=o.paid=o.price=a}else o.del=1;put(o)}else if(a>0)put({id:uid(),type:'txn',shop:cur,date:QD,dir:'S',party:'',item:SMI,brand:'',qty:1,unit:'',price:a,amt:a,paid:a,mode:'Cash',sm:1});toast(t('saved'));r()})}
@@ -677,7 +675,7 @@ const gKey=x=>x.sm?'sm':x.dir+'|'+bk(x),gName=x=>x.sm?t('smallT').split('—')[0
 const newest=(a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.u||0)-(a.u||0);
 function openP(k){const a=tx().filter(x=>gKey(x)==k).sort(newest);if(!a.length)return;const x=a[0],ro=isRO(),d=document.createElement('div');d.className='mod';
  const days=[...new Set(a.map(z=>z.date))];
- d.innerHTML=`<div class=bx style="max-width:560px"><h3>${esc(gName(x))}</h3><p class=mu>${esc((byId(x.party)||{}).phone||x.wp||'')}${x.party?` · ${t('balance')}: <b class=red>${fmt(x.dir=='S'?bal(x.party).r:bal(x.party).p)}</b>`:''}</p>${days.map(day=>{const L=a.filter(z=>z.date==day);return `<div class=card><div class=hd><b>📅 ${fd(day)}</b><b>${fmt(sum(L,'amt'))}</b></div>${L.map(z=>`<div class=li><span><b>${esc(z.item)}</b> <small class=mu>${esc(z.brand)} ${qd(z)}</small><br><small>${t('paid')} ${fmt(z.paid)}</small></span><span><b>${fmt(z.amt)}</b>${ro?'':`${z.sm?'':` <button class=s data-e="${z.id}">✏</button>`}<button class="s r" data-d="${z.id}">🗑</button>`}</span></div>`).join('')}${x.dir=='S'&&!x.sm?billBtns(L[0].id):''}</div>`}).join('')}<div class=bt><button class=o data-x=1>${sbmT('close')}</button></div></div>`;
+ d.innerHTML=`<div class=bx style="max-width:560px"><h3>${esc(gName(x))}</h3><p class=mu>${esc((byId(x.party)||{}).phone||x.wp||'')}${x.party?` · ${t('balance')}: <b class=red>${fmt(x.dir=='S'?bal(x.party).r:bal(x.party).p)}</b>`:''}</p>${days.map(day=>{const L=a.filter(z=>z.date==day);return `<div class=card><div class=hd><b>📅 ${fd(day)}</b><b>${fmt(sum(L,'amt'))}</b></div>${L.map(z=>`<div class=li><span><b>${esc(z.item)}</b> <small class=mu>${esc(z.brand)} ${qd(z)}</small><br><small>${t('paid')} ${fmt(z.paid)}</small></span><span><b>${fmt(z.amt)}</b>${ro?'':`${z.sm||z.ret?'':` <button class=s data-e="${z.id}">✏</button>`}<button class="s r" data-d="${z.id}">🗑</button>`}</span></div>`).join('')}${x.dir=='S'&&!x.sm?billBtns(L[0].id):''}</div>`}).join('')}<div class=bt><button class=o data-x=1>${sbmT('close')}</button></div></div>`;
  document.body.append(d);d.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==d)d.remove();return}d.remove();const s=b.dataset;
   if(s.e){const z=byId(s.e);billEdit(z.bid||z.id)}else if(s.d)delR(s.d);else if(s.a)billAct(s.a,s.id)}}
 /* 4 simple bill buttons */
@@ -697,7 +695,7 @@ addEventListener('resize',pinTop);addEventListener('scroll',pinTop,{passive:true
 /* dates: never in the future, taken from this phone / PC clock */
 const wrongDate=()=>today()<ld(new Date(+localStorage.sbmSeen||0));
 document.addEventListener('change',e=>{const i=e.target;if(i.type=='date'&&i.closest('#m')&&i.value>today()){i.value=today();toast(t('noFuture'),3500)}},true);
-const putD=put;put=function(x,k){if(!x.del&&['txn','exp','pay'].includes(x.type)){if(wrongDate()){toast(t('badDate'),5000);return}if(x.date>today()){toast(t('noFuture'),3500);return}}putD(x,k)};
+const putD=put;put=function(x,k){if(!x.del&&['txn','exp','pay','dmg','close'].includes(x.type)){if(wrongDate()){toast(t('badDate'),5000);return}if(x.date>today()){toast(t('noFuture'),3500);return}}putD(x,k)};
 const dateOk=f=>function(...a){if(wrongDate()){toast(t('badDate'),5000);return}return f.apply(this,a)};
 saveX=dateOk(saveX);savePay=dateOk(savePay);smAdd=dateOk(smAdd);smFix=dateOk(smFix);
 let TF={d:'today',k:'',n:50};
@@ -707,11 +705,11 @@ V.today=()=>{const day=TF.d=='today'?today():TF.d,ok=x=>(!day||x.date==day),G=ne
  const all=[...G.values()],X=TF.k?[]:ex().filter(ok),tot=d=>fmt(sum(all.flat().filter(x=>x.dir==d),'amt'));
  const btn=(k,v,n)=>`<button class="${TF[k]===v?'':'o'}" onclick="tfSet('${k}','${v}')">${n}</button>`;
  const card=L=>{const x=L[0],amt=r2(sum(L,'amt')),paid=r2(sum(L,'paid')),due=r2(amt-paid),disc=r2(sum(L,'disc')),ph=(byId(x.party)||{}).phone||x.wp||'';
-  return `<div class="card txn"><div class=hd><b>${x.dir=='S'?'🛒 '+t('hSell'):'📦 '+t('hBuy')}</b><small>${fd(x.date)}${x.at?' · '+new Date(x.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''}</small></div>
+  return `<div class="card txn"><div class=hd><b>${x.dir=='S'?'🛒 '+t('hSell'):'📦 '+t('hBuy')}${x.ret?' ↩':''}</b><small>${fd(x.date)}${x.at?' · '+new Date(x.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''}</small></div>
   <button class=person data-k="${esc(gKey(x))}" onclick="openP(this.dataset.k)"><span><b>👤 ${esc(gName(x))}</b><small>${esc(ph)}</small></span><span>›</span></button>
   ${L.map(z=>`<div class=li><span>${esc(z.item)} <small class=mu>${esc(z.brand||'')} ${z.sm?'':qd(z)}${z.price&&!z.sm?' × '+fmt(z.price):''}</small></span><b>${fmt(z.amt)}</b></div>`).join('')}
   ${disc>0?`<div class=li><span>🏷 ${t('discS')}</span><span>− ${fmt(disc)}</span></div>`:''}<div class=li><b>${t('amount')}</b><b>${fmt(amt)}</b></div><div class=li><span>${t('paid')} (${esc(x.mode||'')})</span><span>${fmt(paid)}</span></div>
-  <div class=li><b class="${due>0?'red':'ok'}">${due>0?t('balance')+' '+fmt(due):'✔ '+t('fullPaid')}</b></div>${x.dir=='S'&&!x.sm?billBtns(x.id):''}${isRO()?'':`<div class=chips>${x.sm?'':`<button class=o onclick="billEdit('${x.bid||x.id}')">✏️ ${t('edit')}</button>`}<button class="o red" onclick="delIds('${L.map(z=>z.id)}'.split(','))">🗑 ${x.sm?'':S3('ಬಿಲ್ ಅಳಿಸಿ','Delete bill','बिल हटाएँ')}</button></div>`}</div>`};
+  <div class=li><b class="${due>0?'red':'ok'}">${due>0?t('balance')+' '+fmt(due):'✔ '+t('fullPaid')}</b></div>${x.dir=='S'&&!x.sm&&!x.ret?billBtns(x.id):''}${isRO()?'':`<div class=chips>${x.sm||x.ret?'':`<button class=o onclick="billEdit('${x.bid||x.id}')">✏️ ${t('edit')}</button>`}<button class="o red" onclick="delIds('${L.map(z=>z.id)}'.split(','))">🗑 ${x.sm?'':S3('ಬಿಲ್ ಅಳಿಸಿ','Delete bill','बिल हटाएँ')}</button></div>`}</div>`};
  return `<h3>📋 ${t('tdAll')}</h3><div class=chips>${btn('d','today',t('cToday'))}${btn('d','',t('cAll'))}<input type=date value="${day}" max="${today()}" onchange="tfSet('d',this.value)"></div><div class=chips>${btn('k','',t('cAll'))}${btn('k','S','🛒 '+t('hSell'))}${btn('k','P','📦 '+t('hBuy'))}</div>
  <div class=note><div class=li><span>🛒 ${t('hSell')}</span><b>${tot('S')}</b></div><div class=li><span>📦 ${t('hBuy')}</span><b>${tot('P')}</b></div>${X.length?`<div class=li><span>🧾 ${t('hExp')}</span><b>${fmt(sum(X,'amt'))}</b></div>`:''}</div>
  <div onclick="const b=event.target.closest('[data-a]');if(b)billAct(b.dataset.a,b.dataset.id)">${all.slice(0,TF.n).map(card).join('')||NO()}</div>${all.length>TF.n?`<button class=o onclick="tfSet('n',TF.n+50)">⬇ +50</button>`:''}
@@ -722,11 +720,11 @@ Object.assign(TR,{tdS:['ಇಂದಿನ ಮಾರಾಟ',"Today's sales",'आज
 Object.assign(TR,{fQa:['ಚಿಲ್ಲರೆ ಮಾರಾಟ','Small sales','छोटी बिक्री'],fXd:['ಖರ್ಚು','Expenses','खर्च'],okB:['ಸರಿ, ಗೊತ್ತಾಯಿತು','OK','ठीक है'],oldMsg:['ಹಳೆಯ ಪ್ರಕಟಣೆಗಳು','Past messages','पुरानी सूचनाएँ']});
 function okNotice(id){const q=noticeSeen();q.push(id);localStorage.noticeSeen=JSON.stringify(q.slice(-100));r()}
 /* ===== per-shop memory: items, brands, units come from THIS shop's own past entries (all years) ===== */
-function saveX(){let a=+g('xa');if(!a)return toast(t('needAmt'));put({id:uid(),type:'exp',shop:cur,date:g('xd')||today(),cat:g('xc').trim()||'Other',amt:a,mode:g('xm'),note:g('xn').trim()});toast(t('saved'));r()}
-function delR(id){delIds([id])}
+function saveX(){let a=+g('xa');if(!(a>0))return toast(t('needAmt'));put({id:uid(),type:'exp',shop:cur,date:g('xd')||today(),cat:g('xc').trim()||'Other',amt:a,mode:g('xm'),note:g('xn').trim()});toast(t('saved'));r()}
+function delR(id){const x=byId(id);if(x&&x.type=='party'){const b=bal(id);if(b.r||b.p)return toast(M3('ಬಾಕಿ ಇರುವ ಪಾರ್ಟಿಯನ್ನು ಅಳಿಸಲು ಆಗುವುದಿಲ್ಲ. ಮೊದಲು ಲೆಕ್ಕ ಚುಕ್ತಾ ಮಾಡಿ','Settle the balance before deleting this party','पहले बकाया चुकता करें'),4000)}delIds([id])}
 V.parties=()=>{let B=bals(),e=byId(PEDIT)||{};return `<div class=card><h4>${PEDIT?t('editParty'):t('newParty')}</h4><div class=g><label>${t('name')}<input id=pnm value="${esc(e.name)}"></label><label>${t('phone')}<input id=pph type=tel inputmode=tel value="${esc(e.phone)}"></label><label>${t('address')}<input id=pad value="${esc(e.addr)}"></label><label>${t('type')}<select id=pk><option value=C ${e.kind=='C'||!e.kind?'selected':''}>${t('customer')}</option><option value=S ${e.kind=='S'?'selected':''}>${t('supplier')}</option><option value=B ${e.kind=='B'?'selected':''}>${t('both')}</option></select></label></div><button onclick=saveP()>${PEDIT?'💾 '+t('save'):t('add')}</button>${PEDIT?`<button class=o onclick="PEDIT='';r()">${t('cancel')}</button>`:''}</div>
  <div class="card w"><h4>${t('partyList')} (${PA().length})</h4><table><thead><tr><th>${t('name')}<th>${t('phone')} / ${t('address')}<th>${t('type')}<th class=n>${t('balance')}<th></tr></thead><tbody>${PA().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{let b=B[p.id]||{r:0,p:0};return `<tr><td><b>${esc(p.name)}</b><td>${esc(p.phone)}<br><small class=mu>${esc(p.addr)}</small><td>${partyKind(p.kind)}<td class=n>${b.r?`<span class=red>${t('toGet')}: ${fmt(b.r)}</span>`:''}${b.r&&b.p?'<br>':''}${b.p?`<span class=bl>${t('toGive')}: ${fmt(b.p)}</span>`:''}${!b.r&&!b.p?'—':''}<td class=act><button class=s onclick="openSt('${p.id}')">📄</button><button class=s onclick="PEDIT='${p.id}';r();scrollTo(0,0)">✏</button><button class="s r" onclick="delR('${p.id}')">🗑</button></tr>`}).join('')||`<tr><td colspan=5>${NO()}</td></tr>`}</tbody></table></div>`};
-function saveP(){let n=g('pnm').trim();if(!n)return toast(t('needName'));let p=byId(PEDIT)||{id:uid(),type:'party',shop:cur};Object.assign(p,{name:n,phone:g('pph').trim(),addr:g('pad').trim(),kind:g('pk')});put(p);PEDIT='';toast(t('saved'));r()}
+function saveP(){let n=g('pnm').trim(),ph=g('pph').trim();if(!n)return toast(t('needName'));if(ph&&!waNum(ph))return toast(M3('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ತಪ್ಪಾಗಿದೆ','Wrong mobile number','गलत मोबाइल नंबर'));if(PA().some(x=>x.id!=PEDIT&&x.name.toLowerCase()==n.toLowerCase()&&x.kind==g('pk')))return toast(M3('ಈ ಹೆಸರಿನ ಪಾರ್ಟಿ ಈಗಾಗಲೇ ಇದೆ','This party already exists','यह पार्टी पहले से है'));let p=byId(PEDIT)||{id:uid(),type:'party',shop:cur};Object.assign(p,{name:n,phone:g('pph').trim(),addr:g('pad').trim(),kind:g('pk')});put(p);PEDIT='';toast(t('saved'));r()}
 
 Object.assign(TR,{waNote:['WhatsApp: ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ನೇರವಾಗಿ ಬಿಲ್ ಸಂದೇಶ ತೆರೆಯುತ್ತದೆ (ಮತ್ತೆ ನಂಬರ್ ಹಾಕುವುದು ಬೇಡ). PDF ಫೈಲ್ ಕಳುಹಿಸಲು “ಇತರೆ ಆ್ಯಪ್” ಬಳಸಿ.','WhatsApp opens the bill message directly to the saved mobile number (no retyping). To send the PDF file, use “Other apps”.','WhatsApp: सेव मोबाइल नंबर पर सीधे बिल संदेश खुलता है (नंबर दोबारा नहीं डालना)। PDF फ़ाइल भेजने के लिए “अन्य ऐप” चुनें।'],wkName:['ವಾಕ್-ಇನ್ ಗ್ರಾಹಕರ ಹೆಸರು (ಐಚ್ಛಿಕ)','Walk-in customer name (optional)','वॉक-इन ग्राहक का नाम (वैकल्पिक)'],wkPh:['ಮೊಬೈಲ್ (ಬಿಲ್ ಕಳುಹಿಸಲು)','Mobile (to share bill)','मोबाइल (बिल भेजने के लिए)'],b2b:['🏢 B2B ಪಾರ್ಟಿ','🏢 B2B parties','🏢 B2B पार्टी'],b2c:['🧍 B2C ಗ್ರಾಹಕರು','🧍 B2C customers','🧍 B2C ग्राहक'],visits:['ಭೇಟಿ','Visits','विज़िट'],lastV:['ಕೊನೆಯ ದಿನ','Last visit','आखिरी दिन'],repeat:['ಪುನರಾವರ್ತಿತ','Repeat','रिपीट'],mkParty:['＋ ಪಾರ್ಟಿ ಮಾಡಿ','＋ Make party','＋ पार्टी बनाएँ'],mkPartyQ:['ಈ ಗ್ರಾಹಕರನ್ನು B2B ಪಾರ್ಟಿಯಾಗಿ ಸೇರಿಸಬೇಕೇ? ಅವರ ಎಲ್ಲಾ ಎಂಟ್ರಿ ಪಾರ್ಟಿಗೆ ಜೋಡಿಸಲಾಗುತ್ತದೆ.','Add this customer as a B2B party? All their entries will be linked to the party.','इस ग्राहक को B2B पार्टी बनाएँ? उनकी सभी एंट्री पार्टी से जुड़ जाएँगी।'],b2cNote:['ಪಾರ್ಟಿ ಆಗದ ನೇರ ಗ್ರಾಹಕರು — ಎಂಟ್ರಿಯಲ್ಲಿ ಹೆಸರು/ಮೊಬೈಲ್ ಹಾಕಿದವರು ಇಲ್ಲಿ ಕಾಣುತ್ತಾರೆ. ದೊಡ್ಡ ಪಾರ್ಟಿಗಳನ್ನು B2B ನಲ್ಲಿ ಕೈಯಾರೆ ಸೇರಿಸಿ.','Walk-in customers (no party). Anyone whose name/mobile you typed in an entry appears here. Add large parties manually under B2B.','वॉक-इन ग्राहक (पार्टी नहीं)। एंट्री में जिनका नाम/मोबाइल डाला वे यहाँ दिखते हैं। बड़ी पार्टियाँ B2B में हाथ से जोड़ें।']});
 let PV='b2b',BQ='';
@@ -753,12 +751,12 @@ const quickH=()=>`<div class=qa><button onclick="qa('S')">🛒 ${t('qSale')}</bu
  +(localStorage.guideOff?'':`<div class=card><h4>${t('guideT')}</h4><div style="font-size:13.5px;line-height:1.6">${['g1','g2','g3','g4'].map(k=>`<p style="margin:6px 0">${t(k)}</p>`).join('')}</div><button onclick="localStorage.guideOff=1;r()">${t('gotit')}</button></div>`)
  +(isApp()||localStorage.instOff?'':DP?`<div class=note>${t('instT')}<br><button onclick="inst()">${t('install')}</button><button class=o onclick="localStorage.instOff=1;r()">✕</button></div>`:/iPhone|iPad|iPod/i.test(navigator.userAgent)?`<div class=note>${t('iosT')}<br><button class=o onclick="localStorage.instOff=1;r()">${t('gotit')}</button></div>`:'');
 V.pay=()=>{let P=PA(),B=bals(),M=pEv(),rows=P.map(p=>({p,b:B[p.id]||{r:0,p:0}})).filter(o=>Math.abs(o.b.r)>.009||Math.abs(o.b.p)>.009).sort((a,b)=>b.b.r-a.b.r),Y=py().sort((a,b)=>a.date<b.date?1:-1).slice(0,PN);
- return `<div class=card><h4>${t('recPay')}</h4>${P.length?`<div class=g><label>${t('party')}<select id=yp>${P.map(p=>`<option value=${p.id}>${esc(p.name)}</option>`).join('')}</select></label><label>${t('type')}<select id=yd><option value=in>${t('received')}<option value=out>${t('gave')}</select></label><label>${t('amount')}<input id=ya type=number step=any inputmode=decimal></label><label>${t('method')}<select id=ym><option>Cash<option>QR<option>Bank</select></label><label>${t('date')}<input type=date id=yt value="${today()}"></label></div><button onclick=savePay()>💾 ${t('save')}</button>`:`<p class=mu>${t('addPartyFirst')}</p>`}</div>
+ return `<div class=card><h4>${t('recPay')}</h4>${P.length?`<div class=g><label>${t('party')}<select id=yp onchange="$('#yd').value=byId(this.value).kind=='S'?'out':'in'">${P.map(p=>`<option value=${p.id}>${esc(p.name)}</option>`).join('')}</select></label><label>${t('type')}<select id=yd><option value=in>${t('received')}<option value=out ${P[0]&&P[0].kind=='S'?'selected':''}>${t('gave')}</select></label><label>${t('amount')}<input id=ya type=number step=any inputmode=decimal></label><label>${t('method')}<select id=ym><option>Cash<option>QR<option>Bank</select></label><label>${t('date')}<input type=date id=yt value="${today()}"></label></div><button onclick=savePay()>💾 ${t('save')}</button>`:`<p class=mu>${t('addPartyFirst')}</p>`}</div>
  <div class="card w"><div class=hd><h4>${t('dueList')}</h4><button class=big style="margin:0" onclick="go('psum')">${t('partyRep')}</button></div><table><thead><tr><th>${t('party')}<th class=n>${t('toGet')}<th class=n>${t('toGive')}<th>${t('dueSince')}<th></tr></thead><tbody>${rows.map(({p,b})=>{let L=led(M[p.id]||[]),w=L.old.S||L.old.P,o=w?w.d:'';return `<tr><td><b>${esc(p.name)}</b><br><small class=mu>${esc(p.phone)}</small><td class="n red">${fmt(b.r)}<td class=n>${fmt(b.p)}<td>${o?fd(o)+'<br><small class=red>'+w.age+' '+t('days')+'</small>':'—'}<td class=act>${b.r>0?`<button class=s onclick="wa('${p.id}')">WhatsApp</button>`:''}<button class=s onclick="openSt('${p.id}')">📄 ${t('statement')}</button></tr>`}).join('')||`<tr><td colspan=5>${NO()}</td></tr>`}</tbody>
  ${rows.length?`<tfoot><tr><td>${t('total')}<td class="n red">${fmt(sum(rows.map(o=>o.b),'r'))}<td class=n>${fmt(sum(rows.map(o=>o.b),'p'))}<td colspan=2></tr></tfoot>`:''}</table></div>
  <div class="card w"><h4>${t('recentPay')}</h4><table><tbody>${Y.map(x=>`<tr><td>${fd(x.date)}<td>${esc(pn(x.party))}<td>${x.dir=='in'?`<span class=ok>${t('received')}</span>`:t('gave')}<td class=n>${fmt(x.amt)} <small class=mu>${esc(x.mode)}</small><td class=act><button class="s r" onclick="delR('${x.id}')">🗑</button></tr>`).join('')||`<tr><td>${NO()}</td></tr>`}</tbody></table>${py().length>PN?`<button class=o onclick="PN+=50;r()">⬇ +50</button>`:''}</div>`};
 let PN=15,XN=10;
-function savePay(){let a=+g('ya');if(!a||!g('yp'))return toast(t('needAmt'));put({id:uid(),type:'pay',shop:cur,party:g('yp'),dir:g('yd'),amt:a,mode:g('ym'),date:g('yt')||today()});toast(t('saved'));r()}
+function savePay(){let a=+g('ya');if(!(a>0)||!g('yp'))return toast(t('needAmt'));put({id:uid(),type:'pay',shop:cur,party:g('yp'),dir:g('yd'),amt:a,mode:g('ym'),date:g('yt')||today()});toast(t('saved'));r()}
 const waUrl=(phone,m)=>{let ph=(phone||'').replace(/\D/g,'').slice(-10);return 'https://wa.me/'+(ph.length==10?'91'+ph:'')+'?text='+encodeURIComponent(m)};
 const waOpen=(phone,m)=>window.open(waUrl(phone,m),'_blank');
 function wa(id){let p=byId(id),b=bal(id);waOpen(p.phone,t('remind',{p:p.name,s:SN(),a:fmt(b.r)}))}
@@ -827,9 +825,6 @@ const billP=()=>{if(String(BP).startsWith('w:')){let k=BP.slice(2),a=tx().filter
 V.bill=()=>{let T=billT(),p=billP(),a=sum(T,'amt'),pd=sum(T,'paid'),dc=r2(sum(T,'disc'));
  return `<div class=card style="max-width:640px;margin:12px auto"><div class=np><button class=o onclick="go('parties')">← ${t('back')}</button><div onclick="const b=event.target.closest('[data-a]');if(b)billAct(b.dataset.a)">${billBtns('')}</div></div><h2 style="text-align:center;margin:16px 0 2px">${esc(SN())}</h2><p style="text-align:center;margin:0" class=mu>${t('invoice')} · ${fd(BD)}</p><p><b>${esc(p.name)}</b><br>${esc(p.phone||'')} ${esc(p.addr||'')}</p><div class=w><table><thead><tr><th>#<th>${t('item')}<th class=n>${t('qty')}<th class=n>${t('rate')}<th class=n>${t('amount')}</tr></thead><tbody>${T.map((x,i)=>`<tr><td>${i+1}<td>${esc(x.item)} ${esc(x.brand)}<td class=n>${qd(x)}<td class=n>${rd(x)}<td class=n>${fmt(x.gross||x.amt)}${+x.idisc?'<br><small class=mu>🏷 −'+fmt(x.idisc)+'</small>':''}<td class=np><button class="s r" onclick="delR('${x.id}')">🗑</button></tr>`).join('')}</tbody><tfoot>${dc>0?`<tr><td colspan=4>${t('subT')}<td class=n>${fmt(a+dc)}</tr><tr><td colspan=4>${t('discS')}<td class=n>− ${fmt(dc)}</tr>`:''}<tr><td colspan=4>${t('total')}<td class=n>${fmt(a)}</tr><tr><td colspan=4>${t('paid')}<td class=n>${fmt(pd)}</tr><tr><td colspan=4>${t('balance')}<td class="n red">${fmt(a-pd)}</tr></tfoot></table></div><p style="text-align:center" class=mu>${t('thanks')}</p></div>`};
 
-V.stock=()=>{let q=SSQ.toLowerCase(),A=stock().filter(s=>(s.bi||s.so||s.q)&&(!q||(s.i+' '+s.b).toLowerCase().includes(q))).sort((a,b)=>b.q-a.q);
- return `<div class="card w"><div class=hd><h4>${t('stockT')}</h4><input placeholder="${t('searchItem')}" value="${esc(SSQ)}" onchange="SSQ=this.value;r()" style="max-width:240px"></div><table><thead><tr><th>${t('item')}<th>${t('brand')}<th class=n>${t('inQ')}<th class=n>${t('soldQ')}<th class=n>${t('nowQ')}<th class=n>${t('age')}<th>${t('supplier')}</tr></thead><tbody>${A.map(s=>`<tr class="${s.q>0&&s.age>=AGE?'red':''}"><td><b>${esc(s.i)}</b><td>${esc(s.b)}<td class=n>${s.bi} ${esc(s.u)}<td class=n>${s.so}<td class=n><b class="${s.q<0?'red':''}">${s.q}</b><td class=n>${s.q>0?s.age+' '+t('days'):'—'}<td>${esc(s.sup)}</tr>`).join('')||`<tr><td colspan=7>${NO()}</td></tr>`}</tbody></table><p class=mu style="font-size:12px">${t('stockNote',{n:AGE})}</p></div>`};
-
 const rpy=()=>py().filter(x=>inR(x)&&(!R.p||x.party==R.p)).sort(byDate),inR=x=>x.date>=R.f&&x.date<=R.t,rt=()=>tx().filter(x=>inR(x)&&(!R.p||x.party==R.p)).sort(byDate),rx=()=>R.p?[]:ex().filter(inR).sort(byDate),sR=(k,v)=>{R[k]=v;if((k=='f'||k=='t')&&R.f&&R.t&&R.f>R.t){toast(t('badDates'),3500);R[k=='f'?'t':'f']=v}r()};
 function repData(){let T=rt(),S=T.filter(x=>x.dir=='S'),P=T.filter(x=>x.dir=='P'),E=rx(),Y=rpy(),YI=Y.filter(x=>x.dir=='in'),YO=Y.filter(x=>x.dir!='in'),M=R.g=='m',k=x=>M?x.date.slice(0,7):x.date,K=M?months(R.f,R.t):days(R.f,R.t);
  let sa=sum(S,'amt'),sp=sum(S,'paid'),pa=sum(P,'amt'),pp=sum(P,'paid'),ea=sum(E,'amt'),di=sum(YI,'amt'),dout=sum(YO,'amt'),EV=pEv(),outR=0,outP=0;
@@ -893,7 +888,7 @@ function cEmpty(x,X,Y,w,h){tx2(x,t('nodata'),X+w/2,Y+h/2,{s:22,c:'#8a968f',a:'ce
 function cCol(S,K,lf){return(x,X,Y,w,h)=>{if(!has(S,K))return cEmpty(x,X,Y,w,h);let lg=S.length>1?36:0,ch=h-46-lg,m=Math.max(1,...S.flatMap(s=>K.map(k=>s.o[k]||0))),bw=w/K.length,sw=bw*.72/S.length,YY=v=>Y+lg+ch-v/m*ch+10,sk=Math.ceil(K.length/12);
  if(lg)S.forEach((s,j)=>{rr(x,X+j*190,Y,22,22,5,PAL[s.c]);tx2(x,s.n,X+j*190+30,Y+19,{s:19,c:'#4d5b53',w:150})});
  x.strokeStyle='#d5e3da';x.lineWidth=1.5;x.setLineDash([6,6]);[0,.5,1].forEach(f=>{x.beginPath();x.moveTo(X,YY(m*f));x.lineTo(X+w,YY(m*f));x.stroke()});x.setLineDash([]);
- K.forEach((k,i)=>{S.forEach((s,j)=>{let v=s.o[k]||0;if(!v)return;let bx=X+i*bw+bw*.14+j*sw,bh=v/m*ch;rr(x,bx,YY(v),Math.max(2,sw-3),bh,5,PAL[s.c]);if(K.length<=16)tx2(x,short(v),bx+sw/2-1,YY(v)-6,{s:K.length>10?13:16,b:1,c:'#33413a',a:'center'})});
+ K.forEach((k,i)=>{S.forEach((s,j)=>{let v=s.o[k]||0;if(!(v>0))return;let bx=X+i*bw+bw*.14+j*sw,bh=v/m*ch;rr(x,bx,YY(v),Math.max(2,sw-3),bh,5,PAL[s.c]);if(K.length<=16)tx2(x,short(v),bx+sw/2-1,YY(v)-6,{s:K.length>10?13:16,b:1,c:'#33413a',a:'center'})});
   if(i%sk==0)tx2(x,lf(k),X+i*bw+bw/2,Y+h-6,{s:16,c:'#5d6b63',a:'center'})})}}
 function cDon(o){return(x,X,Y,w,h)=>{let e=Object.entries(o).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8),tt=e.reduce((s,a)=>s+a[1],0);if(!tt)return cEmpty(x,X,Y,w,h);
  let r=Math.min(h/2-14,150),cx=X+r+14,cy=Y+h/2,a=-Math.PI/2;x.lineWidth=r*.42;e.forEach(([k,v],i)=>{let b=a+v/tt*Math.PI*2;x.strokeStyle=PAL[i%8];x.beginPath();x.arc(cx,cy,r*.79,a,b);x.stroke();a=b});
@@ -990,8 +985,8 @@ function shareDoc(kind){let d=document.createElement('div');d.className='mod';d.
   window.__lastPdf=F},60)}
 
 /* ================= settings / backup ================= */
-const lbl=x=>x.type=='txn'?`${fd(x.date)} · ${x.dir=='S'?t('sale'):t('purchase')} · ${esc(x.item)} · ${fmt(x.amt)}`:x.type=='party'?`${t('party')} · ${esc(x.name)}`:x.type=='pay'?`${fd(x.date)} · ${t('payment')} · ${esc(pn(x.party))} · ${fmt(x.amt)}`:x.type=='exp'?`${fd(x.date)} · ${t('expense')} · ${esc(x.cat)} · ${fmt(x.amt)}`:esc(x.name);
-const BIN=new Set(),KINDS=['shop','party','txn','pay','exp','order'];
+const lbl=x=>x.type=='txn'?`${fd(x.date)} · ${x.dir=='S'?t('sale'):t('purchase')} · ${esc(x.item)} · ${fmt(x.amt)}`:x.type=='party'?`${t('party')} · ${esc(x.name)}`:x.type=='pay'?`${fd(x.date)} · ${t('payment')} · ${esc(pn(x.party))} · ${fmt(x.amt)}`:x.type=='exp'?`${fd(x.date)} · ${t('expense')} · ${esc(x.cat)} · ${fmt(x.amt)}`:x.type=='dmg'?`${fd(x.date)} · 🗑 ${esc(x.item)} · ${x.qty} ${esc(x.unit)}`:esc(x.name);
+const BIN=new Set(),KINDS=['shop','party','txn','pay','exp','order','dmg'];
 const recLbl=(x,m)=>{let nm=id=>{let y=byId(id);return(y&&y.name)||(m&&m.get(id)||{}).name||''};
  let a=x.type=='pay'?`${fd(x.date)} · ${t('payment')} · ${esc(nm(x.party))} · ${fmt(x.amt)}`:x.type=='shop'?`🏪 ${esc(x.name)} (${t('shop')})`:lbl(x);
  return x.type=='shop'?a:`${a}<br><small class=mu>🏪 ${esc(nm(x.shop))}</small>`};
@@ -1047,7 +1042,6 @@ V.bak=()=>{let on=GC&&localStorage.gc,B=byId('cfg')||{},b=biz();
  ${binCard()}
  <div class=card><h4>${t('otherT')}</h4><div class=g><label>${t('ageWarn')}<input type=number value=${AGE} onchange="AGE=+this.value||60;localStorage.age=AGE;toast(t('saved'))"></label></div>
  ${DP?`<button onclick=inst()>${t('install')}</button>`:''}<p class=mu style="font-size:12px;margin-bottom:0">${t('records')}: ${D.length} · v7.0</p></div>`};
-const hh=s=>{let h=5381;for(let c of s+'sbm')h=(h*33^c.charCodeAt(0))>>>0;return ''+h};
 const pack=()=>JSON.stringify({app:'SBMDAS',v:3,shopId:sbmTenantId(),at:Date.now(),data:D});
 const mk=()=>new File([pack()],'SBMDAS_'+today()+'.json',{type:'application/json'});
 function exp(){let f=mk();dl(f,f.name);localStorage.lb=today();r()}
@@ -1112,15 +1106,6 @@ function gOff(){ask(`<h3>${t('stopQ')}</h3><p class=mu>${t('stopNote')}</p>`,()=
 document.addEventListener('click',()=>{if(GC&&localStorage.gc&&!tokOk()&&navigator.onLine&&!SYNCING&&!TOKP&&Date.now()-lastAuto>90000){lastAuto=Date.now();sync('auto')}},true);
 
 /* ================= lock & render ================= */
-const recN=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-function wipeAll(){let keep={gcid:localStorage.gcid,lang:localStorage.lang},go2=()=>{localStorage.clear();sessionStorage.clear();for(let k in keep)if(keep[k])localStorage[k]=keep[k];location.reload()};
- try{DB.close()}catch(e){}let q=indexedDB.deleteDatabase('sbmdas');q.onsuccess=q.onerror=q.onblocked=go2}
-function forgot(lk){let d=document.createElement('div');d.className='mod';
- d.innerHTML=`<div class=bx><h3>🔑 ${t('forgot')}</h3><label>${t('recEnter')}<input data-k=c placeholder="XXXX-XXXX" autocapitalize=characters autocomplete=off style="text-transform:uppercase;letter-spacing:3px;font-size:18px;text-align:center"></label><button data-k=ok style="width:100%">${t('recReset')}</button>
- <hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><p class=mu style="font-size:13px;margin:0 0 4px">${t('wipeInfo')}</p><button class=r data-k=w style="width:100%">${t('wipeBtn')}</button><div class=bt><button class=o data-k=x>${t('cancel')}</button></div></div>`;document.body.append(d);
- d.querySelector('[data-k=x]').onclick=()=>d.remove();
- d.querySelector('[data-k=ok]').onclick=()=>{let v=recN(d.querySelector('[data-k=c]').value);if(localStorage.pinrec&&v&&hh(v)==localStorage.pinrec){localStorage.removeItem('pin');localStorage.removeItem('pinrec');sessionStorage.ok=1;d.remove();lk.remove();toast(t('pinReset'),5000);r()}else toast(t('recBad'))};
- d.querySelector('[data-k=w]').onclick=()=>inp(t('wipeAsk'),'',v=>{v.trim().toUpperCase()=='DELETE'?wipeAll():toast(t('recBad'))})}
 function lock(){localStorage.removeItem("pin");localStorage.removeItem("pinrec");}
 function r(){let S=L('shop');if(!S.find(x=>x.id==cur))cur=S[0]?S[0].id:'';localStorage.cur=cur;fillHead();$('#lng').value=LANG;
  $('#shop').innerHTML=S.length?S.map(s=>`<option value=${s.id} ${s.id==cur?'selected':''}>🏪 ${esc(s.name)}</option>`).join(''):`<option>${t('noShop')}</option>`;
@@ -1149,7 +1134,7 @@ async function recheck(){const c=lic();if(!c.key)return;if(!navigator.onLine)ret
   else if(['INVALID','SUSPENDED','PENDING','DEVICE_LIMIT'].includes(v.status)){localStorage.removeItem('sbmLicense');location.reload()}}catch(e){}}
 /* every function that writes data is blocked when expired */
 const roStop=f=>function(...a){if(isRO()){toast(t('roNo'),3500);return}return f.apply(this,a)};
-addShop=roStop(addShop);renShop=roStop(renShop);delShop=roStop(delShop);saveX=roStop(saveX);delR=roStop(delR);saveP=roStop(saveP);savePay=roStop(savePay);smAdd=roStop(smAdd);smFix=roStop(smFix);mkParty=roStop(mkParty);saveBiz=roStop(saveBiz);restore=roStop(restore);restoreMany=roStop(restoreMany);purge=roStop(purge);imp=roStop(imp);mergeAll=roStop(mergeAll);
+addShop=roStop(addShop);saveX=roStop(saveX);delR=roStop(delR);saveP=roStop(saveP);savePay=roStop(savePay);smAdd=roStop(smAdd);smFix=roStop(smFix);mkParty=roStop(mkParty);saveBiz=roStop(saveBiz);restore=roStop(restore);restoreMany=roStop(restoreMany);purge=roStop(purge);imp=roStop(imp);mergeAll=roStop(mergeAll);
 const put0=put;put=function(x,k){if(isRO()&&x.type!='shop')return;put0(x,k)};
 const cloud0=sbmCloudSave;sbmCloudSave=async()=>{if(!isRO())return cloud0()};
 N.splice(0,N.length,['dash','🏠','hHome'],['pay','💰','hDue'],['entry','🛒','hSell'],['buy','📦','hBuy'],['bak','⚙️','nSet']);
@@ -1194,7 +1179,7 @@ sbmLicenseBoot().then(()=>{sbmPrepareTenant();sbmEnsureClientId();return dbOpen(
  addEventListener('online',()=>{cl('');sync()});addEventListener('offline',()=>cl('off'));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
  setInterval(()=>{if(!document.hidden)sync()},30000);sync();pullNotices();setInterval(pullNotices,900000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullNotices()})}).catch(e=>{$('#m').innerHTML=`<div class=card>${t('dbFail')}: ${esc(e)}</div>`});
-</script><script src="mart.js"></script><script src="simple.js"></script>
+</script><script src="mart.js"></script><script src="simple.js"></script><script src="stock.js"></script>
 <script>
 function sbmShareApp(){
  const U='https://sbmservices14.github.io/sbm-services-kirana/',L=(typeof LANG=='string'&&LANG)||'kn';
