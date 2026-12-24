@@ -1,6 +1,6 @@
 // SBM Mart service worker — works offline, always tries the newest version first
-const C='sbm-mart-v29';
-const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const C='sbm-mart-v30';
+const FILES=['./','index.html','manifest.json','config.js','mart.js','staff.html','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
@@ -8,5 +8,5 @@ self.addEventListener('fetch',e=>{
   // show the saved copy at once, refresh it in the background
   const net=fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(C);await c.put(e.request,r.clone())}return r});
   e.waitUntil(net.catch(()=>{}));
-  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||net.catch(()=>e.request.mode=='navigate'?caches.match('index.html'):Response.error())));
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||net.catch(()=>e.request.mode=='navigate'?caches.match(e.request.url.includes('staff.html')?'staff.html':'index.html'):Response.error())));
 });

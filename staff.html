@@ -1,0 +1,44 @@
+<!doctype html><html lang=kn><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#0b3d27"><title>SBM Mart — Staff</title>
+<style>:root{--bg:#fbfcfa;--cd:#fff;--t:#17211c;--bd:#dde3d8}@media(prefers-color-scheme:dark){:root{--bg:#0e1310;--cd:#17201a;--t:#e3eae5;--bd:#2c382f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui}header{background:#0b3d27;color:#f0d272;padding:14px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:480px;margin:auto;padding:12px}section{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+input,select,button{width:100%;padding:12px;margin-top:8px;border-radius:9px;border:1px solid var(--bd);background:var(--cd);color:var(--t);font:inherit}button{background:#157347;color:#fff;border:0;font-weight:700}header button{width:auto;margin:0}
+.row{display:flex;gap:8px}.li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.li button{width:auto;margin:0;padding:4px 10px}</style>
+<header><b id=hd>SBM Mart</b><button id=out hidden></button></header><main id=m></main>
+<script src=config.js></script><script>
+const q=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L={kn:'ಹೆಸರು|ಲಾಗಿನ್|ಸಾಮಾನು|ಪ್ರಮಾಣ|ದರ|ಮೊತ್ತ|ಸೇರಿಸಿ|ಬಿಲ್ ಸೇವ್|ಗ್ರಾಹಕ ಹೆಸರು|ಮೊಬೈಲ್|ನನ್ನ ಇಂದಿನ ಮಾರಾಟ|ಕಳುಹಿಸಲು ಬಾಕಿ|ಲಾಗೌಟ್',en:'Name|Login|Item|Qty|Rate|Amount|Add|Save bill|Customer name|Mobile|My sales today|Waiting to send|Logout',hi:'नाम|लॉगिन|सामान|मात्रा|दर|राशि|जोड़ें|बिल सेव|ग्राहक नाम|मोबाइल|आज की बिक्री|भेजना बाकी|लॉगआउट'};
+let lang=localStorage.lang in L?localStorage.lang:'kn',cart=[],S=null,busy=false;try{S=JSON.parse(localStorage.sbmStaff||'null')}catch(e){}
+const T=i=>L[lang].split('|')[i],keep=()=>localStorage.sbmStaff=JSON.stringify(S),today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const call=async b=>{const x=await(await fetch(SBM_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)})).json();if(!x.ok)throw new Error(x.error||x.status);return x};
+const who=()=>({shopId:S.shopId,name:S.name,h:S.h});
+async function login(){const shopId=new URLSearchParams(location.search).get('s')||'',name=q('#n').value.trim(),pin=q('#p').value;
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(shopId+'|'+name.toLowerCase()+'|'+pin)),h=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+ try{const x=await call({action:'staffLogin',shopId,name,h});S={shopId,name,h,shopName:x.shopName,shops:x.shops,items:x.items,bills:[]};keep();draw()}catch(e){alert(e.message)}}
+async function send(){if(busy||!S||!navigator.onLine)return;busy=true;
+ for(const b of S.bills.filter(b=>!b.sent)){try{await call({action:'staffBill',...who(),...b});b.sent=1;b.err='';keep()}catch(e){b.err=e.message;keep()}}
+ busy=false;list()}
+function pick(){const i=S.items.find(i=>i.item==q('#it').value);if(i){q('#un').value=i.unit;q('#pr').value=i.price||'';calc()}}
+function calc(){const a=q('#qt').value*q('#pr').value;if(a)q('#am').value=+a.toFixed(2)}
+function add(){const item=q('#it').value.trim(),amt=+q('#am').value;if(!item||!(amt>0))return alert(T(2)+' + '+T(5));
+ cart.push({item,qty:+q('#qt').value||0,unit:q('#un').value,price:+q('#pr').value||0,amt});['#it','#qt','#un','#pr','#am'].forEach(s=>q(s).value='');list()}
+function save(){if(q('#it').value.trim())add();if(!cart.length)return;
+ S.bills.push({id:'s_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),date:today(),shop:q('#sh').value,mode:q('#md').value,wn:q('#wn').value,wp:q('#wp').value,rows:cart});
+ cart=[];q('#wn').value=q('#wp').value='';keep();list();send()}
+function list(){if(!S||!q('#cart'))return;
+ q('#cart').innerHTML=cart.map((c,i)=>`<div class=li><span>${esc(c.item)} ${c.qty||''} ${esc(c.unit)}</span><span>₹${c.amt} <button onclick="cart.splice(${i},1);list()">✕</button></span></div>`).join('')+(cart.length?`<h3>₹${cart.reduce((a,c)=>a+c.amt,0).toFixed(2)}</h3>`:'');
+ const B=S.bills.filter(b=>b.date==today()||!b.sent),sum=b=>b.rows.reduce((a,c)=>a+c.amt,0);
+ q('#mine').innerHTML=`<b>${T(10)}: ₹${B.filter(b=>b.date==today()).reduce((a,b)=>a+sum(b),0).toFixed(2)}</b>`+B.slice().reverse().map(b=>`<div class=li><span>${esc(b.rows.map(c=>c.item).join(', '))}${b.sent?'':`<br><small>⏳ ${T(11)} ${esc(b.err||'')}</small>`}</span><b>₹${sum(b).toFixed(2)}</b></div>`).join('')}
+function logout(){if(S.bills.some(b=>!b.sent))return alert(T(11));localStorage.removeItem('sbmStaff');location.reload()}
+function draw(){const sel=`<select onchange="lang=this.value;localStorage.lang=lang;draw()">${[['kn','ಕನ್ನಡ'],['en','English'],['hi','हिन्दी']].map(([v,n])=>`<option value=${v} ${v==lang?'selected':''}>${n}</option>`).join('')}</select>`;
+ q('#out').hidden=!S;q('#out').textContent=T(12);
+ if(!S){q('#m').innerHTML=`<section><input id=n placeholder="${T(0)}" autocomplete=username><input id=p type=password inputmode=numeric maxlength=8 placeholder=PIN><button onclick=login()>${T(1)}</button>${sel}</section>`;return}
+ q('#hd').textContent=S.shopName+' · '+S.name;
+ q('#m').innerHTML=`<section><select id=sh>${S.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><input id=it list=dl placeholder="${T(2)}" onchange=pick()><datalist id=dl>${S.items.map(i=>`<option value="${esc(i.item)}">`).join('')}</datalist>
+ <div class=row><input id=qt type=number inputmode=decimal placeholder="${T(3)}" oninput=calc()><input id=un placeholder="kg / pc"><input id=pr type=number inputmode=decimal placeholder="${T(4)}" oninput=calc()></div><input id=am type=number inputmode=decimal placeholder="${T(5)} ₹"><button onclick=add()>➕ ${T(6)}</button><div id=cart></div></section>
+ <section><input id=wn placeholder="${T(8)}"><input id=wp inputmode=tel maxlength=10 placeholder="${T(9)}"><select id=md><option>Cash<option>QR<option>Bank</select><button onclick=save()>💾 ${T(7)}</button></section><section id=mine></section>${sel}`;list()}
+draw();send();addEventListener('online',send);setInterval(send,60000);
+// refresh rates and check that this staff login is still allowed
+if(S&&navigator.onLine)call({action:'staffLogin',...who()}).then(x=>{Object.assign(S,{shops:x.shops,items:x.items});keep();if(!cart.length)draw()}).catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></html>
